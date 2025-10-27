@@ -1,0 +1,280 @@
+# interview_master_guide.md
+# “Foundations Deep-Dive” — Concepts + High-Value Interview Q&A (No Code)
+
+Use this as a copy-paste study sheet. Each section has: (A) concise concepts, (B) high-leverage interview Q&A with crisp answers.
+
+──────────────────────────────────────────────────────────────────────────────
+TABLE OF CONTENTS
+──────────────────────────────────────────────────────────────────────────────
+1) Python (Core & Advanced)
+2) Object-Oriented Programming (OOP)
+3) SOLID Principles
+4) Data Structures & Algorithms (DSA)
+5) Problem Solving (Interview Mindset)
+
+==============================================================================
+1) PYTHON (CORE & ADVANCED)
+==============================================================================
+
+(A) CONCEPTS (WHAT TO KNOW)
+• Data model & objects: everything is an object (identity, type, value). Mutability matters.
+• Identity vs equality: `is` (same object) vs “==” (same value). Hashing ties to equality.
+• Memory & GC: CPython uses reference counting + cyclic GC for cycles.
+• Iteration model: iterables → produce iterators; iterators → yield values once; generators lazily produce items.
+• Comprehensions: list/set/dict comps; generator expressions (lazy) for large data.
+• Context managers: deterministic setup/teardown (`__enter__/__exit__`); resource safety.
+• Exceptions: control exceptional flow; design a small, meaningful exception hierarchy.
+• Functions & closures: first-class functions; closures capture variables (watch late binding).
+• Decorators: wrap behavior without editing call sites; order of application matters.
+• Descriptors/properties: attribute access control; `@property` for validation/lazy compute.
+• Dunder methods: `__repr__`, `__str__`, `__len__`, `__iter__`, `__eq__`, `__hash__`, etc.
+• Concurrency: GIL; threads for I/O-bound, multiprocessing for CPU-bound, asyncio for high-concurrency I/O.
+• Typing: type hints improve readability/tools; structural typing (Protocols) aligns with duck typing.
+• Packaging & runtime: venvs, dependency pinning, logging, config via env.
+• Performance: algorithmic complexity first; measure with `timeit`/profilers; avoid premature micro-opts.
+
+(B) INTERVIEW Q&A (HIGH-VALUE)
+1) Q: Identity vs equality vs hashing?  
+   A: Identity (`is`) checks same object; equality (“==”) checks meaning; hashing must be consistent with equality—equal objects must share the same hash to behave correctly in sets/dicts.
+
+2) Q: Mutable default argument pitfall?  
+   A: Default is evaluated once at function definition, so one shared list/dict leaks across calls; use `None` and create a new object inside.
+
+3) Q: Shallow vs deep copy?  
+   A: Shallow copies the container, references same inner objects; deep recursively copies inner objects. Use shallow when internals are immutable or sharing is intended.
+
+4) Q: Iterables vs iterators vs generators?  
+   A: Iterable returns an iterator via `__iter__`. Iterator implements `__next__` and is exhausted once. Generators are a concise way to create iterators, statefully yielding values.
+
+5) Q: Comprehension vs generator expression trade-off?  
+   A: Comprehension materializes immediately (faster for reuse); generator is lazy (lower memory) and good for single pass.
+
+6) Q: What does the GIL do and when are threads useful?  
+   A: GIL ensures only one Python bytecode executes at a time in CPython; threads still help for I/O-bound tasks by releasing the GIL during I/O. For CPU-bound use processes or native extensions.
+
+7) Q: When to use asyncio vs threading?  
+   A: asyncio for high-concurrency I/O with a single event loop and cooperative multitasking; threads for simpler I/O concurrency or when integrating blocking libraries; processes for CPU-bound.
+
+8) Q: Exception best practices?  
+   A: Fail fast, catch narrowly, preserve context, design a small domain exception base; don’t use exceptions for normal control flow.
+
+9) Q: `__repr__` vs `__str__`?  
+   A: `__repr__` is unambiguous/debug-oriented; `__str__` is user-facing. Prefer to implement `__repr__` always.
+
+10) Q: How do descriptors relate to properties?  
+    A: `property` is a descriptor. Descriptors customize attribute access; properties are the common, simple case for getters/setters/validation.
+
+11) Q: How do type hints help in Python?  
+    A: They improve readability, enable tooling (linters, mypy/pyright), and catch contract violations early without affecting runtime semantics.
+
+12) Q: Common performance wins?  
+    A: Use appropriate data structures, short-circuit early, stream with generators, precompute lookups (sets/dicts), batch I/O, minimize cross-process chatter, and measure with profilers.
+
+==============================================================================
+2) OBJECT-ORIENTED PROGRAMMING (OOP)
+==============================================================================
+
+(A) CONCEPTS
+• Four pillars: Abstraction (what vs how), Encapsulation (hide internals), Inheritance (is-a), Polymorphism (many forms).  
+• Composition over inheritance: build by combining parts; lowers coupling.  
+• Contracts: preconditions, postconditions, invariants; keep objects in valid states.  
+• Multiple inheritance & MRO: Python resolves via C3 linearization; keep mixins behavior-only.  
+• Equality/hash design: stable/meaningful equality; hash only immutable state.  
+• Interfaces in Python: ABCs (nominal) and Protocols (structural); both support polymorphism.
+
+(B) INTERVIEW Q&A
+1) Q: Abstraction vs encapsulation?  
+   A: Abstraction hides complexity by exposing intent/few operations; encapsulation bundles data+behavior and hides internal representation.
+
+2) Q: Composition vs inheritance—when to choose?  
+   A: Prefer composition to avoid fragile base classes and allow swapping parts; use inheritance for true is-a and shared contracts.
+
+3) Q: Polymorphism in Python?  
+   A: Dynamic dispatch + duck typing: any object with the right behavior can be used; ABCs/Protocols formalize the contract.
+
+4) Q: How do you enforce contracts?  
+   A: Validate at boundaries (constructors/setters/factories), document pre/postconditions, and add tests. Properties maintain invariants.
+
+5) Q: What is the MRO and why it matters?  
+   A: Method Resolution Order defines how Python searches bases with multiple inheritance to avoid ambiguity; understand it to design safe mixins.
+
+6) Q: LSP in OO design?  
+   A: Subtypes must honor the base type’s contract—no stricter preconditions, no weaker postconditions, same invariants—so callers aren’t surprised.
+
+7) Q: Equality & hashing—what’s the rule?  
+   A: If `a == b` then `hash(a) == hash(b)`; mutable objects generally shouldn’t be hashable because their hash could change.
+
+8) Q: Encapsulation in Python without private?  
+   A: Use convention `_internal`, name-mangling for intent, and properties/descriptors to control access and validation.
+
+9) Q: When do you design an interface?  
+   A: When multiple implementations are expected; it decouples callers from concrete classes and simplifies testing and extension.
+
+10) Q: Anti-patterns to avoid?  
+    A: God objects, deep inheritance trees, leaky abstractions, and tight coupling between unrelated responsibilities.
+
+==============================================================================
+3) SOLID PRINCIPLES
+==============================================================================
+
+(A) CONCEPTS
+• S — Single Responsibility: one reason to change per module/class.  
+• O — Open/Closed: extend behavior without modifying stable code.  
+• L — Liskov Substitution: subtypes must be substitutable for base types.  
+• I — Interface Segregation: prefer small, focused interfaces.  
+• D — Dependency Inversion: depend on abstractions; inject concrete deps.
+
+(B) INTERVIEW Q&A
+1) Q: SRP example & benefit?  
+   A: Splitting parsing, validation, and persistence removes cross-impact and makes each part testable.
+
+2) Q: OCP in practice?  
+   A: Add new strategies/handlers by registering them instead of editing a giant `if/elif` block.
+
+3) Q: LSP violation example?  
+   A: A `Square` subclass of `Rectangle` that breaks width/height independence; fix by composition or redefining abstraction.
+
+4) Q: Interface Segregation—why?  
+   A: Clients shouldn’t implement methods they don’t need; small interfaces enable clear contracts and mockability.
+
+5) Q: Dependency Inversion in Python?  
+   A: Program to an abstract protocol (duck type or ABC) and inject implementations; simplifies testing and swaps.
+
+6) Q: How SOLID reduces risk?  
+   A: Smaller blast radius per change, clearer extensibility points, improved testability and readability.
+
+7) Q: Over-applying SOLID?  
+   A: Too many layers/patterns add complexity; use when you have variation/volatility to manage.
+
+8) Q: Detecting SRP violations?  
+   A: Class changes for multiple unrelated reasons; long files; mixed concerns; too many collaborators.
+
+9) Q: OCP trade-off?  
+   A: Extensibility often needs indirection/config—slight complexity for lower risk of regressions.
+
+10) Q: D in SOLID vs dependency injection frameworks?  
+    A: Conceptually orthogonal; in Python, DI is simple via constructor parameters and factories.
+
+==============================================================================
+4) DATA STRUCTURES & ALGORITHMS (DSA)
+==============================================================================
+
+(A) CONCEPTS
+• Big-O: orders of growth; constants matter in practice but asymptotics guide choices.  
+• Arrays vs linked lists: cache locality vs insertion trade-offs.  
+• Hash tables: average O(1) for lookup; collisions, load factor, good hashing.  
+• Trees: balanced BSTs (log N ops), heaps (fast min/max), tries (prefix search).  
+• Graphs: representations (adjacency list/matrix), traversals (BFS/DFS), shortest paths.  
+• Patterns: two-pointers, sliding window, prefix sums, binary search, BFS/DFS, backtracking, DP (top-down/bottom-up), greedy.  
+• Space-time trade-offs: precompute/index vs compute on demand.
+
+(B) INTERVIEW Q&A
+1) Q: Stable vs unstable sort?  
+   A: Stable preserves equal-key order (useful for multi-key sorts). Python’s sort is stable (Timsort).
+
+2) Q: Hash map worst-case?  
+   A: O(N) with pathological collisions; mitigated by good hashing, resizing, and load-factor control.
+
+3) Q: When to use a heap?  
+   A: To get top-k or repeated min/max in O(log N) per op, e.g., scheduling, streaming medians (two heaps).
+
+4) Q: BFS vs DFS—when?  
+   A: BFS finds shortest path in unweighted graphs; DFS is better for reachability, cycle detection, topological sort (DAG).
+
+5) Q: Dijkstra vs BFS vs Bellman-Ford?  
+   A: BFS for unweighted; Dijkstra for non-negative weights; Bellman-Ford handles negative edges (slower).
+
+6) Q: Greedy vs DP?  
+   A: Greedy makes locally optimal choices—works with matroid/substructure properties; DP explores subproblems with optimal substructure and overlapping subproblems.
+
+7) Q: Binary search pitfalls?  
+   A: Off-by-one, infinite loops, overflow (in low-level langs), returning first vs last valid index; define invariants clearly.
+
+8) Q: Sliding window applicability?  
+   A: Subarray/window problems with monotone or add/remove-friendly metrics (sum, distinct count with map).
+
+9) Q: Time/space trade-off example?  
+   A: Precompute prefix sums to answer range sum queries in O(1) at O(N) space.
+
+10) Q: Union-Find use cases?  
+    A: Dynamic connectivity, cycle detection in undirected graphs, Kruskal’s MST; nearly O(1) amortized with path compression + union by rank.
+
+11) Q: Topological sort?  
+    A: Linearize DAG respecting dependencies; Kahn’s algorithm (indegree) or DFS post-order; detect cycles if not all nodes processed.
+
+12) Q: Complexity of common ops?  
+    A: Hash map get/set avg O(1); balanced BST search O(log N); heap push/pop O(log N); array append amortized O(1).
+
+13) Q: Tries vs hash maps for prefix queries?  
+    A: Tries excel at prefix/range queries and lexicographic traversal; hash maps don’t support order/prefix naturally.
+
+14) Q: When is brute force OK?  
+    A: For tiny input sizes, one-off scripts, or as a baseline before optimizing.
+
+15) Q: DP table vs memoization?  
+    A: Bottom-up (table) can be iterative and memory-tunable; top-down (memo) is often simpler to write; pick by dependency shape.
+
+16) Q: Monotonic stack use cases?  
+    A: Next greater/smaller element, histogram largest rectangle, stock span—linear-time by maintaining monotone property.
+
+17) Q: K-way merge pattern?  
+    A: Use a min-heap to merge k sorted lists in O(N log k).
+
+18) Q: Choosing data structure quickly?  
+    A: Map for key lookup; heap for repeated min/max; deque for both-end ops; ordered needs → tree/ordered map.
+
+19) Q: Asymptotic vs constants?  
+    A: For moderate N, constants dominate; measure. For scaling, Big-O dominates; design accordingly.
+
+20) Q: Detecting cycles in directed graphs?  
+    A: DFS with recursion stack or Kahn’s topological sort—if nodes remain unprocessed, there’s a cycle.
+
+==============================================================================
+5) PROBLEM SOLVING (INTERVIEW MINDSET)
+==============================================================================
+
+(A) CONCEPTS
+• Process: clarify → model → brute force → optimize → analyze → test.  
+• Constraints: input sizes, time limits, memory, data distribution, ops/sec targets.  
+• Edge cases: empty/singleton, extremes, duplicates, negatives/zeros, sorted vs random.  
+• Communication: narrate trade-offs; state assumptions; verify with examples.  
+• Complexity story: justify time/space; discuss scaling and bottlenecks.  
+• Production realism: idempotency, retries, failure modes, observability, limits.
+
+(B) INTERVIEW Q&A
+1) Q: How do you start any problem?  
+   A: Restate in your words, define input/output, constraints, and acceptance tests. Confirm edge cases early.
+
+2) Q: When do you stop optimizing?  
+   A: When complexity meets constraints, further gains risk readability/bugs, and profiling shows no hotspot benefit.
+
+3) Q: Handling ambiguous requirements?  
+   A: Propose options with trade-offs, pick one for implementation, and note how to adapt if assumptions change.
+
+4) Q: Proving correctness?  
+   A: Use invariants, induction (for iterative/dp), and counter-example checks against edge cases.
+
+5) Q: Estimating feasibility?  
+   A: Rough-order computations (ops ≈ N log N, memory ≈ bytes per item × N) against machine/limit budgets.
+
+6) Q: Debugging approach under time pressure?  
+   A: Min repro, assert invariants, print/check intermediate states, binary-search the code path, test edge inputs.
+
+7) Q: Choosing an approach among several?  
+   A: Compare complexity, implementation risk, readability, and extensibility; pick the lowest-risk path that meets constraints.
+
+8) Q: Trade-offs in storing vs computing?  
+   A: Precompute for repeated queries (time→space); compute on demand when memory is tight or queries are rare.
+
+9) Q: Handling failures gracefully?  
+   A: Validate inputs, fail fast, provide actionable errors, keep operations idempotent, and log with context.
+
+10) Q: Communicating during interviews?  
+    A: Think aloud, solicit feedback, verify examples, and annotate complexity; clarity is scored alongside correctness.
+
+──────────────────────────────────────────────────────────────────────────────
+END NOTES
+──────────────────────────────────────────────────────────────────────────────
+• Focus on WHY + trade-offs in every answer.
+• Tie answers back to correctness, complexity, testability, and maintainability.
+• Practice with real constraints (e.g., “N up to 1e5, memory 256 MB”) to internalize choices.

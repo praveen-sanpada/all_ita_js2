@@ -1,0 +1,246 @@
+# interview_data_platform_guide.md
+# SQL • PostgreSQL • MongoDB • Python ORMs (SQLAlchemy / Django ORM / Tortoise ORM)
+# Concepts, pitfalls, and high-value interview Q&A (Copy–paste friendly, no code)
+
+──────────────────────────────────────────────────────────────────────────────
+TABLE OF CONTENTS
+──────────────────────────────────────────────────────────────────────────────
+1) SQL (general)
+2) PostgreSQL (advanced relational)
+3) MongoDB (document database)
+4) Python ORMs — SQLAlchemy, Django ORM, Tortoise ORM (async)
+5) Universal checklists + rapid-fire one-liners
+
+==============================================================================
+1) SQL (GENERAL)
+==============================================================================
+
+CONCEPTS (WHAT TO KNOW)
+• Data modeling: normalization (1NF/2NF/3NF) vs denormalization; star/snowflake for analytics.  
+• Keys & constraints: primary/unique/foreign; NOT NULL; check constraints enforce business rules.  
+• Joins: inner/left/right/full; semi/anti (EXISTS/NOT EXISTS); join order & selectivity matter.  
+• Indexing: B-tree basics; compound index column order; covering indexes; partial indexes for sparse data.  
+• Transactions & ACID: atomicity, consistency, isolation, durability; autocommit vs explicit transactions.  
+• Isolation levels: read uncommitted/committed, repeatable read, serializable; anomalies (dirty/non-repeatable/phantom).  
+• Query planning: cardinality estimation; stats histograms; cost-based decisions; avoid implicit casts that kill indexes.  
+• Analytical SQL: window functions, CTEs, GROUPING SETS, materialized views.  
+• Performance craft: reduce row width; push predicates down; avoid “SELECT *” in hot paths; paginate properly (cursor > offset at scale).
+
+INTERVIEW Q&A (CRISP)
+1) Q: Normalization vs denormalization—when?  
+   A: Normalize OLTP for integrity and smaller writes; denormalize for read-heavy/reporting to avoid expensive joins. Often mix: normalized core + derived denormalized views.
+
+2) Q: Compound index column order rule of thumb?  
+   A: Put the most selective and most frequently filtered columns first; match leading columns in predicates to use the index.
+
+3) Q: Difference between WHERE and HAVING?  
+   A: WHERE filters rows before aggregation; HAVING filters after aggregation.
+
+4) Q: Idempotency and transactions?  
+   A: Design changes to be safe on retry (unique keys, upserts) and wrap multi-step operations in transactions to ensure atomicity.
+
+5) Q: Offset pagination drawbacks?  
+   A: Slow for large offsets (scans + sort), inconsistent under concurrent writes. Prefer keyset/cursor pagination on a stable sort key.
+
+6) Q: Why can a query ignore an index?  
+   A: Low selectivity, outdated stats, functions/expressions on the indexed column without a matching functional index, different collation, or implicit casts.
+
+COMMON PITFALLS
+• “SELECT *” in APIs; drifting contracts and needless network I/O.  
+• Missing constraints → silent data corruption.  
+• Over-indexing → slow writes + bigger storage; under-indexing → slow reads.  
+• Treating CTEs as optimization fences indiscriminately (engine-specific behavior).  
+• Mixing business logic into views making them hard to evolve.
+
+CHECKLIST (QUICK)
+• Do I have the right constraints?  
+• Are critical queries indexed (and explain plans sane)?  
+• Is pagination stable?  
+• Are isolation needs documented?  
+• Are heavy joins/materializations off the hot path?
+
+==============================================================================
+2) POSTGRESQL
+==============================================================================
+
+CONCEPTS (WHAT TO KNOW)
+• MVCC: each transaction sees a snapshot; VACUUM cleans dead tuples; autovacuum settings matter.  
+• Index types: B-tree (default), GIN/GiST (full-text, arrays, JSONB, geo), BRIN (very large, naturally ordered tables).  
+• JSONB: store semi-structured data; index with GIN on keys/paths; mix with relational columns.  
+• Partitioning: declarative range/hash/list; pruning at planning time; local vs global indexes.  
+• Advanced SQL: window functions, CTEs (≥12 are inlinable by planner), materialized views with refresh strategies.  
+• Concurrency & locks: row locks vs table locks; deadlock detection; advisory locks for app-level coordination.  
+• Extensions: pg_trgm (fuzzy search), PostGIS (geo), citext (case-insensitive), pg_stat_statements (query stats).  
+• Observability: EXPLAIN (ANALYZE, BUFFERS); pg_stat_* views; slow query log; autovacuum logs.
+
+INTERVIEW Q&A
+1) Q: Why MVCC and what does VACUUM do?  
+   A: MVCC gives readers non-blocking snapshots; VACUUM reclaims space from dead tuples and updates visibility maps to keep indexes & scans efficient.
+
+2) Q: When use GIN vs GiST?  
+   A: GIN for containment/membership (arrays, JSONB keys, full-text); GiST for ranges/nearest-neighbor/geo where ordering/distance matters.
+
+3) Q: BRIN use case?  
+   A: Huge, append-only tables where values are correlated with physical order (timestamps, IDs). Tiny index summarizing block ranges.
+
+4) Q: JSONB vs relational columns?  
+   A: JSONB for flexible or sparse attributes; relational for frequently filtered/joined data with strong constraints. Often hybrid: core columns + JSONB extras.
+
+5) Q: Mitigating “hot updates” and bloat?  
+   A: Reduce churned wide columns, separate frequently updated columns, tune fillfactor, monitor bloat, ensure autovacuum keeps up.
+
+6) Q: Partitioning benefits?  
+   A: Faster maintenance (per-partition), pruning for time-range queries, parallelism; but mind global constraints/indexes and too many small partitions.
+
+7) Q: Explain “CTE inlining” change?  
+   A: Pre-12, CTEs were optimization fences (materialized). From 12+, planner can inline unless MATERIALIZED is forced, improving plans.
+
+TUNING & PITFALLS
+• Stats: run ANALYZE; extended statistics for correlated columns.  
+• Avoid implicit casts in predicates; match collations.  
+• Keep autovacuum tuned to workload; watch long-running transactions that block cleanup.  
+• Use covering indexes (INCLUDE) to satisfy queries without heap lookups.  
+• Don’t rely on SERIAL for global ordering at massive scale; consider sequences with caching or UUID/ULIDs.
+
+QUICK DIAG FLOW
+• Get plan (EXPLAIN ANALYZE).  
+• Check rows vs rows removed by filter (bad selectivity estimate?).  
+• Look for sorts/hash spills (work_mem).  
+• Verify index usage and predicate shape.
+
+==============================================================================
+3) MONGODB
+==============================================================================
+
+CONCEPTS (WHAT TO KNOW)
+• Document model: flexible schema; atomic per-document updates; store aggregates that change together.  
+• Schema design: embed vs reference (one-to-few embed; unbounded/many-to-many reference).  
+• Aggregation Pipeline: stage ordering ($match early, then $project); $lookup for joins (watch cardinality); $facet for multi-result analytics.  
+• Indexes: single, compound (order matters), partial, TTL; multikey for arrays; wildcard indexes for unknown fields (with caution).  
+• Consistency & durability: writeConcern (w, j), readConcern (local, majority); readPreference (primary, secondary, nearest).  
+• Transactions: multi-document since 4.x (costly; prefer doc-level atomicity when possible).  
+• Sharding: choose shard key wisely (cardinality, distribution, query patterns); beware monotonically increasing keys causing hot shards.  
+• Change Streams: tail oplog for CDC/eventing.
+
+INTERVIEW Q&A
+1) Q: Embed or reference?  
+   A: Embed when data is bounded and read together; reference for unbounded relationships or shared entities; sometimes both (store denormalized snapshot + reference).
+
+2) Q: Aggregation performance rules?  
+   A: $match as early as possible, project only needed fields, leverage covered queries; avoid unbounded $unwind/$lookup without indexes; pipeline order matters.
+
+3) Q: Write/read concerns trade-off?  
+   A: Higher durability/consistency (w:majority, j:true, readConcern:majority) vs latency/throughput; pick per operation profile.
+
+4) Q: Preventing hotspots in sharding?  
+   A: Pick a high-cardinality, well-distributed shard key; avoid monotonically increasing keys (unless hashed shard key is used).
+
+5) Q: When to use transactions in MongoDB?  
+   A: Cross-document atomicity that can’t be modeled as one document update; understand the performance hit and contention.
+
+6) Q: Why is my $lookup slow?  
+   A: Missing index on foreign keys, exploding cardinality after $unwind, or mismatch types causing full scans.
+
+PATTERNS & PITFALLS
+• One-to-few embeds; few-to-many with array of refs + lookup on demand.  
+• Precompute views (write-time aggregation) for read-heavy patterns; keep source of truth minimal.  
+• Ensure query shape stability aligns with existing indexes.  
+• Beware large documents (16MB limit) and unbounded arrays.  
+• Be explicit about collation and types; mixing types hurts indexes.
+
+HEALTH CHECKLIST
+• Are hot queries covered by indexes?  
+• Are $lookups bounded and indexed?  
+• Do shard keys match query filters?  
+• Is writeConcern/readConcern set appropriately per endpoint?  
+• Are TTL/index builds monitored to avoid surprises?
+
+==============================================================================
+4) PYTHON ORMs (SQLALCHEMY • DJANGO ORM • TORTOISE ORM)
+==============================================================================
+
+LANDSCAPE OVERVIEW
+• SQLAlchemy: powerful, explicit sessions; Core (SQL builder) + ORM; great for complex schemas & fine-grained control.  
+• Django ORM: batteries-included within Django; conventions, migrations, admin; QuerySets are lazy and chainable.  
+• Tortoise ORM: asyncio-native ORM with Django-like API; good fit for FastAPI/async stacks.
+
+CORE ORM CONCEPTS
+• Object-relational impedance mismatch: translating objects ↔ rows/relations.  
+• Identity Map & Unit of Work: track loaded objects and their changes; flush/commit boundaries matter.  
+• Loading strategies: lazy vs eager (join/`select in` style); N+1 query problem and how to prefetch.  
+• Transactions: explicit boundaries (atomic blocks/context) to ensure consistency.  
+• Migrations: schema evolution (Alembic for SQLAlchemy, Django migrations, Aerich for Tortoise).  
+• Repositories/Service layer: isolate queries and domain logic for testability (don’t cram logic into models).
+
+INTERVIEW Q&A
+1) Q: What is the N+1 problem and how to avoid it?  
+   A: Repeated per-row lazy loads generate N additional queries; fix with eager loading (join/select-in) or explicit prefetching and batching.
+
+2) Q: Session/Unit of Work best practices?  
+   A: Short-lived, per-request sessions; flush at logical points; commit once; roll back on errors; avoid long sessions that hold locks.
+
+3) Q: When do you skip the ORM?  
+   A: For highly tuned reporting/analytics queries, bulk loads, or engine-specific features; use ORM for most CRUD and switch to raw SQL surgically.
+
+4) Q: Pros/cons SQLAlchemy vs Django ORM?  
+   A: SQLAlchemy = maximal control, DB-agnostic Core, explicit sessions; Django ORM = rapid dev inside Django, integrated migrations/admin. Choose by project style/needs.
+
+5) Q: Async ORM gotchas (Tortoise)?  
+   A: Use async drivers; avoid blocking calls; understand connection pool limits; ensure per-request lifespan management.
+
+6) Q: Handling concurrency with ORM?  
+   A: Use proper isolation levels, optimistic locking (version columns) or SELECT … FOR UPDATE, and idempotent application logic for retries.
+
+7) Q: Migration safety?  
+   A: Backward-compatible steps (expand/contract): add columns nullable → backfill → switch writes → enforce constraints → drop old; avoid long-blocking DDL.
+
+ANTI-PATTERNS
+• Fat models mixing transport/validation/business logic.  
+• Global sessions (leak locks and memory).  
+• Eager load “everything” (cartesian explosion); be surgical.  
+• Silent implicit transactions; be explicit about atomicity.  
+• Over-reliance on default cascade rules without understanding effects.
+
+MINI COMPARISON (AT A GLANCE)
+• **SQLAlchemy**: most flexible; Core SQL builder; ORM 2.x modern API; Alembic for migrations.  
+• **Django ORM**: tight Django integration (auth, admin, migrations); great for CRUD back-offices; less expressive for advanced SQL.  
+• **Tortoise**: async-first; simple API; good with FastAPI; smaller ecosystem than SQLAlchemy/Django.
+
+==============================================================================
+5) UNIVERSAL CHECKLISTS + RAPID-FIRE
+==============================================================================
+
+DB DESIGN CHECKLIST
+• Clear ownership of truth vs read models.  
+• Constraints enforce invariants.  
+• Indexes match query shapes (and types/collations).  
+• Pagination strategy defined.  
+• Isolation levels & retry/idempotency story.
+
+PERF/OPERATIONS CHECKLIST
+• Timeouts, statement time limits, connection pool sizing.  
+• Autovacuum/maintenance (Postgres) and replication lag monitoring.  
+• Backup/restore drills; PITR readiness.  
+• Observability: slow query logs, normalized logs with correlation IDs, dashboards.
+
+SECURITY CHECKLIST
+• Principle of least privilege (roles/users).  
+• Secrets management, rotation.  
+• At-rest encryption (volumes) and in-transit (TLS).  
+• PII handling: masking, field-level encryption if needed.
+
+RAPID-FIRE ONE-LINERS (EXPECTED QUESTIONS)
+• “Why Postgres over Mongo (or vice-versa)?” → Postgres for relational integrity, joins, transactions, strong indexing & analytics; Mongo for flexible schemas, document-centric aggregates, and rapid iteration with evolving attributes.  
+• “How do you choose a shard key in MongoDB?” → High cardinality, evenly distributed, frequently included in queries; avoid monotonically increasing unless hashed; align with access patterns.  
+• “Explain MVCC.” → Readers don’t block writers; snapshots provide consistency; vacuum removes dead tuples.  
+• “What breaks index usage?” → Functions/casts on columns without functional indexes, mismatched collations/types, low selectivity; missing leading column in compound index.  
+• “Cursor vs offset pagination?” → Cursor (keyset) scales/stays consistent; offset degrades and is unstable with concurrent writes.  
+• “Handling hot partitions in Postgres?” → Re-partition, hash partition, move hot data to separate table, or use sequences/ULIDs to randomize inserts.  
+• “ORM N+1 fix?” → Eager load associations (join/select-in) or prefetch; batch related queries.  
+• “Zero-downtime migration pattern?” → Expand/contract: additive changes first, backfill, dual-write/read, flip traffic, then drop old schema.  
+• “Ensuring idempotency in APIs hitting DBs?” → Idempotency keys, unique constraints, upserts, and transactional boundaries with retries.  
+• “When to use JSONB in Postgres?” → For semi-structured, low-selectivity attributes; index specific paths with GIN; don’t replace relational design for core entities.
+
+──────────────────────────────────────────────────────────────────────────────
+END OF SHEET
+──────────────────────────────────────────────────────────────────────────────

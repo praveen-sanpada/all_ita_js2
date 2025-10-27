@@ -1,0 +1,224 @@
+# interview_api_platform_guide.md
+# FastAPI • Flask • API Design (REST & GraphQL)
+# Concepts, pitfalls, and high-value interview Q&A (Copy–paste friendly, no code)
+
+──────────────────────────────────────────────────────────────────────────────
+TABLE OF CONTENTS
+──────────────────────────────────────────────────────────────────────────────
+1) FastAPI (ASGI, async-first Python API framework)
+2) Flask (WSGI, minimalist Python web microframework)
+3) API Design — REST
+4) API Design — GraphQL
+5) FastAPI vs Flask — when to choose which
+6) Universal checklists (security, perf, reliability, testing)
+7) Rapid-fire “expected questions” (one-liners)
+
+==============================================================================
+1) FASTAPI
+==============================================================================
+
+CONCEPTS (WHAT TO KNOW)
+• ASGI & Async: Built for async I/O (non-blocking), great for high-concurrency APIs.  
+• Type-driven design: Request/response models with validation and auto-docs (OpenAPI/Swagger & ReDoc).  
+• Dependency Injection (DI): First-class DI for DB sessions, auth, configs, rate-limits, etc.  
+• Lifecycle hooks: Startup/shutdown events; background tasks for post-response work.  
+• Middleware: Cross-cutting concerns (CORS, logging, tracing, auth, rate-limit).  
+• Security: OAuth2/JWT flows, scopes, cookie/session patterns; CSRF where relevant.  
+• OpenAPI-first: Schemas, examples, versioning, client generation.  
+• Observability: Structured logs, metrics, tracing (OpenTelemetry), correlation IDs.
+
+INTERVIEW Q&A (CRISP ANSWERS)
+1) Q: ASGI vs WSGI?  
+   A: ASGI supports async and bi-directional protocols (WebSockets) with concurrency benefits; WSGI is sync HTTP only.
+
+2) Q: Where does FastAPI get its speed?  
+   A: Pydantic validation (compiled), uvicorn/uvloop stack, and zero-cost routing with type hints; main win is developer productivity + async I/O.
+
+3) Q: When *not* to use async?  
+   A: CPU-bound tasks (use processes) or when your dependencies are sync/blocking; mixing can waste complexity.
+
+4) Q: How does DI help?  
+   A: Centralizes cross-cutting dependencies (DB/session/auth/config) and makes testing/mocking trivial.
+
+5) Q: How to avoid blocking in async endpoints?  
+   A: Use async drivers (DB/HTTP), push CPU work to background workers, or threadpool if unavoidable (with care).
+
+6) Q: Versioning strategy in FastAPI?  
+   A: Separate routers per version (`/v1`, `/v2`) or header-based; deprecate with docs and sunset headers.
+
+7) Q: Pagination style?  
+   A: Prefer cursor (stable ordering, scalable) over offset for large datasets; return next/prev cursors.
+
+PITFALLS
+• Blocking calls inside async handlers → event loop stalls.  
+• Over-trusting auto-validation → still need business rule checks.  
+• Missing timeouts/retries on outbound calls → hung requests.  
+• Big models in responses → heavy serialization; paginate/fields param.
+
+==============================================================================
+2) FLASK
+==============================================================================
+
+CONCEPTS (WHAT TO KNOW)
+• Minimal core, sync by default (WSGI). You compose via extensions (ORM, auth, schema, etc.).  
+• App factory pattern: Create app per environment; improves testability.  
+• Blueprints: Modular routing and packaging; good for large services.  
+• Request vs app context: Know lifecycles; avoid global state footguns.  
+• Production serving: gunicorn/uwsgi + workers; timeouts; reverse proxy.  
+• Common extensions: SQLAlchemy, Marshmallow, Flask-Login, Flask-Migrate.
+
+INTERVIEW Q&A
+1) Q: Flask vs FastAPI in one line?  
+   A: Flask = flexible minimal core (sync), add what you need; FastAPI = batteries-included modern async with strong typing & docs.
+
+2) Q: Why app factory + blueprints?  
+   A: Clear modularity, easier testing, per-env config, avoids global singletons.
+
+3) Q: Handling config per env?  
+   A: Config objects or env vars; never hardcode secrets; use 12-factor patterns.
+
+4) Q: Scaling a Flask app?  
+   A: Stateless processes behind a load balancer; use gunicorn workers; externalize session/cache.
+
+PITFALLS
+• Global state leaks across requests; improper context usage.  
+• Ad-hoc structure → drift; enforce conventions (app factory, blueprints, services).  
+• Sync I/O bottlenecks → use worker counts and timeouts wisely.
+
+==============================================================================
+3) API DESIGN — REST
+==============================================================================
+
+CONCEPTS
+• Resource modeling: Nouns not verbs (`/users`, `/orders/{id}`); relationships via sub-resources or links.  
+• HTTP semantics: GET (safe/idempotent), PUT (idempotent), POST (non-idempotent create/actions), PATCH (partial update), DELETE.  
+• Status codes: 2xx success, 4xx client errors, 5xx server errors; be consistent.  
+• Error envelope: Standard schema with `code`, `message`, `details`, `correlation_id`.  
+• Pagination/filter/sort: Cursor-based pagination for large sets; consistent filters; stable sort keys.  
+• Versioning: URI versioning (`/v1`) or header-based; deprecation policy + sunset headers.  
+• Idempotency: Keys for POST that *act like* upserts; safe retries; dedupe store.  
+• Caching: ETag/If-None-Match, Cache-Control, CDN; invalidation strategy; avoid cache stampedes.  
+• Security: OAuth2/JWT/API keys, scopes/roles, least privilege, rate limits, input validation, output encoding, CORS.  
+• Documentation: OpenAPI; examples and error catalog; testable contracts.  
+• Observability: Correlation IDs, metrics (RED), tracing spans, structured logs.
+
+INTERVIEW Q&A
+1) Q: Idempotent vs safe methods?  
+   A: Safe (GET/HEAD) don’t change state; idempotent (PUT/DELETE) can change state but same request repeated → same result.
+
+2) Q: Pagination: offset vs cursor?  
+   A: Offset is simple but unstable/slow at high offsets; cursor is stable and efficient at scale.
+
+3) Q: Designing errors?  
+   A: Single structured envelope with a programmatic code, human message, details, and correlation ID. Consistent across endpoints.
+
+4) Q: Preventing N+1 in REST?  
+   A: Sparse fields, `include=` expansions, batch endpoints, server-side joins, proper indexing and caching.
+
+5) Q: Versioning strategy trade-offs?  
+   A: URI versioning is explicit/simple; header versioning keeps URLs stable but needs stronger tooling; prefer semantic and predictable deprecation.
+
+6) Q: Rate limiting patterns?  
+   A: Token/leaky bucket, per-tenant quotas, sliding windows; return `429` with `Retry-After`.
+
+7) Q: Idempotent POST—how?  
+   A: Client supplies idempotency key; server stores result keyed by it and returns same outcome on retries.
+
+PITFALLS
+• Overloaded POST for everything; misuse of PATCH vs PUT.  
+• Inconsistent error shapes and status codes.  
+• Leaking internals in error messages/logs.  
+• Lack of timeouts/retries on upstream calls.
+
+==============================================================================
+4) API DESIGN — GRAPHQL
+==============================================================================
+
+CONCEPTS
+• Schema-first: Types, queries, mutations, subscriptions; strongly typed boundary.  
+• Single endpoint, client-driven selection: Avoids over/under-fetching by letting clients ask for exactly what they need.  
+• Resolvers: Field-level functions; beware N+1 (batch with DataLoader-style caching).  
+• Caching model: Harder than REST; cache by query shape/variables or per-field; persisted queries help.  
+• Validation & security: Depth/complexity limits, query cost analysis, persisted queries, allowlists.  
+• AuthZ: Per-field or per-resolver checks; scope-aware.  
+• Versioning: Prefer additive changes & deprecations; avoid breaking schema; evolve with directives.
+
+INTERVIEW Q&A
+1) Q: When pick GraphQL over REST?  
+   A: Multiple clients with diverse data needs, need to reduce round trips/over-fetching, complex entity graphs, and fast schema evolution.
+
+2) Q: How do you prevent N+1?  
+   A: Batch and cache within request scope (DataLoader pattern), join at data layer, or prefetch.
+
+3) Q: How do you secure GraphQL?  
+   A: Depth/complexity limits, timeouts, persisted/whitelisted queries, auth at resolver level, and input validation.
+
+4) Q: GraphQL caching?  
+   A: Cache by query shape + vars or per-field caching; use persisted queries to get stable keys; client caches (Apollo/Relay) play a big role.
+
+5) Q: Schema evolution without versions?  
+   A: Add fields (backward compatible), mark old fields `@deprecated`, remove only after a deprecation window and usage monitoring.
+
+PITFALLS
+• Unbounded queries (no limits) → DoS risk.  
+• Resolver doing chatty calls → N+1 performance cliff.  
+• Mixing business logic in resolvers → hard to test; move logic to services/use-cases.
+
+==============================================================================
+5) FASTAPI VS FLASK — WHEN TO CHOOSE WHICH
+==============================================================================
+
+• Choose **FastAPI** when:
+  - You need async I/O and high concurrency (HTTP calls, websockets, async DB drivers).  
+  - You want strong typing, auto-validation, and OpenAPI out of the box.  
+  - Team prefers opinionated, batteries-included patterns (DI, models, docs).
+
+• Choose **Flask** when:
+  - You want a small, flexible sync foundation and you’ll compose your own stack.  
+  - You’re migrating/modernizing a legacy sync ecosystem or need maximum extension choice.  
+  - You value minimal constraints and established extensions.
+
+Trade-off: FastAPI accelerates greenfield APIs; Flask excels in incremental or highly customized stacks.
+
+==============================================================================
+6) UNIVERSAL CHECKLISTS
+==============================================================================
+
+SECURITY
+• AuthN/Z: OAuth2/JWT/Scopes; per-resource/field checks; principle of least privilege.  
+• Input validation + output encoding; limit upload sizes; sanitize file names/MIME.  
+• Transport security: HTTPS/TLS, HSTS, secure cookies, CSRF (where relevant).  
+• Secrets: Never in code; rotate; use KMS/SSM/Vault.  
+• Abuse controls: Rate limits, captcha (where applicable), IP allow/deny, anomaly detection.
+
+PERFORMANCE & RELIABILITY
+• Timeouts, retries with backoff + jitter; circuit breakers; bulkheads.  
+• Caching: client/proxy/app/DB; ETag; cache-busting; stampede protection.  
+• Pagination & partial responses; compression; GZIP/Brotli.  
+• Observability: Correlation IDs, structured logs, RED metrics (Rate/Errors/Duration), tracing spans.  
+• Capacity: SLOs/SLIs; autoscaling triggers; load tests; p95/p99 budgets.
+
+TESTING
+• Contract tests: OpenAPI/GraphQL schema checks.  
+• Unit tests for business logic; integration tests for endpoints; e2e happy paths + edge cases.  
+• Negative tests: auth failures, invalid inputs, timeouts.  
+• Deterministic seeds/fixtures; ephemeral test envs; CI gates.
+
+==============================================================================
+7) RAPID-FIRE “EXPECTED QUESTIONS” (ONE-LINERS)
+==============================================================================
+
+• REST vs GraphQL? → REST: resource-centric, strong HTTP semantics, easy CDN cache. GraphQL: client-driven selection, single endpoint, needs query controls, harder caching.  
+• PUT vs PATCH? → PUT replaces the whole resource (idempotent). PATCH applies partial changes (not necessarily idempotent across servers).  
+• 201 vs 202 vs 204? → 201 Created for new resource (include Location). 202 Accepted for async processing. 204 No Content for successful action with no body.  
+• Prevent duplicate writes on retries? → Idempotency keys + dedupe store; ensure server returns same result for the same key.  
+• Handle partial failures in composite operations? → Transactions if possible; otherwise saga pattern/compensations and clear states.  
+• Rate-limit placement? → At the edge (API gateway/CDN) with per-key quotas; return 429 and Retry-After.  
+• CORS basics? → Preflight (OPTIONS) for non-simple requests; explicit allowed origins/headers/methods; avoid `*` with credentials.  
+• GraphQL DoS defenses? → Depth/complexity limits, timeout, persisted queries, cost analyzers.  
+• Avoid N+1 (GraphQL or REST)? → Batch endpoints, DataLoader, server-side joins, request-scoped caches.  
+• Observability must-haves? → Correlation IDs, structured logs, latency/error metrics, distributed tracing with spans/tags.
+
+──────────────────────────────────────────────────────────────────────────────
+END OF SHEET
+──────────────────────────────────────────────────────────────────────────────

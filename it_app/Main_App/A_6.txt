@@ -1,0 +1,231 @@
+# interview_frontend_rt_guide.md
+# React • TypeScript
+# Concepts, checklists, and high-value interview Q&A (Copy–paste friendly, no code)
+
+──────────────────────────────────────────────────────────────────────────────
+TABLE OF CONTENTS
+──────────────────────────────────────────────────────────────────────────────
+1) React — Core & Advanced Concepts
+2) React — Performance & Rendering
+3) State Management (local, context, external)
+4) Forms, Data-Fetching & UX
+5) SSR/SSG/ISR, Routing & Server Components
+6) Accessibility & Product Quality
+7) Testing Strategy
+8) TypeScript — Core Concepts
+9) TypeScript × React — Patterns, Pitfalls, Best Practices
+10) High-Value Interview Q&A (crisp answers)
+11) Universal Checklists (ready-to-use)
+
+==============================================================================
+1) REACT — CORE & ADVANCED CONCEPTS
+==============================================================================
+
+• Component model: pure (props-in, UI-out) vs stateful components; controlled vs uncontrolled inputs.  
+• Reconciliation: virtual DOM diffing keyed by `key`; stable keys avoid re-mounts and state loss.  
+• Render cycle: render → commit; effects run after paint; layout effects sync before paint.  
+• Hooks:
+  - `useState`: batched, async-ish updates; functional updates for stale state avoidance.
+  - `useEffect`: side-effects; dependency arrays control re-run; cleanup on unmount/deps change.
+  - `useMemo`/`useCallback`: memoize compute/functions to reduce re-renders; only when measurable.
+  - `useRef`: instance-like storage; stable across renders; DOM refs.
+  - `useLayoutEffect`: measure DOM/layout; beware blocking the paint.
+  - `useReducer`: complex state transitions; predictable updates; pairs well with TS unions.
+• Error Boundaries: catch render lifecycle errors (class-based today); user-facing fallback UI.
+• Concurrent React (React 18):
+  - Transitions: mark updates as non-urgent to keep UI responsive.
+  - Automatic batching: multiple setStates batched across events/async.
+• Suspense: declarative loading boundaries; concurrent-friendly; integrates with data frameworks.
+• Server Components (RSC): run on server, stream rendered payload; zero client JS for server-only UI; boundaries with Client Components.
+
+==============================================================================
+2) REACT — PERFORMANCE & RENDERING
+==============================================================================
+
+• Re-renders: caused by prop/state changes; new object/function identities; context updates.  
+• Memoization:
+  - `React.memo` to skip unchanged props; deep props still re-render unless stable.
+  - `useMemo` for expensive calculations; `useCallback` for stable callback props.
+• Lists:
+  - Stable `key`s (not array index if order changes).
+  - Virtualization for large lists; windowing limits DOM nodes.
+• Bundling:
+  - Code-splitting (`lazy`/`Suspense`), route-based splits; analyze bundles; tree-shaking-friendly imports.
+• Network/UI:
+  - Speculative fetch, prefetch/preload assets; use `priority` for critical above-the-fold.
+• Avoid antipatterns:
+  - Derived state duplication; heavy work in render; effect mis-deps; unnecessary context breadth.
+
+==============================================================================
+3) STATE MANAGEMENT (LOCAL, CONTEXT, EXTERNAL)
+==============================================================================
+
+• Choose scope intentionally:
+  - Local (`useState/useReducer`) for component concerns.
+  - Context for cross-cutting read-often settings (theme, locale, user).
+  - External store (Redux Toolkit, Zustand, Jotai, Recoil) for shared, frequently updated or large app state.
+• Data fetching cache (server state) ≠ app state:
+  - Use TanStack Query/SWR for server state (caching, revalidation, mutations, retries).
+• Patterns:
+  - Lifting state, controlled inputs, reducer + action unions, selector memoization.
+• Anti-patterns:
+  - Everything in context; giant Redux slices; recreating stores per render.
+
+==============================================================================
+4) FORMS, DATA-FETCHING & UX
+==============================================================================
+
+• Forms:
+  - Controlled vs uncontrolled; prefer form libs (React Hook Form) for perf; validation strategies (sync, schema-based).
+  - Debounce/throttle user input; optimistic UI respectfully rolled back on failure.
+• Data-Fetching:
+  - Cache policies (stale-while-revalidate), background refetch, pagination (cursor), error boundaries + suspense for UX.
+• UX polish:
+  - Skeletons, progressive disclosure, non-blocking transitions, focus management after updates.
+
+==============================================================================
+5) SSR/SSG/ISR, ROUTING & SERVER COMPONENTS
+==============================================================================
+
+• SSR (render on server), SSG (build time), ISR (revalidate on interval/trigger) — trade freshness vs cost.  
+• Hydration: client attaches interactivity; avoid mismatches (time/locale/ID).  
+• Next.js/Remix patterns:
+  - Route-level data loaders, nested layouts, streaming with Suspense.
+• Server Components:
+  - Keep data fetching on server; isolate client-only interactivity; reduce bundle size.
+
+==============================================================================
+6) ACCESSIBILITY & PRODUCT QUALITY
+==============================================================================
+
+• Semantics: proper HTML elements; labels; roles only when needed.  
+• Keyboard: tab order, focus traps, roving tabindex for composites.  
+• ARIA: use sparingly and correctly; announce dynamic updates (live regions).  
+• Color/contrast: meet WCAG; non-color indicators for state.  
+• Internationalization: RTL, locale formatting, pluralization; avoid concatenating strings.
+
+==============================================================================
+7) TESTING STRATEGY
+==============================================================================
+
+• Unit: pure components, hooks logic; mock minimal.  
+• Integration: component + data layer; React Testing Library encourages user-centric tests.  
+• E2E: flows with Playwright/Cypress; data seeding, test users.  
+• Contract tests: API schemas; snapshot diffs for UI are fragile—prefer queries/roles/labels.  
+• Performance: React Profiler; user flows p95/p99.
+
+==============================================================================
+8) TYPESCRIPT — CORE CONCEPTS
+==============================================================================
+
+• Structural typing: compatibility by shape.  
+• Unions & narrowing: discriminant fields, type guards, control flow analysis.  
+• Generics: type parameters, constraints (`extends`), defaults; preserve inference.  
+• Utility types: `Partial`, `Pick`, `Omit`, `Required`, `Readonly`, `Record`, `NonNullable`, `ReturnType`, `Parameters`.  
+• `any` vs `unknown` vs `never`: avoid `any`; `unknown` forces checks; `never` for exhaustive cases.  
+• Literal & const assertions: `as const` for exact string/tuple types.  
+• Mapped/conditional types: transform types; distributive conditional pitfalls/uses.  
+• Declaration merging & module augmentation (advanced).  
+• tsconfig hygiene: `strict: true`, `noImplicitAny`, `noUncheckedIndexedAccess`, path aliases.
+
+==============================================================================
+9) TYPESCRIPT × REACT — PATTERNS, PITFALLS, BEST PRACTICES
+==============================================================================
+
+• Props & children:
+  - Prefer explicit prop types; `ReactNode` for renderable children; avoid `any`.
+  - Discriminated unions for variant components (e.g., “as” prop, size variants).
+• State & reducers:
+  - Action unions with discriminants; exhaustive `switch` to avoid missing cases.
+• Events & refs:
+  - Use proper event types; `ref` types differ for DOM vs custom components; forward refs for library-grade components.
+• Context:
+  - Define context value types; safe default (throw if used outside provider); split read vs write contexts to reduce re-renders.
+• Custom hooks:
+  - Generic hooks with typed inputs/outputs; return stable shapes; avoid returning bare functions that change identity needlessly.
+• Query libs (TanStack Query/SWR):
+  - Strongly type query keys, data, and mutations; infer DTOs; transform at the boundary for UI-friendly types.
+• Common pitfalls:
+  - Over-narrowing to `JSX.Element` instead of `ReactNode`; using enums where string unions suffice; leaking `any` from third-party libs; optional props without `?` defaults; forgetting null/undefined in unions.
+
+==============================================================================
+10) HIGH-VALUE INTERVIEW Q&A (CRISP ANSWERS)
+==============================================================================
+
+React Rendering & Hooks
+• Q: Why not use array index as a key?  
+  A: Breaks identity when order changes → bugs in state retention and animations; use stable IDs.
+
+• Q: `useEffect` dependency pitfalls?  
+  A: Missing deps create stale closures; extra deps cause loops. Rule: list everything used from scope; refactor long effects into smaller ones.
+
+• Q: `useMemo` vs `useCallback`?  
+  A: `useMemo` caches computed values; `useCallback` caches function identity; both only when they measurably reduce work.
+
+• Q: Controlled vs uncontrolled inputs?  
+  A: Controlled binds value to state (source of truth = React); uncontrolled uses DOM state + refs; controlled preferred for validation, but heavier.
+
+• Q: Suspense value?  
+  A: Declarative loading boundaries, consistent skeletons, and smooth transitions; pairs with concurrent rendering for responsiveness.
+
+Performance & State
+• Q: Where to put state?  
+  A: Co-locate where used; lift only when multiple consumers need it; avoid global by default.
+
+• Q: Prevent unnecessary re-renders?  
+  A: Stable props, memoized selectors, `React.memo`, context segmentation, avoid new objects/functions per render unless memoized.
+
+SSR / Server Components
+• Q: SSR vs SSG vs ISR trade-offs?  
+  A: SSR = fresh per request (higher cost); SSG = fast & cheap (stale risk); ISR = hybrid with scheduled/on-demand revalidation.
+
+TypeScript
+• Q: `type` vs `interface`?  
+  A: Both define shapes; `interface` can merge/extend; `type` handles unions, mapped/conditional types. Prefer `type` for advanced compositions; `interface` for public OO-like contracts.
+
+• Q: `unknown` vs `any`?  
+  A: `unknown` is safe (forces narrowing); `any` disables checking—contagious; avoid `any`.
+
+• Q: Discriminated unions advantage?  
+  A: Exhaustive compile-time checks for variant states (loading/success/error), reducing runtime bugs.
+
+• Q: How do you type a component that accepts different props based on a discriminant?  
+  A: Use a union of prop types with a literal discriminant (e.g., `variant: "a" | "b"`); leverage exhaustive switches.
+
+Testing
+• Q: What to test in React?  
+  A: User-observable behavior: roles/labels/text/ARIA, not implementation details; combine with integration tests for data flows.
+
+Accessibility
+• Q: Top a11y priorities?  
+  A: Semantics, labels, keyboard support, focus management, color contrast, and live regions for async updates.
+
+==============================================================================
+11) UNIVERSAL CHECKLISTS
+==============================================================================
+
+React Delivery Checklist
+• Keys stable and meaningful; no index keys for reordering lists.  
+• Effects: correct dependencies; cleanups defined; no data fetching in render.  
+• State placement: minimal lifting; context segmented; avoid global by default.  
+• Performance: measured with Profiler; memoization only where profiled.  
+• Bundles: code-splitting on routes/heavy components; analyze bundle size.  
+• UX: skeletons, optimistic updates with rollback; transitions for non-urgent updates.  
+• a11y: labels, roles, keyboard paths, focus management, contrast.
+
+TypeScript Quality Checklist
+• `strict: true`; eliminate `any` except well-documented escape hatches.  
+• Public component APIs typed with unions/ generics; avoid over-widening to `string` from literals.  
+• Discriminated unions for async states; exhaustive checks with `never`.  
+• Context & hooks fully typed; no `as unknown as` chains.  
+• DTO → ViewModel mapping at boundaries; no leaking raw backend types to UI.
+
+Team/Process Checklist
+• Linting (ESLint) + type checks in CI; fail on TS errors.  
+• Visual regression only for stable components; prefer RTL for behavior.  
+• Performance budgets; guardrails for bundle size per route.  
+• Error boundaries for critical trees; logging with correlation IDs.
+
+──────────────────────────────────────────────────────────────────────────────
+END OF SHEET
+──────────────────────────────────────────────────────────────────────────────

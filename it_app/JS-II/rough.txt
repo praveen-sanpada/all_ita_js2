@@ -1,0 +1,21 @@
+Python
+Advanced Python
+OOPs
+SOLID Principle
+Fast APIs
+Flask
+System Design
+DSA
+APIs
+SQL
+PostgreSQL
+Python DB ORMs
+MongoDB
+Cloud - AWS
+Devops - CICD, Docker, Kubernites
+Problem Solving
+Code Reviews
+React
+TypeScript
+Node 
+Express

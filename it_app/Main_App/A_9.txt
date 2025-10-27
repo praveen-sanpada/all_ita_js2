@@ -1,0 +1,289 @@
+# interview_behavioral_master.md
+# Behavioral Mastery — Introductory • Teamwork • Problem Solving & Debugging • Ownership • Adaptability • Communication • Leadership & Mentoring • Product/Impact
+# Copy–paste friendly, no code. Use as your personal playbook + answer bank.
+
+──────────────────────────────────────────────────────────────────────────────
+TABLE OF CONTENTS
+──────────────────────────────────────────────────────────────────────────────
+0) How to Answer Any Behavioral Q (STAR→STARR+)
+1) Introductory (Tell me about yourself, strengths/weaknesses, failures)
+2) Teamwork & Collaboration
+3) Problem Solving & Debugging
+4) Ownership & Accountability
+5) Adaptability & Learning
+6) Communication (upward, peer, cross-functional, customer)
+7) Leadership & Mentoring (Mid–Senior)
+8) Product & Impact Awareness
+9) Rapid-Fire Question Bank (by theme)
+10) Red Flags & Anti-patterns
+11) Story Bank Template (fill before interviews)
+12) 30/60/90-Day Plan Skeleton (if asked)
+
+==============================================================================
+0) HOW TO ANSWER ANY BEHAVIORAL Q (STAR→STARR+)
+==============================================================================
+
+Framework: **STARR+**  
+• **S**ituation: 1–2 sentences of context (scope, team, constraints).  
+• **T**ask: your specific responsibility/goal (measurable).  
+• **A**ctions: 3–5 high-leverage steps you took (verbs + why).  
+• **R**esult: quantified outcomes (metrics, time/cost/quality/risk).  
+• **R**eflection: key lesson + what you’d do differently.  
+**+** **Transfer**: how you’d apply the lesson to *this* role/team.
+
+Numbers cheat: ΔLatency, ΔDefects, ΔRevenue, ΔOps toil, ΔDev time, ΔCost, ΔRisk, ΔUptime, ΔCustomer NPS/CSAT.
+
+Tip: keep answers 60–120 seconds; longer only for leadership/incident deep dives.
+
+==============================================================================
+1) INTRODUCTORY
+==============================================================================
+
+### “Tell me about yourself” (60–75s)
+• **Now**: role + 1–2 signature strengths + problem spaces you love.  
+• **Then**: 2–3 highlights (impact + metric).  
+• **Next**: why this team/role (skills → business outcomes fit).
+
+**Template (fill):**  
+“I’m a __(role)__ focused on __(strengths)__ with impact in __(domains)__. Recently I __(win + metric)__. Earlier, I __(win + metric)__ and __(win + metric)__. I’m excited about __(team mission)__ because __(fit between your skills and their needs)__.”
+
+### Strengths (choose 2–3)
+• Systematic problem solving • Pragmatic execution • Ownership • Mentoring • Communication under pressure • Data-driven decisions
+
+### Weaknesses (pick a real one + mitigation)
+• Example: “Over-scoping v1” → mitigation: milestone slicing + guardrail metrics.  
+• Example: “Reluctant to delegate” → mitigation: explicit RACI + weekly coaching.
+
+### Failure/Setback (STARR+)
+Focus on: signal detected late → root cause → corrective & preventive actions → measurable recovery.
+
+==============================================================================
+2) TEAMWORK & COLLABORATION
+==============================================================================
+
+What good looks like: aligns incentives, clarifies contracts, assumes positive intent, resolves conflicts with data, documents decisions.
+
+**Checklist**
+• Stakeholders & incentives mapped?  
+• Interfaces/contracts documented (APIs, SLAs, handoffs)?  
+• Decision record (ADR) written?  
+• Feedback given/received using facts & impact?
+
+**Conflict story (template)**
+S: Misaligned priorities with X.  
+T: Ship Y by date with Z constraints.  
+A: 1) Put shared goals on paper 2) Quantified trade-offs 3) Proposed phased plan 4) Set check-ins.  
+R: Met date, 0 Sev-1s, +NPS 12 pts.  
+Reflection: Start joint success metrics earlier.
+
+**Giving feedback (behavior-impact-ask)**
+• Behavior: “In standups, we jump to solutions quickly.”  
+• Impact: “We miss edge cases; rework increased.”  
+• Ask: “Can we time-box 3 min for clarifying problem statements?”
+
+==============================================================================
+3) PROBLEM SOLVING & DEBUGGING
+==============================================================================
+
+**Debugging framework (O-R-B-I-F-P)**
+• **O**bserve: symptoms, scope, blast radius.  
+• **R**eproduce: minimal reproducible case.  
+• **B**isect: narrow the fault line (binary search, feature flags).  
+• **I**nstrument: logs/metrics/traces; add probes.  
+• **F**ix: smallest safe change; verify with tests.  
+• **P**revent: postmortem, guardrails, runbooks.
+
+**Incident story (template)**
+S: Outage on __ affecting __% users, p99 ↑ to __ms.  
+T: Restore SLO (99.9% avail), protect data.  
+A: 1) Declared incident & roles 2) Rate-limited & shed load 3) Rolled back bad deploy 4) Hot-patched cache key 5) Added circuit breaker.  
+R: Recovery in 18 min (SLO met), churn prevented est. $__, postmortem actions closed in 2 sprints.  
+Reflection: Add synthetic checks & pre-prod load tests.
+
+**Postmortem TL;DR (blameless)**
+What happened • Why it happened • User impact • Timeline • What went well • What needs improvement • Action items (owner/date).
+
+==============================================================================
+4) OWNERSHIP & ACCOUNTABILITY
+==============================================================================
+
+**Signals interviewers seek**  
+• You carry outcomes end-to-end (not just code).  
+• You surface risks early, propose options with trade-offs.  
+• You write/run the playbook (monitoring, alerts, docs, runbooks).
+
+**Missed deadline story (accountability)**  
+S/T: Committed X by Y; risk materialized (vendor delay).  
+A: Communicated early, de-scoped non-essentials, parallelized QA, daily risk updates, set new date with buffers.  
+R: Shipped v1-core on new date; stakeholder satisfaction maintained; retro changed dependency checks.  
+Reflection: Add explicit vendor SLOs & exit criteria.
+
+==============================================================================
+5) ADAPTABILITY & LEARNING
+==============================================================================
+
+**Patterns**  
+• Seek constraints → prototype → feedback cycles.  
+• Learn new stack via “thin slice” + shadowing experts + written notes.  
+• Convert ambiguity into options with impact/cost.
+
+**Story (new tech in 2 weeks)**  
+S: Needed to move to __ (tech) for __ reason.  
+A: Picked “Hello, Prod” slice; paired with SME; set learning goals; tracked perf vs baseline.  
+R: Prod in 10 days, p95 ↓ 35%, on-call load −40%.  
+Reflection: Keep a “learning log” & share back with team.
+
+==============================================================================
+6) COMMUNICATION (UPWARD, PEER, XFN, CUSTOMER)
+==============================================================================
+
+**Upward**: clarity, options, and asks.  
+• Status format: *Goal → Current → Risks → Next → Ask*.  
+• Bad news early; propose 2–3 options with impact/cost.
+
+**Cross-functional**  
+• Shared glossary; decision logs; acceptance criteria; demo early drafts.
+
+**Customers**  
+• Active listening → restate need → confirm success metric → small commit → fast feedback.
+
+**Difficult message (template)**  
+“Given __(constraint)__, Option A delivers __(impact)__ by __(date)__ with __(risk)__. Option B … I recommend A because __(reason)__; need __(resources/decision)__.”
+
+==============================================================================
+7) LEADERSHIP & MENTORING (MID–SENIOR)
+==============================================================================
+
+**Lead without authority**  
+• Frame mission & outcomes, not tasks.  
+• Create interfaces between teams; remove roadblocks; make others successful.
+
+**Mentoring**  
+• Diagnose level (Dreyfus/skill matrix).  
+• Set growth goals; pair with deliberate practice; feedback loop weekly.  
+• Celebrate small wins; create visibility.
+
+**Decision-making**  
+• Use RACI/DACI; time-box exploration; disagree-and-commit with a review checkpoint.
+
+**Low performance coaching**  
+• Specific behavior → impact → expectation → support plan → timelines → document.
+
+**Vision to roadmap**  
+• North star metric → themes → bet sizing → milestones → kill criteria.
+
+==============================================================================
+8) PRODUCT & IMPACT AWARENESS
+==============================================================================
+
+**Think “so what?”** Every task ties to a customer/job-to-be-done or a business metric.
+
+**Prioritization (RICE quick)**  
+• Reach × Impact × Confidence ÷ Effort → rank.  
+**Experimentation**  
+• Define guardrail metrics (latency, error rate); success metric (activation, conversion, retention).  
+• A/B basics: power, MDE, sample size, run duration, stop criteria.
+
+**Impact story**  
+S/T: Activation drop in funnel step 2.  
+A: Instrumented events, found form friction; shipped progressive form + copy test; added client-side validations.  
+R: +9.4% activation, −32% support tickets, ~\$X/mo.  
+Reflection: Add analytics to definition of done.
+
+==============================================================================
+9) RAPID-FIRE QUESTION BANK (BY THEME)
+==============================================================================
+
+**Introductory**  
+• Walk me through your background.  
+• Biggest strength? Weakness?  
+• Proudest project? A failure?
+
+**Teamwork & Collaboration**  
+• Conflict with a peer; how resolved?  
+• Cross-team dependency that slipped—what did you do?  
+• Time you changed someone’s mind.
+
+**Problem Solving & Debugging**  
+• Hardest prod bug you fixed.  
+• Time you shipped under severe constraints.  
+• How you run incidents & postmortems.
+
+**Ownership & Accountability**  
+• Missed a deadline—how handled?  
+• Took initiative without being asked.  
+• Project you’d run differently now.
+
+**Adaptability & Learning**  
+• New tech/domain you learned quickly.  
+• Ambiguous problem you structured.  
+• Pivot mid-project—what changed?
+
+**Communication**  
+• Delivering bad news.  
+• Explaining technical debt trade-off to non-engineers.  
+• Aligning stakeholders with different incentives.
+
+**Leadership & Mentoring**  
+• Coaching a junior; measurable growth.  
+• Leading without authority.  
+• Handling underperformance.
+
+**Product & Impact**  
+• A time you moved a metric.  
+• Prioritization under pressure.  
+• When data contradicted intuition.
+
+==============================================================================
+10) RED FLAGS & ANTI-PATTERNS
+==============================================================================
+
+• Vague outcomes; no metrics; “we” when only *you* acted (or vice-versa).  
+• Blameful tone; no reflection/learning; heroics over prevention.  
+• Process talk with no business/customer link.  
+• Over-index on tech novelty vs impact and reliability.  
+• Long meandering answers; no structure; no trade-offs.
+
+==============================================================================
+11) STORY BANK TEMPLATE (FILL 6–8 AHEAD OF TIME)
+==============================================================================
+
+| Story | Theme | One-liner | Situation (scope, constraints) | Actions (top 3) | Result (metrics) | Reflection & Transfer |
+|---|---|---|---|---|---|---|
+| 1 | Incident recovery | “Restored SLO in 18m via rollback+circuit breaker” | … | 1)… 2)… 3)… | p99 −70%, churn avoided \$… | Add pre-prod load tests; use same playbook here |
+| 2 | Conflict resolution | “Aligned X & Y via phased plan” | … | … | Launched on time; NPS +12 | Start joint KPIs earlier |
+| 3 | Metric lift | “Activation +9.4% with form redesign” | … | … | Support −32% | Add analytics to DoD |
+| 4 | Mentoring | “Mentee promoted in 9 months” | … | … | PR lead time −25% | Weekly growth plan |
+| 5 | Ownership | “De-risked vendor delay; hit revised date” | … | … | Kept roadmap intact | Vendor SLOs next time |
+
+(Add more: redesign, migration, cost reduction, reliability win, customer win.)
+
+==============================================================================
+12) 30/60/90-DAY PLAN SKELETON
+==============================================================================
+
+**30 days — Learn & map**
+• Understand product, users, SLOs, on-call, dashboards, roadmap.  
+• Ship a small win; fix a papercut; build trust.  
+• Document gaps; propose quick hits.
+
+**60 days — Deliver & de-risk**
+• Own a feature or reliability goal; add observability; reduce toil.  
+• Drive a cross-team decision (ADR); mentor a junior dev.  
+• Present a mini-retro with impact metrics.
+
+**90 days — Scale & shape**
+• Lead a project slice or tech initiative; define guardrails & KPIs.  
+• Improve a process (PR throughput, on-call burn).  
+• Draft next-quarter plan tied to business metrics.
+
+──────────────────────────────────────────────────────────────────────────────
+HOW TO PRACTICE (FAST LOOP)
+──────────────────────────────────────────────────────────────────────────────
+1) Pick 6 stories → fill the Story Bank.  
+2) Rehearse each in 90s STARR+ format with numbers.  
+3) Record yourself once; tighten openings & results.  
+4) Mix stories across themes so you don’t repeat.  
+5) After each interview, jot follow-ups to sharpen next time.
+
+# End of sheet

@@ -1,0 +1,671 @@
+############################################
+# Python (Core + Ecosystem)
+############################################
+1) What are the key differences between Python 2 and Python 3?
+2) How does Python execute a file, and what does `if __name__ == "__main__":` do?
+3) What is dynamic typing in Python?
+4) What is duck typing in Python?
+5) How do `is` and `==` differ in Python?
+6) How do you check the Python version from code and from the CLI?
+7) What is PEP 8, and why does it matter?
+8) Are Python programs interpreted, compiled, or both?
+9) What are f-strings, and how do they compare to `str.format()` and `%` formatting?
+10) What is the difference between `str()` and `repr()` outputs?
+11) How does Python manage memory and reference counts?
+12) What is the role of the garbage collector, and when does it run?
+13) What is the Global Interpreter Lock (GIL), and why does it exist?
+14) When should you prefer threads, processes, or `asyncio`?
+15) How do you create and activate a virtual environment on macOS/Linux/Windows?
+16) What belongs in `pyproject.toml` versus `requirements.txt`?
+17) What is the purpose of `__init__.py` in a package?
+18) What are absolute vs relative imports, and what are best practices?
+19) How would you structure a production-grade Python project?
+20) What is the difference between a Python module and a package?
+21) How do you profile Python code to locate bottlenecks?
+22) When would you choose `timeit` vs `cProfile`?
+23) What are shallow copies vs deep copies, and how do you create each?
+24) Why are mutable default arguments dangerous, and how do you avoid them?
+25) What does LEGB (Local/Enclosed/Global/Builtins) scope mean?
+26) How do closures work in Python? (Give a small example.)
+27) How do `*args` and `**kwargs` work in function calls?
+28) What are positional-only and keyword-only parameters, and when are they useful?
+29) What are type hints, and how are they enforced at development time?
+30) How do you run `mypy` or `pyright`, and what issues can they catch?
+31) What is a lambda function, and when should you avoid it?
+32) How do `map`/`filter`/`reduce` compare to list/set/dict comprehensions?
+33) How do decorators work, and how do you write one?
+34) How do you write a decorator that takes parameters?
+35) What are descriptors, and when are they useful?
+36) How do `@property`, `@staticmethod`, and `@classmethod` differ?
+37) What is method resolution order (MRO), and how does it work?
+38) What are data classes, and what are their limitations?
+39) When should you implement `__str__` vs `__repr__`?
+40) How do you implement equality and hashing for a custom class?
+41) What is `__slots__`, and when should you use it?
+42) What is the difference between iterables and iterators?
+43) How do generators work, and why are they memory-efficient?
+44) What does `yield from` do, and when should you use it?
+45) How do you send values into a generator using `.send()`?
+46) How do generator expressions differ from list comprehensions?
+47) How do context managers work, and how do you implement `__enter__`/`__exit__`?
+48) How does `contextlib.contextmanager` simplify writing context managers?
+49) What are `defaultdict`, `Counter`, and `deque`, and when would you use them?
+50) What is a `frozenset`, and when is it useful?
+51) How do Python dictionaries preserve insertion order?
+52) How does hashing affect dictionary and set performance?
+53) What are the time complexities of common list/set/dict operations?
+54) How does slicing work on lists, tuples, and strings?
+55) How do you merge dictionaries in Python 3.9+?
+56) How do you safely compare floating-point numbers?
+57) How do you format numbers, dates, and currencies in Python?
+58) What is `pathlib`, and why prefer it over `os.path`?
+59) How do you read and write text files with proper encodings?
+60) How do you process CSV, JSON, YAML, and XML reliably?
+61) How do you stream or chunk very large files?
+62) What is memory-mapped file access (`mmap`), and when should you use it?
+63) How do you compute file hashes using `hashlib`?
+64) How do you run subprocesses and safely capture output?
+65) How do you set timeouts and handle errors with `subprocess`?
+66) How do you configure the `logging` module for structured logs?
+67) How do you attach contextual data (e.g., request IDs) to logs?
+68) How do exceptions propagate, and how do `else`/`finally` behave?
+69) What is exception chaining, and how does `raise from` work?
+70) When should you define custom exception classes?
+71) How do you implement retries with exponential backoff and jitter?
+72) How do you ensure cleanup of resources if an operation fails?
+73) What is the difference between warnings and exceptions?
+74) When should you use `sys.exit()` vs raising `SystemExit`?
+75) How do you localize and internationalize Python applications?
+76) How do you work with time zones using `zoneinfo`?
+77) How do you schedule recurring jobs in Python (e.g., APScheduler)?
+78) How do you validate data using `pydantic` or `attrs`?
+79) What are `TypedDict` and `Protocol` in `typing`, and when to use them?
+80) How do you define and use generics in Python?
+81) How do you avoid circular imports in larger codebases?
+82) How do you build and publish a package to PyPI?
+83) What are console scripts (entry points), and how do you define them?
+84) How do you pin dependencies and create reproducible lock files?
+85) What is semantic versioning, and how do you apply it?
+86) How do pip-tools, Poetry, and Pipenv compare?
+87) How do you make builds reproducible in CI?
+88) How do you write unit tests with pytest fixtures and parametrization?
+89) How do you structure integration and end-to-end tests?
+90) How do you measure and enforce test coverage?
+91) How do you mock network calls and file I/O in tests?
+92) How do you test async code with pytest?
+93) How do you speed up slow test suites?
+94) How do you design idempotent functions and APIs?
+95) When is functional programming style useful in Python?
+96) How do you avoid global state and hidden dependencies?
+97) How do you design clear error messages and error contracts?
+98) What are the risks of `pickle`, and when should you avoid it?
+99) When (if ever) is it safe to use `eval`/`exec`?
+100) How do you integrate CPU-bound work in an async app safely?
+101) What are async context managers and async iterators?
+102) How do you handle cancellations and timeouts with `asyncio`?
+103) How do `asyncio.gather` and `asyncio.wait` differ?
+104) What are thread and process pools, and when to use each?
+105) How do you prevent deadlocks and race conditions in Python?
+106) How do you design producer–consumer pipelines with `queue`?
+107) What is backpressure, and how do you implement it?
+108) How do you share state across processes safely?
+109) How do you efficiently serialize large NumPy/Pandas objects?
+110) When would you choose PyPy, Cython, or Numba?
+111) How do you vectorize Python code with NumPy?
+112) How can C extensions release the GIL?
+113) How do you memory-profile a Python application?
+114) How do you detect and fix reference cycles?
+115) How do you optimize hot loops and attribute lookups?
+116) What runtime costs do exceptions, context managers, and decorators add?
+117) How do you detect the current OS/platform and CPU features?
+118) How do you implement health and readiness endpoints?
+119) How do you implement a clean deprecation path in libraries?
+120) How do you compare secrets in constant time and generate crypto-secure randoms?
+
+############################################
+# Object-Oriented Programming (OOP) — Core to Advanced
+############################################
+
+# 1) Fundamentals & Principles
+1) What is OOP, and what problems does it aim to solve?
+2) Explain the four pillars: encapsulation, abstraction, inheritance, and polymorphism.
+3) How do OOP and procedural programming differ? When choose one over the other?
+4) What is the difference between a class and an object (instance)?
+5) What is an interface/contract conceptually? How does it improve design?
+6) What is the difference between an abstract type and a concrete type?
+7) Explain “is-a” vs “has-a” relationships with examples.
+8) What is composition, and why is it often preferred over inheritance?
+9) What is dynamic dispatch, and how does it enable polymorphism?
+10) What is method overloading vs method overriding? (Language differences allowed.)
+11) What is late binding vs early binding?
+12) What is multiple inheritance, and what are its pros/cons?
+13) Explain cohesion and coupling; why do they matter?
+14) What is the Law of Demeter (“don’t talk to strangers”)?
+15) What are value objects vs entities (identity vs value equality)?
+
+# 2) Class Design & Object Lifecycle
+16) What belongs in a constructor? What anti-patterns should be avoided there?
+17) What is a factory (simple/static/factory method) and when use it?
+18) How do you prevent direct instantiation (e.g., singletons or factories)?
+19) What is object initialization vs construction vs configuration?
+20) How do you design immutable classes? Benefits and trade-offs?
+21) Copy semantics: shallow copy vs deep copy—when and how to implement?
+22) Equality: identity vs structural equality—how should equals/hash be implemented?
+23) How to design rich domain models vs anemic models—trade-offs?
+24) Encapsulation—how to expose state safely (getters/setters vs properties)?
+25) What are invariants? How do you enforce them?
+
+# 3) Abstraction & Interfaces
+26) Abstract classes vs interfaces/protocols—when to use which?
+27) How do “mixins/traits” work conceptually? Use cases and hazards.
+28) Structural typing (protocols) vs nominal typing—trade-offs.
+29) Designing stable interfaces—versioning and compatibility strategies.
+30) How to design extension points (hooks, callbacks, strategy injection).
+
+# 4) Inheritance & Polymorphism
+31) When is inheritance appropriate? Provide a decision checklist.
+32) How do you refactor an inheritance hierarchy that became too deep?
+33) Diamond problem—what it is and how languages resolve it (e.g., MRO).
+34) Subtype polymorphism vs parametric polymorphism (generics).
+35) Liskov Substitution Principle—practical examples and violations.
+
+# 5) Encapsulation & Information Hiding
+36) What should be private/internal vs public API?
+37) What are “friend”-style leaks (exposing internal collections)?
+38) How do you return read-only views or copies for safety/performance?
+39) Encapsulation vs testability—how to balance with seams and interfaces?
+40) Designing “tell, don’t ask” object interactions.
+
+# 6) SOLID & Other Principles
+41) Explain SOLID with small, concrete examples.
+42) Single Responsibility—how to detect violations (code smells)?
+43) Open/Closed Principle—how to extend behavior without modification?
+44) Interface Segregation—symptoms of “fat” interfaces.
+45) Dependency Inversion—constructor injection vs service locator.
+46) DRY, YAGNI, KISS—how to balance over-engineering vs pragmatism.
+
+# 7) Error Handling & Contracts
+47) Exceptions vs error codes—design considerations in OOP APIs.
+48) Class-specific exceptions hierarchy—why and how?
+49) Design by Contract—preconditions, postconditions, invariants in practice.
+50) How to make failure atomic and keep objects in valid states.
+
+# 8) Concurrency & OOP
+51) Thread safety in OOP—shared mutable state pitfalls.
+52) Concurrency models—actors, immutability, message passing.
+53) Synchronization granularity—coarse vs fine and performance trade-offs.
+54) Designing reentrant and idempotent methods.
+55) How to encapsulate locks or async primitives behind class APIs.
+
+# 9) Persistence, Serialization, and Boundaries
+56) How to design persistence-agnostic domain models (ORM leakage control).
+57) Serialization formats—impact on encapsulation and versioning.
+58) Aggregate roots and repositories—responsibilities and boundaries.
+59) Mapping domain objects to DTOs—when and why?
+60) Lazy loading vs eager loading—effects on behavior and tests.
+
+# 10) Testing OOP Designs
+61) Unit testing object collaborations—mocks vs stubs vs fakes.
+62) Verifying behavior vs state—when to choose each.
+63) Testing polymorphism—shared contract tests per subtype.
+64) Fixture design: builders/object mothers vs factories.
+65) Detecting brittle tests from leaky abstractions.
+
+# 11) Performance & Memory
+66) Object churn and GC pressure—design patterns to reduce allocations.
+67) Flyweight pattern—when it helps, when it hurts readability.
+68) Cost of indirection/virtual calls—hot paths and micro-optimizations.
+69) Caching inside objects—coherence and invalidation strategies.
+70) Object pooling—benefits, hazards, and modern alternatives.
+
+# 12) Design Patterns (Creational)
+71) Factory Method vs Abstract Factory—differences and use cases.
+72) Builder pattern—fluent APIs and validation points.
+73) Prototype pattern—copy semantics and pitfalls.
+74) Singleton—why it’s controversial and safer alternatives (DI containers).
+
+# 13) Design Patterns (Structural)
+75) Adapter vs Facade—scope and intent differences.
+76) Decorator vs Proxy—similarities and key distinctions.
+77) Composite pattern—tree structures and uniform treatment.
+78) Bridge pattern—decoupling abstraction from implementation.
+79) Flyweight—state partitioning (intrinsic vs extrinsic).
+
+# 14) Design Patterns (Behavioral)
+80) Strategy vs State—how they differ conceptually.
+81) Observer (pub/sub) vs Mediator—eventing vs coordination.
+82) Command pattern—undo/redo and audit logging.
+83) Template Method vs Hooks—extensibility trade-offs.
+84) Chain of Responsibility—routing and fall-through logic.
+85) Visitor—double dispatch and when it’s appropriate.
+
+# 15) API & Library Design
+86) Fluent interfaces—ergonomics vs ambiguity.
+87) Method naming and discoverability—conventions that scale.
+88) Stable contracts—deprecation paths and semantic versioning.
+89) Defensive programming—validations and helpful error messages.
+90) Backward compatibility—binary vs source compatibility concerns.
+
+# 16) Refactoring & Smells
+91) God object, long parameter list, feature envy—how to fix.
+92) Inappropriate intimacy between classes—symptoms and remedies.
+93) Primitive obsession—replacing with value objects.
+94) Switch on type vs polymorphism—refactoring approach.
+95) Shotgun surgery and divergent change—modularization strategies.
+
+# 17) Domain Modeling & DDD (lightweight)
+96) Ubiquitous language and bounded contexts—impact on class design.
+97) Entities vs value objects—identity and equality rules.
+98) Domain services vs application services—separation of concerns.
+99) Aggregates and invariants—transactional boundaries.
+100) Domain events—decoupling and eventual consistency.
+
+# 18) Language-Specific (Python-leaning, but generalizable)
+101) Constructors vs builders (e.g., Python __init__/__new__)—differences and uses.
+102) Method resolution order (MRO) in multiple inheritance—why it matters.
+103) Properties/getters/setters vs public attributes—Pythonic trade-offs.
+104) Data descriptors/non-data descriptors (e.g., @property) and use cases.
+105) Classmethod vs staticmethod vs instance method—when to use each.
+106) __slots__—memory/perf benefits and limitations.
+107) Dataclasses—advantages, pitfalls (mutability, hashing).
+108) Mixins—naming conventions, narrow responsibilities.
+109) Protocols/structural typing—duck typing with static checks.
+110) Context managers as objects—resource lifetime modeling.
+
+# 19) Security & Reliability
+111) Minimizing attack surface—principle of least privilege in APIs.
+112) Validating and sanitizing inputs at object boundaries.
+113) Designing deterministic, replay-safe behavior (idempotency).
+114) Secure handling of secrets/keys inside object graphs.
+115) Auditability—immutable events vs mutable state.
+
+# 20) Practical Scenarios
+116) You inherit a deep class hierarchy with duplicated logic—your refactor plan?
+117) A library exposes mutable internal lists—how to fix without breaking users?
+118) Your “manager/service” class keeps growing—how do you split responsibilities?
+119) Users need a new feature that breaks an interface—how do you evolve it safely?
+120) Performance regression due to object allocations—what design changes do you try first?
+
+############################################
+# SOLID Principles — Cheat Sheet + Examples + Qs
+############################################
+
+# 0) 60-Second Cheat Sheet
+S — Single Responsibility:
+  A class/module should have one reason to change.
+  Smells: God classes, doing I/O + business logic + formatting in one place.
+  Fix: Split by responsibility; extract functions/classes.
+
+O — Open/Closed:
+  Open for extension, closed for modification.
+  Smells: Switch/case by type, repeated if/elif on kind.
+  Fix: Add new behavior via new classes/strategies, not edits to existing ones.
+
+L — Liskov Substitution:
+  Subtypes must be substitutable for their base types without breaking correctness.
+  Smells: Overridden methods throw/relax preconditions/strengthen postconditions.
+  Fix: Prefer composition; refine contracts carefully; avoid “Square extends Rectangle”.
+
+I — Interface Segregation:
+  No client should be forced to depend on methods it does not use.
+  Smells: Fat interfaces; classes implementing no-op stubs.
+  Fix: Split interfaces by role; smaller, cohesive contracts.
+
+D — Dependency Inversion:
+  High-level modules depend on abstractions, not concretions.
+  Smells: New’ing concrete dependencies inside business logic.
+  Fix: Depend on interfaces/protocols; inject via constructor/factory/DI container.
+
+--------------------------------------------
+# 1) Tiny Python Examples (Bad -> Good)
+
+# S: Single Responsibility
+# Bad: one class does parsing + validation + persistence
+class OrderService:
+    def save_order(self, raw):
+        data = json.loads(raw)            # parsing
+        if not data.get("items"):         # validation
+            raise ValueError("no items")
+        with open("orders.json", "a") as f:  # persistence
+            f.write(json.dumps(data) + "\n")
+
+# Good: split responsibilities
+class OrderParser:
+    def parse(self, raw): return json.loads(raw)
+
+class OrderValidator:
+    def validate(self, data):
+        if not data.get("items"): raise ValueError("no items")
+
+class OrderRepo:
+    def save(self, data):
+        with open("orders.json", "a") as f: f.write(json.dumps(data) + "\n")
+
+class OrderService:
+    def __init__(self, parser, validator, repo):
+        self.parser, self.validator, self.repo = parser, validator, repo
+    def save_order(self, raw):
+        data = self.parser.parse(raw)
+        self.validator.validate(data)
+        self.repo.save(data)
+
+# O: Open/Closed (Strategy)
+from abc import ABC, abstractmethod
+
+class PriceRule(ABC):
+    @abstractmethod
+    def total(self, items): ...
+
+class RegularRule(PriceRule):
+    def total(self, items): return sum(i["price"] for i in items)
+
+class DiscountRule(PriceRule):
+    def total(self, items): return 0.9 * sum(i["price"] for i in items)
+
+class Cart:
+    def __init__(self, rule: PriceRule): self.rule = rule
+    def checkout(self, items): return self.rule.total(items)
+# Extend by adding a new PriceRule subclass; no Cart modification.
+
+# L: Liskov (avoid broken subtype)
+class Rectangle:
+    def __init__(self, w, h): self.w, self.h = w, h
+    def set_w(self, w): self.w = w
+    def set_h(self, h): self.h = h
+    def area(self): return self.w * self.h
+
+# Bad: Square overrides setters violating expectations of Rectangle users.
+# Better: don’t inherit; compose/validate invariant separately.
+
+# I: Interface Segregation (Protocols)
+from typing import Protocol, runtime_checkable
+
+@runtime_checkable
+class Printer(Protocol):
+    def print(self, doc: str) -> None: ...
+
+@runtime_checkable
+class Scanner(Protocol):
+    def scan(self) -> str: ...
+
+class SimplePrinter:
+    def print(self, doc: str) -> None: ...
+
+# D: Dependency Inversion (inject abstraction)
+class UserRepo(Protocol):
+    def get(self, user_id: int) -> dict: ...
+
+class SqlUserRepo:
+    def get(self, user_id: int) -> dict: ...
+
+class UserService:
+    def __init__(self, repo: UserRepo): self.repo = repo
+    def profile(self, user_id: int) -> dict: return self.repo.get(user_id)
+
+--------------------------------------------
+# 2) Interview Questions — Core → Advanced
+
+# Core (definitions & recognition)
+1) Define each SOLID principle in one sentence with a real-world example.
+2) What is a “reason to change” in SRP? Give 3 distinct reasons for one module.
+3) How does composition help uphold SRP and LSP?
+4) Show an if/elif cascade and refactor it to satisfy Open/Closed.
+5) Give an example where overusing inheritance violates multiple SOLID rules.
+6) Why is “Square extends Rectangle” a classic LSP violation?
+7) Provide a “fat interface” and split it to satisfy ISP.
+8) Contrast DIP with dependency injection (DI). Are they the same?
+9) How would you detect SOLID violations in a code review?
+10) What measurable outcomes improve when applying SOLID well?
+
+# Intermediate (trade-offs & refactoring)
+11) When can SRP be taken too far (class explosion)? Mitigations?
+12) Show a plugin architecture that demonstrates Open/Closed.
+13) Explain LSP in terms of design by contract (pre/postconditions).
+14) How do “null returns”, exceptions, and Option/Result types affect LSP?
+15) ISP vs package/module boundaries—how do you choose split points?
+16) Present 3 DI techniques (constructor, setter, factory) and trade-offs.
+17) How do you enforce DIP in Python where interfaces are informal?
+18) How do tests signal a SOLID problem (brittle, over-mocked, broad fixtures)?
+19) Give a migration strategy to introduce DIP into a legacy codebase.
+20) How do feature toggles interact with Open/Closed (extensibility vs dead code)?
+
+# Advanced (architecture & scaling)
+21) Map SOLID to hexagonal/clean architecture layers.
+22) Show how SRP influences microservice boundaries (bounded contexts).
+23) How to maintain LSP when adding caching, retries, or timeouts to adapters?
+24) What’s the impact of async/await on ISP and DIP (e.g., async repos)?
+25) How does SOLID guide public library API design and versioning?
+26) Discuss performance trade-offs: indirection (DIP) vs hot paths—practical tactics.
+27) How to use type systems/protocols/contracts to safeguard LSP at compile-time?
+28) Patterns that complement SOLID: Strategy, Command, Template Method—when?
+29) Anti-pattern tour: Service Locator, God Object, Shotgun Surgery—SOLID fixes?
+30) Describe a real incident where violating one SOLID rule caused a prod issue, and the refactor that fixed it.
+
+--------------------------------------------
+# 3) Smell → Principle → Refactor Playbook (Quick Map)
+
+- God Class / Long Class  -> SRP  -> Extract classes/modules by responsibility.
+- if/elif by type/kind
+
+
+
+# interview_buckets_cheatsheet.md
+# “Bucketed Tech Stack” — Interview-Focused Concepts (Copy-Paste Friendly, No Code)
+
+──────────────────────────────────────────────────────────────────────────────
+BUCKETS OVERVIEW
+──────────────────────────────────────────────────────────────────────────────
+1) Foundations: Python (Core & Advanced), OOP, SOLID, DSA, Problem Solving
+2) Backend APIs (Python): FastAPI, Flask, API Design (REST & GraphQL)
+3) Data & Persistence: SQL, PostgreSQL, Python ORMs, MongoDB
+4) System Design & Architecture
+5) Cloud & DevOps: AWS, CI/CD, Docker, Kubernetes, Observability
+6) Frontend: React, TypeScript
+7) Node Ecosystem: Node.js, Express.js
+8) Engineering Craft: Code Review
+
+Tip: In interviews, explain TRADE-OFFS. Give “when to use X vs Y” and failure modes.
+
+──────────────────────────────────────────────────────────────────────────────
+FOUNDATIONS
+──────────────────────────────────────────────────────────────────────────────
+## Python (Core & Advanced)
+• Data model & mutability: primitives vs containers; copy vs reference; shallow vs deep copy.
+• Iteration model: iterables, iterators, generators; when to stream vs materialize.
+• Error handling: exception taxonomy, finally/cleanup; fail fast vs graceful degradation.
+• Concurrency model: GIL overview; threads vs multiprocessing vs async-IO (I/O-bound vs CPU-bound).
+• Typing: static hints, Protocols/structural typing, benefits (docs, tooling, safety).
+• Packaging/runtime: venvs, dependencies, runtime config (env vars), logging basics.
+• Performance: algorithmic complexity first; profiling, hotspots, memory use.
+• “Explain like an owner”: Why this function/class exists, invariants, and contracts.
+
+## Object-Oriented Programming (OOP)
+• Pillars: Abstraction (what vs how), Encapsulation (hide internals), Inheritance (is-a), Polymorphism (many forms).
+• Composition > deep inheritance: smaller, swappable parts; fewer ripple effects.
+• Interfaces/contracts: preconditions, postconditions, invariants; substitutability.
+• Identity vs equality vs hashing: when objects should be immutable and hashable.
+• Multiple inheritance & MRO (Python): power + pitfalls; use small, behavior-only mixins.
+
+## SOLID Principles
+• S — Single Responsibility: one core reason to change; avoids “god classes.”
+• O — Open/Closed: extend via new behavior, avoid risky edits to stable code.
+• L — Liskov Substitution: subtype must not surprise callers; preserve contracts.
+• I — Interface Segregation: many small interfaces > one “fat” interface.
+• D — Dependency Inversion: depend on abstractions; inject dependencies for testability.
+
+## Data Structures & Algorithms (DSA)
+• Core structures: arrays, hash maps/sets, stacks/queues, heaps, trees/tries, graphs.
+• Patterns: two-pointers, sliding window, prefix sums, BFS/DFS, Dijkstra, union-find, DP.
+• Complexity: time/space trade-offs; amortized analysis; pruning; early exit.
+• Interview flow: clarify constraints → brute force → optimize → prove complexity → edge cases.
+
+## Problem Solving (Interview Mindset)
+• Clarify: inputs, outputs, constraints, failure modes, non-functional needs.
+• Think in trade-offs: correctness, performance, readability, cost, risk.
+• Validate with examples: typical + edge + adversarial cases.
+• Communicate: narrate approach; state assumptions; quantify complexity.
+
+──────────────────────────────────────────────────────────────────────────────
+BACKEND APIS (PYTHON)
+──────────────────────────────────────────────────────────────────────────────
+## FastAPI
+• ASGI & async-first: when async helps (I/O-bound); pitfalls (blocking calls).
+• Request/response validation: pydantic models, coercion, error shapes, defaults.
+• Dependency Injection: lifecycle management for DB/session/auth; test seams.
+• Background tasks & events: startup/shutdown hooks; offloading non-critical work.
+• Middleware: cross-cutting (auth, CORS, logging, rate-limit).
+• Security: OAuth2/JWT, scopes/roles, CSRF (where relevant), headers, rate limiting.
+• OpenAPI: auto docs; contracts for consumers; schema versioning.
+• Observability: structured logs, metrics, tracing; correlation IDs.
+
+## Flask
+• Minimal WSGI core: flexibility via extensions; sync by default.
+• App factory & blueprints: modularity, testability, configuration per env.
+• Request/app context: lifecycles, pitfalls mixing globals state.
+• Common extensions: ORM, migrations, auth; know the trade-offs vs FastAPI.
+• Deployment: production servers (gunicorn/uwsgi), workers, timeouts.
+
+## API Design (REST & GraphQL)
+• REST resources & verbs: nouns, pluralization, idempotency, safe vs unsafe methods.
+• Status codes & error envelopes: consistent schema; human + machine readable.
+• Pagination/filtering/sorting: cursor vs offset; stability & performance.
+• Versioning: URI vs header; backward compatibility strategy.
+• AuthN/Z: session/JWT/API key/OAuth2; least privilege; multi-tenant scoping.
+• Caching: HTTP semantics (ETag/Cache-Control), CDN, invalidation strategies.
+• GraphQL: schema design, query depth/complexity limits, N+1 avoidance (batching), caching by query shape, auth per resolver.
+
+──────────────────────────────────────────────────────────────────────────────
+DATA & PERSISTENCE
+──────────────────────────────────────────────────────────────────────────────
+## SQL (General)
+• Modeling: normalization vs denormalization; when each wins.
+• Joins: inner/left/right/full; anti/semi joins; join order and selectivity.
+• Indexing: B-tree basics; covering/partial; compound column order; write vs read cost.
+• Transactions: ACID; isolation levels (read committed, repeatable read, serializable); anomalies.
+• Query planning: EXPLAIN/ANALYZE; cardinality estimates; avoiding scans when indexes suffice.
+• Advanced: window functions, CTEs, materialized views, constraints for data quality.
+
+## PostgreSQL
+• MVCC: snapshots, autovacuum; bloat and maintenance.
+• Index types: B-tree, GIN/GiST (JSONB/search/geo), BRIN (wide tables).
+• JSONB: hybrid relational+document use; GIN indexes for keys/values.
+• Partitioning: range/hash; pruning; hot/cold data strategies.
+• Concurrency & locks: row/table locks, deadlocks, diagnosing waits.
+• Extensions: PostGIS, pg_trgm, citext; when they solve real problems.
+• Observability: pg_stat_statements; slow query logs; tuning basics (work_mem, shared_buffers).
+
+## Python ORMs (SQLAlchemy / Django ORM / Tortoise)
+• Object-relational mismatch: identity map, unit of work, session lifecycles.
+• Loading: lazy vs eager; N+1 read pitfall; selectin/joined loading trade-offs.
+• Migrations: schema evolution, backward compatibility, zero-downtime patterns.
+• Transactions: atomic blocks; retryable errors; idempotent application logic.
+• Repositories/specifications: boundaries for testability and separation of concerns.
+
+## MongoDB
+• Schema design: embed vs reference; one-to-few vs one-to-many vs many-to-many patterns.
+• Aggregation pipeline: stages, $lookup performance considerations, $facet for analytics.
+• Indexing: compound, partial, TTL; query shape stability; hinting and plan cache.
+• Transactions (multi-doc): when needed; performance costs; eventual vs strong consistency.
+• Replication & sharding: keys, hot shards, balancing, write concerns & read preferences.
+
+──────────────────────────────────────────────────────────────────────────────
+SYSTEM DESIGN & ARCHITECTURE
+──────────────────────────────────────────────────────────────────────────────
+• Availability & consistency: CAP theorem in practice; business tolerance for stale reads.
+• Scaling: vertical vs horizontal; stateless services; sticky vs stateless sessions.
+• Caching: client, CDN, reverse proxy, app, DB; invalidation tactics; TTL & stampede protection.
+• Asynchrony: queues/streams (SQS/Kafka); at-least-once vs exactly-once semantics; idempotency keys.
+• Backpressure & retries: exponential backoff, jitter, circuit breakers, bulkheads.
+• Data partitioning: sharding, consistent hashing; rebalancing strategies.
+• Observability: logs (structured), metrics (RED/USE), tracing; SLO/SLI/SLA; alert design.
+• APIs at scale: rate limiting, quotas, pagination guarantees, canary/AB deploys.
+• Security: authn/z boundaries, secrets management, zero trust fundamentals.
+• Cost: model workloads; pick storage classes; egress awareness; autoscaling triggers.
+
+──────────────────────────────────────────────────────────────────────────────
+CLOUD & DEVOPS
+──────────────────────────────────────────────────────────────────────────────
+## AWS (Core)
+• Identity & security: IAM least privilege, roles vs users, KMS; VPC/Subnets/NACLs/SGs.
+• Compute: EC2, ECS/EKS, Lambda; when to pick which; cold starts & autoscaling.
+• Data: RDS (Postgres), DynamoDB (access patterns), S3 (durability, classes, lifecycle).
+• Networking: ALB/NLB, Route 53, PrivateLink; hybrid connectivity.
+• Integration: SQS/SNS/EventBridge; Step Functions for orchestration.
+• Observability: CloudWatch, X-Ray, CloudTrail; tagging & cost allocation.
+
+## DevOps (CI/CD, Docker, Kubernetes)
+• CI/CD pipeline: lint → test → build → scan → artifact → deploy → verify → rollback.
+• Containerization: minimal images, non-root, health/readiness probes, resource limits.
+• Kubernetes: pods, deployments, services, ingresses; ConfigMap vs Secret; HPA; rolling vs blue/green vs canary.
+• Supply-chain & security: SBOM, image scanning, signing; secret rotation; least privilege.
+• Observability stack: logs (ELK/CloudWatch), metrics (Prometheus), traces (OpenTelemetry).
+
+──────────────────────────────────────────────────────────────────────────────
+FRONTEND
+──────────────────────────────────────────────────────────────────────────────
+## React
+• Component model: props vs state; lifting state; controlled inputs; forms.
+• Hooks: useState/useEffect/useMemo/useCallback/useRef; dependency arrays; avoiding stale closures.
+• Rendering & perf: reconciliation, keys, memoization, code-splitting, suspense boundaries.
+• State: local vs global (Context, libraries); caching remote data; optimistic updates.
+• Accessibility & UX: semantics, keyboard nav, focus mgmt; error boundaries; loading states.
+
+## TypeScript
+• Types vs interfaces; structural typing; declaration merging.
+• Narrowing: unions, type guards, discriminated unions; control flow analysis.
+• Generics: constraints, default generics, utility types (Partial, Pick, Omit, Record).
+• any vs unknown vs never: safety and ergonomics; strict mode; tsconfig essentials.
+• Interop: ambient types, third-party typings; module resolution and path aliases.
+
+──────────────────────────────────────────────────────────────────────────────
+NODE ECOSYSTEM
+──────────────────────────────────────────────────────────────────────────────
+## Node.js
+• Event loop & libuv: phases; why CPU-bound work blocks; offload strategies (workers, processes).
+• Async patterns: promises/async-await; error propagation; backpressure with streams.
+• Process mgmt: clustering, PM2, graceful shutdown; env-based configs.
+• Observability & perf: heap/CPU profiling; detecting leaks; structured logs.
+
+## Express.js
+• Routing & middleware: order of handlers; composition; reusable routers.
+• Validation & security: schema validation, CORS, headers, csrf/xss protections, rate limiting.
+• Errors & resilience: centralized error handling, timeouts, retries at client, idempotency.
+• Perf & ops: compression, caching headers, ETag; trust proxy behind load balancers.
+
+──────────────────────────────────────────────────────────────────────────────
+ENGINEERING CRAFT
+──────────────────────────────────────────────────────────────────────────────
+## Code Review (What interviewers listen for)
+• Checklist: correctness, readability, tests, coupling/cohesion, performance, security, docs.
+• Small PRs: single responsibility per change; clear titles; meaningful commit messages.
+• Smell radar: duplication, deep nesting, long functions, hidden state, mixed concerns.
+• Feedback style: specific, actionable, empathetic; propose alternatives + rationale.
+• Risk assessment: identify blast radius; plan phased rollouts, toggles, and rollbacks.
+
+──────────────────────────────────────────────────────────────────────────────
+FAST “EXPECTED QUESTIONS” CHEAT LIST (ONE-LINERS)
+──────────────────────────────────────────────────────────────────────────────
+• OOP vs composition? → Prefer composition to reduce coupling; inheritance for true is-a.
+• SOLID’s most abused? → SRP/OCP; avoid god objects; extend via new modules, not edits.
+• Async vs threads in Python? → Async for I/O-bound; processes for CPU-bound; GIL limits threads.
+• Avoid REST N+1? → Pagination + sparse fields + server-side joins/caching; for GraphQL use batching.
+• Postgres slow query first moves? → Check plan, add/selective indexes, rewrite joins/filters, reduce casts.
+• Mongo embed or reference? → Embed for bounded one-to-few; reference for unbounded/many-to-many.
+• Idempotency at scale? → Idempotency keys + dedupe store; safe retries with backoff & jitter.
+• Rate limiting? → Token/leaky bucket at edge; per-tenant quotas; 429 with Retry-After.
+• Cache invalidation? → TTL + explicit bust on write; versioned keys; stampede protection (single-flight).
+• K8s zero-downtime? → Readiness probes, surge/availability budgets, rolling or canary; sticky sessions avoided.
+• React re-render pain? → Keys, memoization, stable callbacks, avoid derived state; profile before optimizing.
+• TypeScript safety? → Prefer unknown over any; narrow aggressively; keep strict true.
+• Express security quick wins? → Helmet, validation, sanitized inputs, secure cookies, rate limiting.
+
+──────────────────────────────────────────────────────────────────────────────
+HOW TO ANSWER (STRUCTURE)
+──────────────────────────────────────────────────────────────────────────────
+1) Define the concept in one sentence.  
+2) Give a practical WHY (trade-off).  
+3) Outline the HOW (2–4 bullets).  
+4) Call out a PITFALL and how to avoid it.  
+5) Add a SHORT EXAMPLE scenario (verbal, no code).
+
+# End of sheet

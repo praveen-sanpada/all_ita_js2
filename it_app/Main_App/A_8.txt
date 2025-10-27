@@ -1,0 +1,240 @@
+
+# interview_engineering_craft_code_review.md
+# Engineering Craft — Code Review (Process • Checklists • Smells • Refactoring)
+# Copy–paste friendly, no code (just templates, lists, and examples)
+
+──────────────────────────────────────────────────────────────────────────────
+TABLE OF CONTENTS
+──────────────────────────────────────────────────────────────────────────────
+1) Goals & Principles
+2) Roles, SLAs, and Flow (Author ↔ Reviewer)
+3) Review Heuristics (How to read a diff fast)
+4) Global Checklists (all PRs) + Severity Labels
+5) Specialized Checklists (Backend/API, DB/Migrations, Frontend, Infra/IaC, Data)
+6) Common Code Smells (by category) → Refactor suggestions
+7) Refactoring Playbook (tiny → large), with “smell → remedy” map
+8) Risk & Blast Radius Scoring (decide block vs merge)
+9) Feedback Style & Examples (phrasing that lands)
+10) Process Anti-patterns to avoid
+11) Templates (PR template, Review checklist, Refactor plan)
+
+==============================================================================
+1) GOALS & PRINCIPLES
+==============================================================================
+
+• Improve correctness, clarity, and maintainability; reduce future risk.  
+• Keep scope small and purpose clear (single responsibility PRs).  
+• Prefer composition over cleverness; optimize for the next reader.  
+• Evidence beats opinion: link docs, perf numbers, specs.  
+• “Boy Scout Rule”: leave touched areas slightly cleaner.  
+• Default to empathy: criticize code, not people.
+
+Success = A change that is easy to understand, easy to test, and safe to deploy.
+
+==============================================================================
+2) ROLES, SLAs, AND FLOW (AUTHOR ↔ REVIEWER)
+==============================================================================
+
+AUTHOR PRE-SUBMIT
+• Small PRs (target ≤ 300 LOC changed; split otherwise).  
+• Self-review checklist run; tests pass locally/CI green; lint/format/type checks clean.  
+• Clear title + description: problem, approach, trade-offs, risks, rollback.  
+• Screenshots/recordings for UI; EXPLAIN plans for perf-critical SQL.  
+• Tag right owners (codeowners, security/data when relevant).
+
+REVIEWER SLA
+• First response within 1 business day.  
+• Prioritize high-risk diffs (schema changes, auth, billing, infra).  
+• Batch comments, propose alternatives, and justify blocks.
+
+FLOW
+1) Author opens PR → CI kicks in → auto checks pass/fail.  
+2) Reviewer skims high-level: files changed, PR description, test diffs.  
+3) Deep dive on hot paths and contracts; run locally if needed.  
+4) Severity-tag comments (Blocker/Major/Nit).  
+5) Author addresses; reviewer re-checks, approves.  
+6) Merge with a rollout plan (canary/feature flag) + monitoring.
+
+==============================================================================
+3) REVIEW HEURISTICS (HOW TO READ A DIFF FAST)
+==============================================================================
+
+• Start with PR description → understand intent & constraints.  
+• Scan file list: focus on public interfaces, shared libs, migrations, security-sensitive code.  
+• Read tests first: do they express intended behavior and edge cases?  
+• Trace the hot path: input → validation → business logic → I/O → output.  
+• “Two-minute model”: could you whiteboard the design after a quick read? If not, ask for clarification or decomposition.
+
+==============================================================================
+4) GLOBAL CHECKLISTS (ALL PRS) + SEVERITY LABELS
+==============================================================================
+
+GENERAL
+• ✅ Single clear purpose; scope not mixed (no “drive-by” refactors).  
+• ✅ Naming reflects intent; functions small; comments explain *why*, not *what*.  
+• ✅ Errors: actionable messages, no secrets; correct status codes; no silent catch.  
+• ✅ Logging: structured, leveled, rate-limited; correlation IDs propagated.  
+• ✅ Config: via env/flags; safe defaults; no secrets in code.  
+• ✅ Tests: happy path + edge + negative; deterministic; meaningful assertions.  
+• ✅ Performance: pagination/cursoring; no N+1; bounded loops; timeouts on I/O.  
+• ✅ Security: input validation, authz checks, output encoding, least privilege.  
+• ✅ Observability: metrics around new paths; dashboards/alerts updated if needed.  
+• ✅ Docs: README or ADR updated; API specs bumped and versioned.
+
+SEVERITY LABELS
+• 🔴 **Blocker**: correctness/security issues, broken contracts, data loss risk.  
+• 🟠 **Major**: hard-to-maintain design, perf red flags, missing tests for core path.  
+• 🟢 **Nit**: style, micro-naming, minor comments—non-blocking.
+
+==============================================================================
+5) SPECIALIZED CHECKLISTS
+==============================================================================
+
+BACKEND / API
+• REST semantics (idempotency, status codes), versioning strategy, pagination (cursor), validation schema, rate limits.  
+• GraphQL: depth/complexity limits, N+1 avoided (batching), field-level auth.  
+• Idempotency keys for retried POSTs; dedupe store behavior clarified.  
+• Timeouts/retries/backoff/circuit breakers on outbound calls.
+
+DB / MIGRATIONS
+• Safe expand-then-contract plan (backward compatible).  
+• Online migrations (no table locks for large tables); batched backfills.  
+• Indexes match query shapes; EXPLAIN plans shared.  
+• Data correctness constraints (FK, unique, checks) defined and tested.  
+• Rollback plan (+ feature flag / dual-write if needed).
+
+FRONTEND / UI
+• Accessible semantics (labels, roles, keyboard paths); focus management.  
+• State minimal & colocated; keys stable; no index keys for reordering lists.  
+• Network/cache behavior (SWR/Query) defined; error & empty states present.  
+• Bundle impact and code-splitting; no blocking main thread work.
+
+INFRA / IaC (Terraform/CloudFormation/K8s)
+• Least privilege IAM; security groups/NACLs tight; secrets from a manager.  
+• K8s: resource requests/limits set; probes correct; NetworkPolicies; RBAC scoped.  
+• Rollout strategy (canary/blue-green); autoscaling metrics sensible.  
+• Cost awareness: tags, lifecycle rules, instance sizing.
+
+DATA / ETL
+• Idempotent jobs; schema/versioning; late data handling; backfill strategy.  
+• SLAs/SLIs for freshness; sampling/quality checks; lineage documented.  
+• Partitioning & clustering; spill protections; privacy (PII masking).
+
+==============================================================================
+6) COMMON CODE SMELLS (BY CATEGORY) → REFACTOR SUGGESTIONS
+==============================================================================
+
+DESIGN & STRUCTURE
+• God object / long class → Extract Class/Module; SRP.  
+• Long function (> ~30–40 lines) → Extract Function; early returns.  
+• Feature envy (function uses foreign data heavily) → Move Function/Method.  
+• Shotgun surgery (one change requires edits everywhere) → Introduce Facade/Adapter; decouple via interfaces.  
+• Repeated conditionals → Strategy/Polymorphism; lookup tables.
+
+COUPLING & COHESION
+• Tight coupling to concrete deps → Depend on interface/abstraction; DI.  
+• Low cohesion (mixed responsibilities) → Split module; bounded contexts.
+
+COMPLEXITY
+• Deep nesting (> 3 levels) → Guard clauses; Decompose Conditional.  
+• Boolean soup → Introduce Parameter Object; named predicates.  
+• Magic numbers/strings → Named constants/enums.
+
+ERRORS & CONTRACTS
+• Exceptions used as control flow → Return result types or validations.  
+• Swallowed errors → Bubble up or map to domain errors; log with context.  
+• Invariants not enforced → Constructors/setters validate; assertions.
+
+PERFORMANCE
+• N+1 queries / chatty I/O → Batch, eager load, server-side joins, caching.  
+• Large payloads / “SELECT *” in hot paths → Select fields; compress; paginate.  
+• Unbounded loops / no timeouts → Add bounds; deadlines; cancellation.
+
+SECURITY
+• String-built SQL → Parameterized queries.  
+• Secrets in code/logs → Use secret manager; scrub logs.  
+• Insufficient authz checks → Enforce at boundary; test negative cases.
+
+CONCURRENCY
+• Shared mutable state → Confine mutation; immutables; locks or queues.  
+• Non-idempotent retries → Idempotency keys; dedupe.  
+• Missing timeouts/backoff → Add; tune jitter; set ceilings.
+
+==============================================================================
+7) REFACTORING PLAYBOOK (TINY → LARGE)
+==============================================================================
+
+MICRO (safe & quick)
+• Rename for clarity; extract variable; inline temporary; early return.  
+• Remove dead code; reduce visibility (internal/private); tighten types.  
+• Replace `if` ladder with map/dict dispatch.
+
+SMALL
+• Extract Function/Class/Module; Move Function to better owner.  
+• Introduce Parameter Object; encapsulate collection; clarify invariants.  
+• Split files by responsibility; create domain services vs helpers.
+
+MEDIUM
+• Replace Conditional with Polymorphism (Strategy/State pattern).  
+• Introduce Adapter/Facade around external deps; ports & adapters.  
+• Break cyclic dependencies; invert control with DI.
+
+LARGE
+• Strangler pattern: new module alongside old; route traffic gradually.  
+• CQRS split for read/write; denormalize read models.  
+• Event-driven flows; transactional outbox for reliable async.
+
+SMELL → REMEDY MAP
+• Long method → Extract Function, Introduce Explaining Variable.  
+• God class → Extract Class, Move Methods, Bounded Contexts.  
+• N+1 → Eager load/batch; repository aggregates.  
+• Duplicate logic → DRY with shared service/utility; ensure single source of truth.  
+• Leaky abstraction → Tighten interface; hide representation; add tests at boundary.
+
+==============================================================================
+8) RISK & BLAST RADIUS SCORING
+==============================================================================
+
+SCORE EACH 1–5 (low→high):  
+• Surface area (files/modules touched)  
+• Criticality (auth, billing, data correctness)  
+• Operational risk (migrations, infra changes, rollout complexity)  
+• Reversibility (can rollback quickly?)  
+• Observability (can detect failure fast?)  
+
+Decision:  
+• 4–7 → Merge with normal guardrails.  
+• 8–12 → Require second reviewer; staged rollout/canary.  
+• 13–25 → Split PR, add feature flag, dedicated test plan & on-call alignment.
+
+==============================================================================
+9) FEEDBACK STYLE & EXAMPLES (PHRASING THAT LANDS)
+==============================================================================
+
+TONE & FORMAT
+• Label severity (Blocker/Major/Nit).  
+• State observation → impact → suggestion → (optional) reference.
+
+EXAMPLES
+• **Blocker:** “`/users/export` lacks pagination. Impact: memory blow-ups and timeouts. Suggest cursor-based pagination with stable sort on `created_at`.”  
+• **Major:** “This function mixes validation, IO, and mapping. Hard to test. Suggest extracting validator and repository; keep mapping here.”  
+• **Nit:** “Name `policy` → `retryPolicy` for clarity.”
+
+When disagreeing: “I think X because …; if Y is a hard requirement, we can accept with a TODO/issue.”
+
+==============================================================================
+10) PROCESS ANTI-PATTERNS TO AVOID
+==============================================================================
+
+• Drive-by refactors mixed with feature changes (hide real diff).  
+• Rubber-stamp approvals or “LGTM” without reading.  
+• Mega-PRs that stall for days; split early.  
+• Bikeshedding on nits while blockers remain.  
+• “Works on my machine” merges without CI/rollout plan.  
+• No ownership: comments with no follow-through or acceptance criteria.
+
+==============================================================================
+11) TEMPLATES (COPY–PASTE)
+==============================================================================
+
+PR TEMPLATE

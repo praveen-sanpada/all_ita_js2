@@ -1,0 +1,26 @@
+Foundations
+Python (Core & Advanced), Object-Oriented Programming (OOP), SOLID Principles, Data Structures & Algorithms (DSA), Problem Solving
+
+Backend APIs in Python
+FastAPI, Flask, API Design (REST & GraphQL)
+
+Data & Persistence
+SQL, PostgreSQL, MongoDB, Python ORMs (SQLAlchemy / Django ORM / Tortoise ORM)
+
+System Design & Architecture
+System Design (scalability, reliability, performance), architectural patterns
+
+Cloud & DevOps
+AWS, CI/CD, Docker, Kubernetes, Observability basics
+
+Frontend
+React, TypeScript
+
+Node Ecosystem (optional full-stack breadth)
+Node.js, Express.js
+
+Engineering Craft
+Code Review (process, checklists, smells, refactoring)
+
+Behvaiourl
+Introductory, Teamwork & Collaboration, Problem Solving & Debugging, Ownership & Accountability, Adaptability & Learning, Communication, Leadership & Mentoring (Mid–Senior), Product & Impact Awareness

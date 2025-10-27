@@ -1,0 +1,20 @@
+Python (Core & Advanced)
+Object-Oriented Programming (OOP)
+SOLID Principles
+FastAPI
+Flask
+System Design
+Data Structures & Algorithms (DSA)
+API Design (REST & GraphQL)
+SQL
+PostgreSQL
+Python ORMs (e.g., SQLAlchemy, Django ORM, Tortoise ORM)
+MongoDB
+Cloud (AWS)
+DevOps (CI/CD, Docker, Kubernetes)
+Problem Solving
+Code Review
+React
+TypeScript
+Node.js
+Express.js

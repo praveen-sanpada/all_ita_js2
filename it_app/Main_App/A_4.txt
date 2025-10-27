@@ -1,0 +1,247 @@
+# interview_system_design_guide.md
+# System Design — Scalability • Reliability • Performance • Architectural Patterns
+# Concepts, checklists, and high-value interview Q&A (Copy–paste friendly, no code)
+
+──────────────────────────────────────────────────────────────────────────────
+TABLE OF CONTENTS
+──────────────────────────────────────────────────────────────────────────────
+1) Core Principles & Trade-offs (CAP, PACELC, Consistency, Availability math)
+2) Scalability (vertical vs horizontal, partitioning, caching, queues)
+3) Reliability (fault tolerance, replication, failover, resilience patterns)
+4) Performance (latency budgets, profiling, hot paths, data locality)
+5) Architectural Patterns (monolith, modular monolith, microservices, hexagonal, CQRS/ES, saga, BFF, etc.)
+6) Storage & Data (RDBMS vs NoSQL, sharding, indexing, CDC, OLTP vs OLAP)
+7) Networking & Delivery (LBs, CDN, API gateways, rate limits)
+8) Observability & Operations (SLI/SLO/SLA, logs/metrics/traces, autoscaling)
+9) Security & Multi-tenancy (authn/z, isolation models)
+10) High-Value Interview Q&A (crisp answers)
+11) Quick Math & Rules of Thumb (cheat box)
+12) Design Flow & Checklists (how to answer any design prompt)
+
+==============================================================================
+1) CORE PRINCIPLES & TRADE-OFFS
+==============================================================================
+
+• CAP: Under partition, must choose C (strong consistency) or A (availability).  
+• PACELC: Else (no partition) trade latency vs consistency; during partition, availability vs consistency.  
+• Consistency spectrum: strong → bounded staleness → session → read-my-writes → eventual.  
+• Availability math: overall availability = product of component availabilities (independent).  
+• Latency vs throughput: improve one can hurt the other; balance with queues & backpressure.  
+• State placement: put data near compute (or compute near data) to reduce tail latency.
+
+==============================================================================
+2) SCALABILITY
+==============================================================================
+
+Vertical vs Horizontal
+• Scale-up: bigger machine (fast, limited ceiling).  
+• Scale-out: more nodes (complex, resilient, cost-effective at scale).
+
+Partitioning (Sharding)
+• Keys: uniform distribution, query affinity, avoid hotspots (e.g., hashed, composite).  
+• Rebalancing: consistent hashing, range splits, auto-rebalance.  
+• Cross-shard ops: scatter-gather, fan-out limits, avoid transactions across shards.
+
+Caching
+• Layers: client → CDN → edge → reverse proxy → app → DB/cache.  
+• Patterns: cache-aside (read-through), write-through, write-back; stampede protection (single-flight, jittered TTL).  
+• Keys & invalidation: versioned keys, event-driven busting, bounded TTLs.
+
+Queues & Streams
+• Decouple producers/consumers, smooth spikes, enable async work.  
+• Delivery semantics: at-least-once (idempotency!), at-most-once, exactly-once (costly).  
+• Backpressure: rate limits, consumer scaling, DLQ, circuit breakers.
+
+==============================================================================
+3) RELIABILITY
+==============================================================================
+
+Replication & Failover
+• Sync vs async replication (RPO/RTO trade-off).  
+• Leader/follower, quorum writes/reads, failover automation.  
+• Multi-AZ/region strategy, data gravity & split-brain avoidance.
+
+Resilience Patterns
+• Retry with exponential backoff + jitter; hedged requests for tail latency.  
+• Circuit breaker, bulkhead isolation, timeouts, load shedding.  
+• Idempotency keys for retried writes, dedupe store.
+
+==============================================================================
+4) PERFORMANCE
+==============================================================================
+
+Latency Budgets
+• Budget end-to-end (p50/p95/p99); know service-level budgets per hop.  
+• Reduce network trips, batch, coalesce, compress, and precompute.
+
+Hot Paths & Data Locality
+• Profile first; keep hot structs small; avoid “SELECT *” on hot routes.  
+• Use read replicas for scale; pin hot data to memory (cache) or SSD.
+
+Tail Latency
+• Replicated reads with fastest-wins (careful with consistency).  
+• Shard-aware clients, pooling, connection reuse, warm caches.
+
+==============================================================================
+5) ARCHITECTURAL PATTERNS
+==============================================================================
+
+Deployment Shapes
+• Monolith: fast to build, easy to reason; scale vertically/horizontally as a unit.  
+• Modular Monolith: domain-modular boundaries, single deployable; good stepping stone.  
+• Microservices: bounded contexts per service, independent deploys; cost: ops/observability, consistency.
+
+Structural Styles
+• Layered (Presentation→App→Domain→Infra)  
+• Hexagonal / Ports & Adapters (domain-centric; adapters at boundary)  
+• Clean Architecture (entities/use-cases outer rings)  
+• Event-Driven (pub/sub, streams, eventual consistency)  
+• SOA with API Gateway (auth, rate limit, routing, observability, canary)
+
+Integration Patterns
+• CQRS: separate write/read models; read side denormalized for speed.  
+• Event Sourcing: state = events + fold; perfect audit; complex read models.  
+• Saga: orchestrate multi-service transactions with compensations.  
+• Outbox / Transactional Outbox: reliable event emission with DB.  
+• BFF (Backend for Frontend): per-client tailored APIs.  
+• Strangler Fig: incrementally replace legacy.
+
+Sidecar Patterns (Platform)
+• Sidecar/Adapter/Ambassador for cross-cutting (mTLS, retries, telemetry).  
+• Service Mesh: consistent policy, traffic shifting, mTLS, tracing.
+
+==============================================================================
+6) STORAGE & DATA
+==============================================================================
+
+OLTP vs OLAP
+• OLTP: many small transactions, normalized schema, strict constraints.  
+• OLAP: scans/aggregations, columnar stores, denormalized facts + dimensions.
+
+Indexing & Access Paths
+• Choose indexes for query shapes; compound index order matters.  
+• Write amplification vs read efficiency trade-off.
+
+Consistency & Isolation
+• RDBMS isolation (RC/RR/SI); optimistic vs pessimistic locks.  
+• NoSQL models: key-value, document, wide-column, graph; pick per access pattern.
+
+Change Data Capture (CDC)
+• Log-based CDC (binlog/oplog) for materialized views, search index sync, cache coherence.
+
+==============================================================================
+7) NETWORKING & DELIVERY
+==============================================================================
+
+• Load Balancing: L4 vs L7, consistent hashing, sticky vs stateless.  
+• CDN: cache static/dynamic with signed URLs, ETag/If-None-Match.  
+• API Gateway: routing, authz, rate limits, quotas, canary, WAF.  
+• Rate Limiting: token/leaky bucket, sliding window, per-tenant budgets.
+
+==============================================================================
+8) OBSERVABILITY & OPERATIONS
+==============================================================================
+
+• SLI/SLO/SLA: measure user-visible health; error budget drives release pace.  
+• Telemetry: structured logs, RED/USE metrics, distributed tracing with baggage/correlation IDs.  
+• Autoscaling: metric selection (CPU, queue depth, RPS, custom), cool-downs, predictive scaling.  
+• Runbooks: on-call rotations, alerts (actionable, deduped), incident response & postmortems.
+
+==============================================================================
+9) SECURITY & MULTI-TENANCY
+==============================================================================
+
+• AuthN/Z: OAuth2/OIDC, JWT/opaque tokens, scopes/ABAC/RBAC.  
+• Secrets: KMS/Vault, rotation, least privilege IAM.  
+• Multi-tenancy:  
+  - Shared DB + tenant key (cheap, guard with RLS).  
+  - Schema per tenant (middle).  
+  - DB per tenant (strong isolation, costly).  
+• Data privacy: encryption at rest/in transit, field-level encryption, key management.
+
+==============================================================================
+10) HIGH-VALUE INTERVIEW Q&A
+==============================================================================
+
+1) Q: CAP vs PACELC in practice?  
+   A: Under partition choose C or A (CAP). Else (no partition), PACELC says you trade Latency vs Consistency. Most prod systems tune per workload: e.g., strongly consistent writes, read-my-writes or eventual reads.
+
+2) Q: Keyset (cursor) vs offset pagination?  
+   A: Offset degrades at high N and is unstable under writes; cursor uses a stable sort key (e.g., created_at, id) for O(1) page transitions at scale.
+
+3) Q: Prevent cache stampedes?  
+   A: Single-flight locking, jittered TTLs, early refresh (refresh-ahead), and background warmers. Serve stale-while-revalidate when acceptable.
+
+4) Q: Idempotent writes at scale?  
+   A: Client sends idempotency key; server stores outcome keyed by it; retries return same result. Use unique constraints/upserts and outbox for exactly-once effects.
+
+5) Q: Handling spikes?  
+   A: Edge rate limits + queue buffering + autoscale consumers; load shedding for non-critical work; degrade gracefully (smaller responses, cached fallbacks).
+
+6) Q: Read path hot keys?  
+   A: Shard-aware caches, key hashing with replication, local caches, and precompute top-N with periodic refresh.
+
+7) Q: Multi-region active-active challenges?  
+   A: Conflict resolution (CRDTs/operational transforms), write routing (home region), global tables with quorum, latency vs consistency, failback plans.
+
+8) Q: Saga vs 2PC?  
+   A: 2PC is blocking and fragile across services; sagas (orchestration/choreography) use compensations for eventual consistency and resilience.
+
+9) Q: Circuit breakers vs retries?  
+   A: Retries handle transient failures; breakers prevent cascading failures when dependency is unhealthy. Use backoff + jitter; cap attempts; apply timeouts.
+
+10) Q: Tail latency control?  
+    A: Hedged requests, partial results, prioritization queues, isolation (bulkheads), and prefetching.
+
+11) Q: Choosing a shard key?  
+    A: High cardinality, evenly distributed, included in common queries; avoid monotonic keys unless hashed; plan for rebalancing.
+
+12) Q: When microservices overkill?  
+    A: Small team, fast iteration, low scale → prefer modular monolith; adopt microservices when boundaries, scale, and team structure justify ops cost.
+
+13) Q: Defining SLOs?  
+    A: Pick user-visible metrics (availability, latency p95, correctness); tie to error budget; align alerts to burn rate.
+
+14) Q: CDN for dynamic content?  
+    A: Cache fragments, personalize at edge with tokens, use ETag/conditional GET, or edge compute for light transforms.
+
+15) Q: What breaks horizontal scaling?  
+    A: Hidden shared state (sticky sessions), global locks, cross-node transactions, hot shards, and unbounded fan-out.
+
+==============================================================================
+11) QUICK MATH & RULES OF THUMB
+==============================================================================
+
+• Little’s Law: L = λ × W (in stable systems: items in system = arrival rate × time in system).  
+• Availability product: 99.9% × 99.9% ≈ 99.8% (independent failures). Add redundancy in parallel to improve.  
+• Backoff: exponential (e.g., 100ms * 2^n) + jitter; max attempts 3–5.  
+• CDN win: ~80–95% cache hit for static; aim for <50ms edge TTFB.  
+• Queue sizing: consumers ≥ ⌈peak λ / per-consumer capacity⌉; scale by lag and service time.  
+• P99 budget: reserve ~30–40% headroom vs steady state; tail controlled by isolation & retries.
+
+==============================================================================
+12) DESIGN FLOW & CHECKLISTS
+==============================================================================
+
+Answering Any System Design Prompt (flow)
+1) Clarify goals: users/RPS, latency targets (p50/p95/p99), data size, growth, consistency needs, failure tolerance.  
+2) API surface & data: critical entities, read/write mix, access patterns, hot keys.  
+3) High-level sketch: client/CDN → gateway/LB → services → caches/DBs/queues; list decisions & trade-offs.  
+4) Storage: choose models, partitioning, indexing, replication, backups, CDC.  
+5) Scalability: caching plan, sharding, read replicas, async processing.  
+6) Reliability: retries/backoff, circuit breakers, idempotency, failover, disaster recovery (RPO/RTO).  
+7) Security: authn/z, tenant isolation, secrets, PII handling.  
+8) Observability: SLI/SLOs, logs/metrics/traces, dashboards, alerts.  
+9) Capacity: rough sizing (peak RPS, storage, bandwidth), autoscaling triggers.  
+10) Risks & evolvability: feature flags, canaries, migrations, strangler plan.
+
+Red Flags to Avoid
+• Deep coupling between services; cross-service transactions by default.  
+• No TTLs/timeouts/retries; missing idempotency on writes.  
+• Cache without invalidation strategy; offset pagination at scale.  
+• Single points of failure; manual failover only.  
+• No SLIs; alerting on host metrics instead of user experience.
+
+──────────────────────────────────────────────────────────────────────────────
+END OF SHEET
+──────────────────────────────────────────────────────────────────────────────

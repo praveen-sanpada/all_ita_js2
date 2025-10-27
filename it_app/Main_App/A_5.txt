@@ -1,0 +1,245 @@
+# interview_devops_cloud_guide.md
+# AWS • CI/CD • Docker • Kubernetes • Observability Basics
+# Concepts, checklists, and high-value interview Q&A (Copy–paste friendly, no code)
+
+──────────────────────────────────────────────────────────────────────────────
+TABLE OF CONTENTS
+──────────────────────────────────────────────────────────────────────────────
+1) AWS (core services & patterns)
+2) CI/CD (pipelines, strategies, supply chain)
+3) Docker (images, builds, runtime)
+4) Kubernetes (workloads, networking, autoscaling, security)
+5) Observability Basics (logs, metrics, traces, SLI/SLO)
+6) Universal checklists
+7) High-value interview Q&A (crisp one-liners)
+
+==============================================================================
+1) AWS — CORE SERVICES & PATTERNS
+==============================================================================
+
+IDENTITY & NETWORKING
+• IAM: least privilege; roles > long-lived keys; resource-level policies; permission boundaries; SCPs for org guardrails.  
+• VPC: subnets (public/private), route tables, NAT gateways vs NAT instances, security groups (stateful) vs NACLs (stateless).  
+• DNS & edge: Route 53 (health checks, weighted/latency routing), CloudFront for CDN, WAF for L7 protections.
+
+COMPUTE
+• EC2: full control; choose families (general-purpose, compute-optimized, memory-optimized); autoscaling groups.  
+• ECS vs EKS vs Lambda:  
+  - ECS (Fargate/EC2): simpler container orchestration on AWS.  
+  - EKS: managed Kubernetes; portable and powerful, higher ops surface.  
+  - Lambda: serverless functions; great for event-driven, spiky workloads.
+
+STORAGE & DATA
+• S3: durability 11 9s, classes (Standard/IA/Glacier/One Zone), lifecycle rules, object versioning, presigned URLs.  
+• RDS (Postgres/MySQL), Aurora; Multi-AZ for HA; read replicas for scale; parameter groups, snapshots.  
+• DynamoDB: partition key design, GSIs/LSIs, provisioned vs on-demand, DAX cache, TTL, streams (CDC).
+
+INTEGRATION & EVENTS
+• SQS (queues), SNS (pub/sub), EventBridge (routing/scheduler), Step Functions (orchestration, retries, timeouts).  
+• API Gateway/ALB for HTTP; private links for internal APIs.
+
+OBSERVABILITY & SECURITY
+• CloudWatch (logs/metrics/alarms), X-Ray traces, CloudTrail audit.  
+• KMS for encryption; Secrets Manager/SSM Parameter Store; GuardDuty, Config, Security Hub.
+
+COST & TAGGING
+• Tagging standards (owner, env, app); rightsizing; savings plans/reserved instances; S3 lifecycle; data transfer awareness.
+
+COMMON PITFALLS
+• Over-permissive IAM (“*:*”).  
+• Public S3 buckets or open security groups.  
+• NAT gateway sprawl/cost; untagged resources.  
+• No timeouts/retries on SDK calls; missing DLQs.
+
+==============================================================================
+2) CI/CD — PIPELINES, STRATEGIES, SUPPLY CHAIN
+==============================================================================
+
+PIPELINE STAGES
+• Lint/format → unit tests → build → security scan (SCA/SAST/secret scan) → artifact → integration tests → deploy → smoke tests → rollback gates.
+
+ENVIRONMENTS
+• Dev → QA/Staging → Prod; identical IaC; feature flags for gradual release.
+
+DEPLOYMENT STRATEGIES
+• Rolling: replace pods gradually.  
+• Blue/Green: two environments, instant switch + easy rollback.  
+• Canary: small % traffic shift with metrics guardrails.  
+• GitOps: desired state in Git; reconcile via ArgoCD/Flux.
+
+ARTIFACTS & REPRODUCIBILITY
+• Immutable image tags (content-addressable digests); SBOMs; provenance (SLSA).  
+• Promotion: rebuild once, then promote same artifact across stages.
+
+SECURE SUPPLY CHAIN
+• Pin dependencies; sign images; scan images & IaC; protect secrets.  
+• PR gates: tests pass, coverage thresholds, policy checks.
+
+COMMON PITFALLS
+• Rebuilding per env (drift).  
+• Manual secrets in CI logs.  
+• Lack of rollback plan; “all-or-nothing” deploys without health checks.
+
+==============================================================================
+3) DOCKER — IMAGES, BUILDS, RUNTIME
+==============================================================================
+
+IMAGES & BUILDS
+• Layers & cache: order instructions from least to most volatile; leverage cache.  
+• Multi-stage builds: keep runtime images minimal; no dev tools in final.  
+• Base images: slim/distroless; pin versions; CVE scanning.
+
+SECURITY & USER
+• Non-root user in containers; read-only root FS where possible.  
+• Minimal attack surface: remove package managers, disable shells in runtime.
+
+RUNTIME & HEALTH
+• ENTRYPOINT vs CMD semantics; graceful shutdown (SIGTERM → SIGKILL).  
+• HEALTHCHECK to signal readiness to orchestrator.  
+• Resource limits: CPU/memory; avoid noisy neighbors.
+
+NETWORKING & STORAGE
+• Ephemeral containers; mount volumes for state; externalize stateful needs (DB, object storage).  
+• Bridge networks for local dev; overlay/CNI under orchestrators.
+
+COMMON PITFALLS
+• “Latest” tags; bloated images; logging to files (stdout/stderr instead).  
+• Writing app state to container FS; not handling signals.
+
+==============================================================================
+4) KUBERNETES — WORKLOADS, NETWORKING, AUTOSCALING, SECURITY
+==============================================================================
+
+CORE OBJECTS
+• Pod (smallest unit), ReplicaSet (count), Deployment (rollouts), StatefulSet (stable IDs/storage), DaemonSet (node-wide), Job/CronJob.  
+• Service: ClusterIP (internal), NodePort, LoadBalancer; DNS via CoreDNS.  
+• Ingress / Gateway: L7 routing; use controllers (Nginx, Traefik, AWS ALB, Gateway API).  
+• ConfigMap/Secret: configuration & sensitive data (use kms-backed stores when possible).  
+• HPA/VPA/Cluster Autoscaler: scale pods/resources/nodes.
+
+HEALTH, SCHEDULING & RESOURCES
+• Probes: liveness (restart), readiness (traffic), startup (slow boots).  
+• Requests/limits: inform scheduler, prevent resource contention; avoid setting only limits.  
+• Affinity/anti-affinity, topology spread constraints for availability.
+
+NETWORK & SECURITY
+• RBAC: least privilege; service accounts per workload.  
+• NetworkPolicies: restrict pod-to-pod traffic; default-deny policy then open.  
+• Pod Security (baseline/restricted), seccomp/AppArmor, drop capabilities.  
+• Secrets: avoid mounting as env for long-lived; rotate; CSI drivers for external secret stores.
+
+STORAGE
+• PV/PVC; StorageClasses; stateful data via StatefulSets; backups & restore plans.
+
+OPERATIONS
+• Rolling updates with maxSurge/maxUnavailable; canary via labels/selectors.  
+• Namespaces per env/team; quotas & limitRanges.  
+• Backups for etcd (managed in EKS); version skew awareness (control plane vs nodes).
+
+COMMON PITFALLS
+• No resource requests → poor scheduling; noisy neighbors.  
+• Liveness probe flapping → restart storms; misuse of probes.  
+• Cluster-wide wide-open NetworkPolicy; over-privileged RBAC.  
+• Logs written to files instead of stdout/stderr (no centralization).
+
+==============================================================================
+5) OBSERVABILITY BASICS — LOGS, METRICS, TRACES, SLI/SLO
+==============================================================================
+
+GOLDEN SIGNALS
+• RED (Rate, Errors, Duration) for services; USE (Utilization, Saturation, Errors) for resources.
+
+LOGS
+• Structured (JSON), contextual (request IDs, user/tenant, version).  
+• Centralize (CloudWatch/ELK/Datadog); control PII; retention and search.
+
+METRICS
+• Levels: system (CPU/mem), runtime (GC), app (RPS, latency, error rate), business (orders/min).  
+• Aggregations: p50/p95/p99 latency; SLIs reflect user experience.
+
+TRACES
+• Distributed tracing: propagate correlation/trace IDs across services (W3C TraceContext).  
+• Spans around external calls, DB queries; exemplars link metrics to traces.
+
+SLO/SLI/SLA
+• Define user-visible SLIs (availability, latency p95).  
+• SLO targets (e.g., 99.9%/30d); error budgets govern release velocity.  
+• Alert on burn rate, not single spikes; make alerts actionable.
+
+COMMON PITFALLS
+• Alert fatigue (too many, unowned).  
+• Missing correlation IDs; sampling set wrong (too low or none).  
+• No staging of dashboards/runbooks; tribal knowledge only.
+
+==============================================================================
+6) UNIVERSAL CHECKLISTS
+==============================================================================
+
+AWS DEPLOYMENT CHECKLIST
+• IAM least privilege; no static keys; rotate secrets.  
+• VPC: private subnets for apps/DB; SGs minimally open; WAF for public endpoints.  
+• Data: encryption at rest/in transit; backups + PITR where possible.  
+• Cost: tags, budgets, lifecycle rules, right-size instances.
+
+CI/CD CHECKLIST
+• Immutable artifacts; SBOM; signing; vulnerability & secret scanning.  
+• Automated tests + smoke tests post-deploy; progressive delivery (canary/feature flags).  
+• Rollback plan & runbook; change approvals for sensitive systems.
+
+DOCKER/K8S CHECKLIST
+• Multi-stage builds; non-root; small images; healthchecks.  
+• Set resource requests/limits; probes; NetworkPolicies; RBAC minimal.  
+• Centralized logs; metrics & traces wired; HPA with meaningful metrics.
+
+OBSERVABILITY CHECKLIST
+• Correlation IDs end-to-end; dashboards for RED; burn-rate alerts.  
+• SLOs documented; on-call rotation & incident playbooks.  
+• Synthetic checks from user geos; capacity headroom tracked.
+
+==============================================================================
+7) HIGH-VALUE INTERVIEW Q&A (CRISP ONE-LINERS)
+==============================================================================
+
+AWS
+• Q: IAM best practice?  
+  A: Roles with least privilege, no long-lived keys, SCP guardrails, permission boundaries for delegation.  
+• Q: ECS vs EKS vs Lambda?  
+  A: ECS simplest AWS-native orchestration; EKS for Kubernetes portability/power; Lambda for event-driven/serverless spikes.  
+• Q: Designing a VPC?  
+  A: Public subnets for ALBs/NAT, private for apps/DBs, separate SGs, flow logs on, egress via NAT.
+
+CI/CD
+• Q: Blue/Green vs Canary?  
+  A: Blue/Green swaps entire environments instantly; Canary shifts small traffic slices with metric guards for safer validation.  
+• Q: Ensure reproducible builds?  
+  A: Pin dependencies, deterministic Dockerfiles, immutable tags/digests, single build promoted across stages.
+
+Docker
+• Q: Why multi-stage builds?  
+  A: Keep runtime images tiny and secure; faster deploys; smaller attack surface.  
+• Q: Non-root containers?  
+  A: Limits blast radius; combine with read-only FS and dropped capabilities.
+
+Kubernetes
+• Q: Readiness vs Liveness vs Startup probes?  
+  A: Readiness gates traffic; Liveness restarts stuck apps; Startup delays other probes for slow boots.  
+• Q: HPA triggers?  
+  A: Prefer request-aware metrics (RPS, latency, custom) over CPU only; combine with pod requests/limits.
+
+Observability
+• Q: SLI vs SLO vs SLA?  
+  A: SLI = measurement, SLO = target, SLA = business contract; error budget = 1 − SLO.  
+• Q: Control alert fatigue?  
+  A: Alert on user-visible SLO burn rates with ownership/escalation; dedupe and add runbooks.
+
+CROSS-CUTTING
+• Q: Idempotent retries at scale?  
+  A: Idempotency keys, dedupe store, bounded retries with backoff+jitter, DLQs; trace IDs for correlation.  
+• Q: Prevent cache stampede?  
+  A: Single-flight, jittered TTLs, stale-while-revalidate, background refresh.  
+• Q: Secret handling in CI/K8s?  
+  A: External secret stores (KMS/Secrets Manager/HashiCorp Vault), mount as files, rotate, avoid env where possible.
+
+──────────────────────────────────────────────────────────────────────────────
+END OF SHEET
+──────────────────────────────────────────────────────────────────────────────
