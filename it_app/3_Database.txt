@@ -1,0 +1,1223 @@
+============================================================
+MySQL Interview Questions & Programming Tasks (150+)
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# 1) Fundamentals & Basics
+############################################
+1) What is MySQL? Key use cases and ecosystem.
+2) SQL vs MySQL (language vs RDBMS).
+3) MySQL vs PostgreSQL vs MongoDB—trade-offs and when to choose.
+4) What is a relational database? Tables, rows, relations.
+5) What is a primary key? Natural vs surrogate.
+6) What is a foreign key? ON DELETE/UPDATE actions.
+7) What are constraints? (PRIMARY KEY, UNIQUE, CHECK, FOREIGN KEY, DEFAULT, NOT NULL).
+8) CHAR vs VARCHAR—storage, padding, performance.
+9) INT vs BIGINT vs DECIMAL—precision, range, money types.
+10) DATE vs DATETIME vs TIMESTAMP—time zone & range nuances.
+11) Storage engines overview: InnoDB vs MyISAM vs MEMORY vs NDB.
+12) Character sets & collations (utf8mb4 vs utf8; case sensitivity).
+13) SQL modes (STRICT_TRANS_TABLES, ONLY_FULL_GROUP_BY).
+14) MySQL 5.7 vs 8.0—major features (CTEs, windows, roles, default utf8mb4).
+15) Normalization basics (1NF–3NF, BCNF) and denormalization trade-offs.
+
+############################################
+# 2) Database & Table Management
+############################################
+1) Create a database (CREATE DATABASE …) and set default charset/collation.
+2) Drop a database; safe practices.
+3) Create a table with constraints & engine/charset options.
+4) CREATE TABLE vs CREATE TABLE IF NOT EXISTS.
+5) Drop a table (DROP TABLE) and foreign key considerations.
+6) Rename table (RENAME TABLE) vs ALTER TABLE … RENAME.
+7) Add/modify/drop columns (ALTER TABLE)—algorithm & lock (INPLACE/INSTANT).
+8) Indexes—create/drop (btree, fulltext, spatial).
+9) Unique vs primary vs composite keys—differences.
+10) View table structure (DESCRIBE, SHOW COLUMNS, INFORMATION_SCHEMA).
+11) Generated columns (VIRTUAL vs STORED) and expression indexes.
+12) Default expressions (e.g., CURRENT_TIMESTAMP ON UPDATE).
+13) Temporary tables—scope & storage.
+14) Partitions—RANGE, LIST, HASH, KEY; management commands.
+
+############################################
+# 3) SQL Queries – Basic
+############################################
+1) SELECT basics; column lists vs SELECT *.
+2) WHERE filters; operator precedence.
+3) ORDER BY with multiple columns.
+4) ASC vs DESC; collation impact on sorting.
+5) LIMIT/OFFSET for pagination.
+6) DISTINCT and deduping patterns.
+7) LIKE and wildcard patterns; ESCAPE.
+8) IN, BETWEEN, IS NULL—is/not semantics.
+9) Logical operators AND/OR/NOT and short-circuiting.
+10) Aliases (AS) for columns and tables.
+
+############################################
+# 4) SQL Queries – Advanced
+############################################
+1) Aggregates: COUNT/SUM/AVG/MIN/MAX and NULL behavior.
+2) GROUP BY semantics; ONLY_FULL_GROUP_BY mode.
+3) HAVING vs WHERE.
+4) JOINs: INNER/LEFT/RIGHT/FULL OUTER (emulated), CROSS.
+5) Self-join use cases.
+6) Subqueries: scalar, correlated, derived tables.
+7) EXISTS vs IN; NOT EXISTS patterns.
+8) UNION vs UNION ALL—duplicates and sorting.
+9) WITH (CTEs) & recursive CTEs (8.0+).
+10) Window functions (OVER, PARTITION BY, ORDER BY; ROW_NUMBER, RANK, LAG/LEAD).
+
+############################################
+# 5) SQL & Built-in Functions
+############################################
+1) String: CONCAT, SUBSTRING, LENGTH/CHAR_LENGTH, REPLACE.
+2) Numeric: ROUND, CEIL, FLOOR, MOD, TRUNCATE.
+3) Date/Time: NOW(), CURDATE(), DATE_ADD/SUB, DATEDIFF, TIMESTAMPDIFF.
+4) Control flow: IF(), CASE WHEN.
+5) Conversion: CAST(), CONVERT(), BINARY.
+6) NULL handling: IFNULL(), COALESCE(), NULLIF().
+7) GROUP_CONCAT()—ordering, separators, limits.
+8) TRIM(), UPPER(), LOWER(), LPAD/RPAD.
+9) RAND() and random sampling patterns.
+10) Current timestamp/timezone; @@time_zone, CONVERT_TZ().
+11) JSON type & functions: JSON_EXTRACT, JSON_SET, JSON_TABLE (8.0+).
+
+############################################
+# 6) Indexing & Optimization
+############################################
+1) What is an index? B+Tree conceptual model in InnoDB.
+2) Types: PRIMARY, UNIQUE, SECONDARY, COMPOSITE, FULLTEXT, SPATIAL.
+3) Create/Drop index; functional/expression indexes (8.0+).
+4) Covering indexes; index condition pushdown.
+5) When NOT to index (low cardinality, small tables, heavy write).
+6) Prefix indexes (on long strings) and pitfalls.
+7) Invisible indexes (8.0+)—testing without dropping.
+8) EXPLAIN/EXPLAIN ANALYZE—reading plans, cost, rows, filtered.
+9) Optimizing SELECTs—sargable predicates, avoid functions on indexed columns.
+10) Optimizing JOINs—join order, proper keys, composite index order (leftmost prefix).
+11) Histograms & optimizer stats (8.0+)—ANALYZE TABLE.
+12) Query cache deprecation (8.0)—modern caching approaches.
+
+############################################
+# 7) Transactions, Concurrency & ACID
+############################################
+1) What is a transaction; START TRANSACTION/COMMIT/ROLLBACK.
+2) ACID properties; durability via redo logs.
+3) AUTOCOMMIT ON/OFF—effects.
+4) InnoDB vs MyISAM for transactions.
+5) Deadlocks—detection, prevention, SHOW ENGINE INNODB STATUS.
+6) Isolation levels: READ UNCOMMITTED/COMMITTED/REPEATABLE READ/SERIALIZABLE.
+7) MVCC in InnoDB—consistent reads, undo logs.
+8) Locking: row locks, gap locks, next-key locks; phantom reads.
+9) Explicit locks: SELECT … FOR UPDATE/LOCK IN SHARE MODE.
+10) Table locks—LOCK TABLES; when and why.
+
+############################################
+# 8) Stored Programs (Procedures, Functions)
+############################################
+1) Procedure vs function—differences (side effects, RETURNS, SQL SECURITY).
+2) CREATE PROCEDURE; delimiter usage; calling with CALL.
+3) CREATE FUNCTION; DETERMINISTIC, NO SQL, READS SQL DATA.
+4) Parameters: IN, OUT, INOUT; passing & retrieving.
+5) Error handling with SIGNAL/RESIGNAL; handlers (CONTINUE/EXIT).
+6) Return result sets from procedures (SELECT).
+7) Cursors in procedures—OPEN/FETCH/CLOSE.
+8) Variables & control flow (DECLARE, IF, LOOP, WHILE, REPEAT).
+9) SQL SECURITY DEFINER vs INVOKER; definer’s rights.
+10) DROP PROCEDURE/FUNCTION and dependency considerations.
+
+############################################
+# 9) Triggers & Events
+############################################
+1) Triggers—what/why; row-level only in MySQL.
+2) BEFORE/AFTER + INSERT/UPDATE/DELETE; NEW/OLD usage.
+3) CREATE TRIGGER syntax; multiple triggers per timing/event (8.0+).
+4) Drop trigger; SHOW TRIGGERS; INFORMATION_SCHEMA views.
+5) Use cases: audit, denorm sync, validation.
+6) Event scheduler—enabling and security.
+7) CREATE EVENT … ON SCHEDULE … DO …; recurring vs one-time.
+8) Drop/alter events; monitoring events.
+9) Triggers vs procedures—when to use which.
+10) Auditing with triggers—pros/cons and performance.
+
+############################################
+# 🔟 Views & (Pseudo) Materialized Views
+############################################
+1) What is a view? Logical vs physical storage.
+2) CREATE VIEW; column aliases.
+3) DROP/ALTER VIEW; security considerations.
+4) Updatable views—when allowed; WITH CHECK OPTION.
+5) View vs table—performance and constraints.
+6) Temporary vs permanent views (session scope).
+7) Views for row/column-level security (definer/invoker).
+8) Indexed views? (MySQL: no real indexed/materialized views).
+9) Joining views with tables—optimizer merging.
+10) Emulating materialized views via tables + triggers/events.
+
+############################################
+# 1️⃣1) Security & User Management
+############################################
+1) CREATE USER/ALTER USER/DROP USER.
+2) GRANT/REVOKE—global/db/table/column privileges.
+3) Password management—policies, validation plugins, expiration.
+4) SHOW GRANTS; listing users; MySQL 8 roles (CREATE/GRANT ROLE).
+5) Preventing SQL injection—parameterization, least privilege.
+6) Users vs roles; mapping and auditing.
+7) Restricting access to schemas/tables/columns.
+8) SSL/TLS for connections; REQUIRE SSL; server/client setup.
+9) Auditing user activity—audit log plugins/perf schema.
+10) Definer security for routines/views; dangers & best practices.
+
+############################################
+# 1️⃣2) Backup & Restore
+############################################
+1) Logical backups: mysqldump—consistent snapshots (--single-transaction).
+2) Restore from dump; order of objects; disabling FKs.
+3) Incremental backups—binary logs & GTIDs.
+4) Backup specific tables; where clauses; compression.
+5) Backup stored procedures, triggers, events.
+6) Restore a single table from a full dump.
+7) Export/import CSV/JSON—LOAD DATA INFILE considerations & security.
+8) Point-in-time recovery using binlogs.
+9) Automating backups (cron/systemd); rotation & verification.
+10) Logical vs physical backups (mysqlpump, Percona XtraBackup, Clone Plugin).
+
+############################################
+# 1️⃣3) Performance & Tuning
+############################################
+1) Slow query log; identifying offenders.
+2) Using EXPLAIN/ANALYZE to optimize.
+3) Monitoring: performance_schema, sys schema, SHOW GLOBAL STATUS.
+4) InnoDB buffer pool sizing & warming; flush & redo log size.
+5) Handling large datasets—partitioning, sharding strategies.
+6) JOIN tuning—join buffers, temp tables, indexes.
+7) Horizontal vs vertical scaling; ProxySQL/HAProxy patterns.
+8) Tuning InnoDB (io_capacity, flush_neighbors, doublewrite).
+9) Temp tables (disk vs memory); avoid large sorts.
+10) Optimizer hints (/*+ */) and optimizer_switch.
+11) Histograms, ANALYZE TABLE; persistent stats.
+12) Query rewrite plugins/proxy-based rewrites.
+
+############################################
+# 1️⃣4) Replication & High Availability
+############################################
+1) Replication basics; async/semisync; GTID vs file/pos.
+2) Row-based vs statement-based vs mixed binlog_format.
+3) Setting up replication—initial clone, CHANGE REPLICATION SOURCE/MASTER.
+4) Monitoring replication (SHOW REPLICA/SLAVE STATUS).
+5) Replication lag—causes & mitigation (parallel apply).
+6) Clustering: Group Replication/InnoDB Cluster vs classic replication.
+7) Replication vs clustering—conceptual differences.
+8) Read/write splitting with proxies; consistency considerations.
+9) Failover strategies—manual vs orchestrator/Router.
+10) Backups in replicated setups; backing up primary vs replicas.
+
+############################################
+# 1️⃣5) Practical SQL / Hands-On Tasks
+############################################
+1) Create an e-commerce schema (customers/products/orders/order_items/payments).
+2) Insert realistic sample data with FK integrity.
+3) SELECT queries with WHERE/ORDER BY/LIMIT; search products by name/price range.
+4) JOIN products with order_items to compute revenue per product.
+5) Aggregates with GROUP BY/HAVING—top categories by revenue.
+6) Subquery: top-N products per category (correlated + window alternative).
+7) Implement transactional order placement with stock decrement & rollback on failure.
+8) Stored procedure: add_new_user with validation and role assignment.
+9) Trigger: audit updates to orders (status, total, modified_by).
+10) View: customer order summary (lifetime value, last order date).
+11) Optimize a slow query using appropriate composite indexes; show EXPLAIN before/after.
+12) Query to get customer with highest total purchase (ties handled).
+13) Full backup using mysqldump; restore into a fresh instance.
+14) Restore only the orders table from a full dump.
+15) Implement MySQL user/auth for an app: least privilege and password policy.
+16) Queries dealing with NULL/defaults; COALESCE usage.
+17) Pagination query with stable ordering and total count.
+18) UNION vs UNION ALL—merge two similar datasets; dedupe.
+19) Bulk insert large dataset efficiently (LOAD DATA INFILE).
+20) Delete duplicate records keeping the latest by timestamp (CTE/window).
+21) Write a recursive CTE to build a category tree (parent/child).
+22) Use window functions to compute running totals and percentiles.
+23) Build JSON columns for flexible attributes; query with JSON_EXTRACT & indexes.
+24) Implement soft delete pattern; hide soft-deleted rows via view.
+25) Partition a large log table by RANGE on date; manage old partitions.
+26) Event to purge/archival of old data nightly.
+27) Design a role & grant script for read-only/reporting vs app users.
+28) Create a FULLTEXT search on product descriptions; boolean mode query.
+29) Emulate a materialized view with a table + triggers to maintain aggregates.
+30) Write a report query that joins a view and a table; profile with EXPLAIN ANALYZE.
+31) Implement SELECT … FOR UPDATE for concurrency-safe inventory decrement.
+32) Demonstrate a deadlock scenario and capture diagnostics.
+33) Use PERFORMANCE_SCHEMA to find top I/O consumers.
+34) Build an index on expression (LOWER(email)) and refactor queries to use it.
+35) Create SPATIAL index on POINT(lat, lon) and run a radius search.
+36) Generate a monthly cohort retention report using window & date functions.
+37) Implement idempotent upserts (INSERT … ON DUPLICATE KEY UPDATE).
+38) Write a safe migration altering a large table with ALGORITHM=INPLACE/INSTANT.
+39) Create invisible index; test plan impact; then drop or re-enable.
+40) Build a read replica; run read-heavy reports against it; validate lag handling.
+
+============================================================
+# Bonus: Quick Reference Prompts (Short-Answer Focus)
+============================================================
+• Explain MVCC & next-key locks with a simple example.
+• Why can ONLY_FULL_GROUP_BY break legacy queries and how to fix correctly?
+• How to choose composite index column order?
+• Why use utf8mb4 over utf8?
+• When to prefer DECIMAL over FLOAT/DOUBLE?
+• Why your query uses filesort/temp table; how to mitigate?
+• Difference between logical & physical backups; when to use each?
+• GTID pros/cons; enabling on an existing cluster?
+• GROUP_CONCAT pitfalls (truncation) and how to raise limits.
+• Pros/cons of JSON columns vs normalized tables.
+
+============================================================
+# End of MySQL Set
+============================================================
+
+============================================================
+MongoDB Interview Questions & Practical Tasks (150+)
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# 1) Fundamentals & Basics
+############################################
+1) What is MongoDB? Core features and typical use cases.
+2) SQL vs NoSQL—key differences and when to choose either.
+3) MongoDB vs MySQL/PostgreSQL—trade-offs and performance patterns.
+4) What is a document in MongoDB? (schema-flexible BSON record)
+5) What is a collection? How does it differ from a table?
+6) Database vs collection vs document—hierarchy and roles.
+7) What is BSON, and why does MongoDB use it?
+8) JSON vs BSON—types supported, size, speed, and metadata.
+9) What is an ObjectId? Structure (timestamp, machine, pid, counter).
+10) How does MongoDB store data internally (WiredTiger, compression)?
+11) What is the MongoDB server (mongod) vs mongos (router)?
+12) What are drivers? Client libraries and connection pools.
+13) Document size limits and nesting limits; best practices.
+14) What are capped collections? Characteristics and use cases.
+15) What is GridFS and when should you use it?
+
+############################################
+# 2) Database & Collection Management
+############################################
+1) Create a database (implicit by write or explicit via use/db.create).
+2) Drop a database safely; permissions and backups.
+3) Create a collection explicitly (options, validation).
+4) Implicit collection creation on first insert—pros/cons.
+5) Drop a collection and consequences (indexes/data loss).
+6) List databases (show dbs) and list collections (show collections).
+7) Collection stats (db.collection.stats())—key metrics to watch.
+8) Capped vs regular collections—how to choose and convert.
+9) Create a capped collection (size, max docs) and update limits.
+10) Time series collections—use cases and configuration.
+11) Schema validation (JSON Schema) on collections.
+12) Collations—locale-aware string comparison and indexing implications.
+
+############################################
+# 3) CRUD Operations – Basics
+############################################
+1) Insert one document—insertOne().
+2) Insert many documents—insertMany(); ordered vs unordered.
+3) Find all documents—find() cursor basics.
+4) Find by _id/ObjectId—ObjectId() helper nuances.
+5) Filter with simple conditions—equality and field presence.
+6) Comparison operators ($eq, $ne, $gt, $gte, $lt, $lte).
+7) Logical operators ($and, $or, $not, $nor).
+8) Update one—updateOne($set, $inc, $unset, $rename).
+9) Update many—updateMany(); multi-field updates.
+10) replaceOne() vs updateOne()—when to use replace.
+11) findOne() vs find() + limit—behavior and performance.
+12) Projections—include/exclude fields, dotted paths.
+13) Sorting basics—sort({ field: 1|-1 }).
+14) Limit and skip for basic pagination.
+
+############################################
+# 4) CRUD Operations – Advanced
+############################################
+1) deleteOne() vs deleteMany()—semantics and safety.
+2) Upserts—update with { upsert: true } patterns.
+3) Projections with computed fields (aggregation vs $project).
+4) Pagination patterns—skip/limit vs range-based (seek) pagination.
+5) Counting—countDocuments() vs estimatedDocumentCount().
+6) Existence checks—findOne(), countDocuments({ … }), $exists.
+7) findOneAndUpdate() and findOneAndDelete()—atomic read-modify-write.
+8) Array updates—$push, $addToSet, $pull, $pop, $each, $position.
+9) Array filters—$[<identifier>] for targeted array updates.
+10) Dot-notation for nested fields; positional operator $.
+11) Bulk operations—bulkWrite() for batched writes and throughput.
+12) Write concerns—w, j, wtimeout; durability trade-offs.
+13) Read concerns—local, majority, linearizable; consistency trade-offs.
+14) Hints—.hint() to force index usage (carefully).
+
+############################################
+# 5) Indexing & Performance
+############################################
+1) What is an index? B-Tree basics and selectivity.
+2) Types: single field, compound, unique, sparse, partial, TTL.
+3) Special: text, hashed, wildcard (***), geo (2dsphere/2d), columnstore.
+4) Create and drop indexes; naming conventions.
+5) How indexes speed queries (selectivity, covered queries).
+6) Covered queries—project only indexed fields to avoid fetch.
+7) explain()—winningPlan, stage analysis (IXSCAN/COLLSCAN).
+8) Ascending vs descending keys—impact on compound indexes.
+9) TTL index—auto-expire documents; use cases and caveats.
+10) Partial indexes—filter low-cardinality data for smaller indexes.
+11) Sparse indexes—index only docs with the field present.
+12) Wildcard indexes—index unknown/variable fields.
+13) Hidden indexes—test without dropping.
+14) When NOT to index—write-heavy, low-cardinality, small collections.
+
+############################################
+# 6) Aggregation Framework
+############################################
+1) Aggregation vs find—pipeline power and performance.
+2) Core stages: $match, $project, $group, $sort, $limit, $skip.
+3) $lookup—joining collections; localField/foreignField vs pipeline form.
+4) $unwind—array deconstruction and preserveNullAndEmptyArrays.
+5) $facet—multi-pipeline execution (data + metadata in one round-trip).
+6) $addFields/$set vs $project—differences and when to use.
+7) Accumulators—$sum, $avg, $min, $max, $push, $addToSet.
+8) $bucket/$bucketAuto—histograms and dynamic bucketing.
+9) $graphLookup—for recursive relationships (hierarchies).
+10) Window functions—$setWindowFields (moving avg, rank).
+11) $merge and $out—write pipeline results to collections.
+12) Optimization—place $match early, $project to trim fields, index for $lookup.
+
+############################################
+# 7) Schema Design & Data Modeling
+############################################
+1) Normalized vs denormalized—trade-offs in MongoDB.
+2) Embedding vs referencing—when to embed or reference.
+3) One-to-one modeling patterns.
+4) One-to-many—arrays vs separate collection references.
+5) Many-to-many—reference arrays, join collection patterns.
+6) Hierarchical data—parent references, child references, materialized paths.
+7) Handling large arrays—bucketing, pagination, or time-series.
+8) Pros/cons of embedding—atomicity vs duplication.
+9) Pros/cons of referencing—flexibility vs joins via $lookup.
+10) Designing for read vs write performance—workload-aware schemas.
+11) Time-series data modeling—measurement, meta, and granularity.
+12) Multi-tenant design—discriminator key, shared vs per-tenant databases.
+
+############################################
+# 8) Transactions, Sessions & Concurrency
+############################################
+1) What is a transaction in MongoDB; version support and constraints.
+2) When do you need multi-document transactions?
+3) Start/commit/abort a transaction with sessions.
+4) Single-document atomicity—updates are atomic per document.
+5) Isolation semantics—snapshot reads in transactions.
+6) Handling conflicts and write retries in transactions.
+7) Performance impact of transactions; anti-patterns.
+8) Retryable writes—idempotency tokens and guarantees.
+9) Read preference + transactions—rules and limitations.
+10) Write concern/Read concern in transactions—majority for durability.
+11) Distributed locks and patterns (advisory lock collection).
+
+############################################
+# 9) Replication & High Availability
+############################################
+1) What is replication? Oplog-based near real-time copying.
+2) Replica set—primary, secondaries, arbiter; voting and priorities.
+3) Automatic failover—election protocols, majority requirements.
+4) Configure a replica set—initiate, add members, priorities, hidden.
+5) Read preference: primary, primaryPreferred, secondary, secondaryPreferred, nearest.
+6) Replication lag—causes (slow disks, long ops) and mitigation.
+7) Majority writes—durability vs latency trade-offs.
+8) Head-of-line blocking—impact of large operations on replication.
+9) Backups on replica sets—choosing a node (hidden/secondary).
+10) Rollbacks—why they occur and how to avoid/minimize.
+11) Initial sync and resync—how they work and when to use.
+
+############################################
+# 🔟 Sharding & Horizontal Scaling
+############################################
+1) What is sharding and why use it?
+2) Sharding vs replication—scaling vs availability.
+3) Choosing a shard key—cardinality, frequency, monotonic pitfalls.
+4) Hashed vs ranged shard keys—pros/cons and balancing.
+5) Config servers, mongos router, and shard servers—roles.
+6) Chunking and balancing—how chunks move; hotspot detection.
+7) Querying sharded collections—targeted vs scatter-gather.
+8) Refining shard keys—compound keys and resharding strategies.
+9) Tag-aware sharding—pin data to specific shards/regions.
+10) Backups and restores in sharded clusters—cluster-wide consistency.
+11) Migrations impact on performance—best practices and windows.
+
+############################################
+# 1️⃣1) Security & Authentication
+############################################
+1) Creating users—roles, custom roles, and scopes.
+2) Roles vs privileges—built-in roles and custom role creation.
+3) Granting/revoking privileges—db.grantRolesToUser(), db.revokeRolesFromUser().
+4) Enabling authentication (–auth) and localhost exception.
+5) TLS/SSL—encryption in transit; server/client configuration.
+6) Authorization best practices—principle of least privilege.
+7) Auditing—database auditing options and integration.
+8) RBAC patterns for multi-tenant apps.
+9) SCRAM-SHA-1 vs SCRAM-SHA-256—differences and recommendations.
+10) Field Level Encryption (FLE) and encryption at rest (KMIP, cloud KMS).
+11) IP binding and network exposure—bindIp and firewall rules.
+
+############################################
+# 1️⃣2) Backup & Restore
+############################################
+1) mongodump/mongorestore—logical backups; options for large data.
+2) Export/import—mongoexport/mongoimport vs dump/restore.
+3) Logical vs physical backups—snapshots (LVM/EBS) and consistency.
+4) Back up a single collection vs entire DB/cluster.
+5) Restore a single collection into a different DB/collection.
+6) Automate backups—cron, retention, verification.
+7) Point-in-time recovery—oplog-based techniques.
+8) Incremental backups—oplog tailing and cloud tooling.
+9) Backing up sharded clusters—mongos routing and config metadata.
+10) Backups for replica sets—hidden secondary strategy.
+
+############################################
+# 1️⃣3) Performance & Monitoring
+############################################
+1) Profiler—enable/thresholds; analyze slow operations.
+2) serverStatus(), dbStats(), collStats()—key metrics to watch.
+3) Optimizing queries—sargable predicates, projections, index usage.
+4) Handling large datasets—partitioning by collections, TTL, archival.
+5) High write loads—batching, unordered bulk, journaling intervals.
+6) Monitoring—FTDC, Cloud/Atlas metrics, alerts and dashboards.
+7) Memory considerations—WiredTiger cache, OS cache, NUMA.
+8) Connection pooling—driver configuration and timeouts.
+9) Aggregation performance—$match early, $project to prune, $lookup index.
+10) Disk space optimization—compression, compact, reIndex implications.
+11) Validate/repair tools—when and how to use safely.
+12) Hinting and index intersections—benefits and caveats.
+
+############################################
+# 1️⃣4) Practical Coding / Tasks
+############################################
+1) Insert sample documents into a new collection (insertOne/insertMany).
+2) Find documents with compound filters ($and/$or/$in/$regex).
+3) Update a nested field ($set with dot-notation) across many docs.
+4) Delete documents by condition and verify counts.
+5) Create indexes on frequently queried fields (single & compound).
+6) Write an aggregation to compute total sales per customer.
+7) Join customers with orders using $lookup (pipeline form).
+8) Filter with $match and $regex; case-insensitive via collation.
+9) Project only specific fields and computed fields ($project).
+10) Sort and paginate results with stable range pagination (seek method).
+11) Unwind an array and regroup ($unwind → $group).
+12) Group by category and compute averages and top-N.
+13) Use $facet to return results + total count in one pipeline.
+14) Use transactions to insert multiple related docs atomically.
+15) Create a capped collection and stream writes to it.
+16) Implement retryable writes and idempotent upserts.
+17) Backup a collection using mongodump; restore it elsewhere.
+18) Handle a replica set failover in the driver; verify retry.
+19) Shard a large collection with an appropriate shard key.
+20) Query a sharded collection with a targeted query; compare scatter-gather.
+21) Detect duplicates using aggregation ($group by key, count > 1).
+22) Add a TTL index to auto-delete expired session docs.
+23) Create RBAC roles and users for read-only analytics vs app writes.
+24) Optimize an aggregation pipeline (reorder stages, add indexes).
+25) Use array operators—$push/$addToSet/$pull with $each/$slice.
+26) $elemMatch queries for arrays of objects (multi-criteria).
+27) Implement cursor-based pagination with _id or another unique key.
+28) Find docs with missing or null fields ($exists, $type, $eq: null).
+29) Create a read-only view via aggregation ($project/$match).
+30) Perform a bulkWrite() to upsert many records efficiently.
+31) Build a time-series collection; write and query by time buckets.
+32) Add a partial index for active=true documents; compare query plans.
+33) Create a text index and run text search with scoring.
+34) Use a geo index (2dsphere) and run a near query.
+35) Implement soft deletes and hide rows with a view.
+36) Build a change stream to watch inserts and send notifications.
+37) Write a $graphLookup pipeline to traverse hierarchical data.
+38) Use $setWindowFields to compute moving averages.
+39) Create a wildcard index to support ad-hoc analytics.
+40) Implement field level encryption for a sensitive field.
+41) Add hidden index → test plan with hint → unhide/drop decision.
+42) Design a multi-tenant schema (tenantId discriminator) and apply partial indexes.
+43) Benchmark insert throughput with ordered vs unordered writes.
+44) Build a job queue collection and process with findOneAndUpdate + $setOnInsert.
+45) Reshard a collection (if supported) or refine a shard key strategy.
+46) Validate schema with JSON Schema; reject malformed writes.
+47) Add collation to support locale-specific sorting and case-insensitive search.
+48) Build GridFS upload/download for large files; test chunk sizes.
+49) Write a migration script that backfills computed fields in batches.
+50) Create operational dashboards using system metrics and profiled queries.
+
+============================================================
+# Bonus: Short-Answer Prompts & Quick Checks
+============================================================
+• ObjectId parts—how to extract timestamp from _id.
+• Why prefer utf8 over legacy encodings; collation caveats.
+• Why skip/limit pagination can be slow; alternatives.
+• How to choose compound index key order and why it matters.
+• Effects of $lookup without indexes; how to fix.
+• Why majority writeConcern on critical data.
+• How snapshot reads work in multi-document transactions.
+• Consequences of monotonically increasing shard keys (hot shard).
+• Why denormalization is common in MongoDB and how to control duplication.
+• How change streams behave across replica sets vs sharded clusters.
+
+============================================================
+# End of MongoDB Set
+============================================================
+
+============================================================
+GraphQL Interview Questions & Practical Tasks (150+)
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# 1) Fundamentals & Basics
+############################################
+1) What is GraphQL and why was it created?
+2) GraphQL vs REST—key differences and trade-offs.
+3) When should you NOT use GraphQL?
+4) Core building blocks: schema, types, fields, arguments, resolvers.
+5) What are operation types (query, mutation, subscription)?
+6) How does GraphQL enable strong typing and introspection?
+7) What is a selection set? How does it shape the response?
+8) What are variables in GraphQL operations and why use them?
+9) Aliases—what problem do they solve?
+10) Directives—what are @include and @skip used for?
+11) How does GraphQL handle versioning (deprecations vs versions)?
+12) Over-fetching vs under-fetching—how does GraphQL address them?
+13) What is GraphiQL/Playground? Pros/cons of enabling in prod.
+14) What is schema-first vs code-first development?
+15) What is schema stitching vs federation at a high level?
+
+############################################
+# 2) Schema Design & SDL (Schema Definition Language)
+############################################
+1) Root types: Query, Mutation, Subscription—conventions and structure.
+2) Scalars (Int, Float, String, Boolean, ID) and custom scalars (DateTime, JSON).
+3) Non-null (!) and list ([T]) types—composition and nullability rules.
+4) Object types—fields, arguments, default values, descriptions.
+5) Interfaces—why/when to use; implementing types and polymorphism.
+6) Unions—how they differ from interfaces; client-side type refinement.
+7) Enums—benefits vs strings; evolution concerns.
+8) Input types—why inputs are distinct from output types.
+9) Type extensions (extend type …)—adding fields in modular schemas.
+10) Schema extensions and directives (@deprecated, @specifiedBy).
+11) Naming conventions, field argument design, consistency tips.
+12) SDL vs code-first decorators/DSLs—trade-offs.
+
+############################################
+# 3) Queries, Mutations, Subscriptions
+############################################
+1) Query operation—structure, variables, and fragments.
+2) Mutations—idempotency, side effects, and return payload design.
+3) Subscriptions—transport options (WebSocket, SSE), typical use cases.
+4) Fragments—named vs inline; DRY and co-location benefits.
+5) Variables—declaring, default values, and security implications.
+6) Aliases—disambiguating multiple field selections.
+7) Directives—@include/@skip and custom directives.
+8) File uploads—graphql-multipart-request-spec basics.
+9) Persisted queries—what and why (APQ, whitelisting).
+10) Live queries vs subscriptions—differences and ecosystem support.
+
+############################################
+# 4) Resolvers & Data Fetching
+############################################
+1) Resolver signature (parent, args, context, info)—purpose of each.
+2) Field-level resolvers vs root resolvers—composition patterns.
+3) Avoiding the N+1 problem—DataLoader/batching/caching strategies.
+4) Returning partial results with errors—nullability considerations.
+5) Resolver pipelines—authZ, validation, business logic layering.
+6) Handling asynchronous sources—Promises, async/await.
+7) Context object—per-request data, auth, loaders, tracing.
+8) Error handling in resolvers—extensions, codes, masking details.
+9) Pagination patterns—offset vs cursor-based (Relay-style).
+10) Authorization strategies—schema directives vs middleware vs code.
+11) Input validation—schema vs runtime guards; custom scalars.
+
+############################################
+# 5) Execution, Validation & Performance
+############################################
+1) Validation rules—what checks run before execution?
+2) Execution order—breadth-first field resolution and parallelism.
+3) Complexity/depth limiting—protecting from expensive queries.
+4) Caching layers—per-request cache, resolver cache, data-source cache.
+5) HTTP caching and GraphQL—POST vs GET, persisted GET queries.
+6) Cost analysis—query cost estimation and safelists.
+7) Batching at transport vs data-source layers—trade-offs.
+8) Query plan and instrumentation—timings per field.
+9) APQ (Automatic Persisted Queries)—how it reduces payload & improves CDNability.
+10) Idempotency and retries—implications for mutations.
+
+############################################
+# 6) Server Implementations & Transport
+############################################
+1) Popular servers: Apollo Server, Yoga, Mercurius, Helix, graphql-java, Hot Chocolate (.NET).
+2) Express/Fastify/Koa integrations—middleware and context wiring.
+3) HTTP transport—POST vs GET semantics; CORS considerations.
+4) WebSocket (graphql-ws) vs legacy (subscriptions-transport-ws).
+5) SSE for subscriptions—pros/cons vs WebSockets.
+6) Serverless GraphQL—cold starts, connection handling, scalability.
+7) File upload handling—limits, storage, security checks.
+8) GraphQL over gRPC/HTTP2—non-standard patterns and caveats.
+9) Multi-tenant gateways—context scoping and isolation.
+10) Schema registry & composition pipelines in CI/CD.
+
+############################################
+# 7) Pagination, Connections & Relay
+############################################
+1) Offset vs cursor pagination—benefits and pitfalls.
+2) Relay connection spec—edges, node, pageInfo.
+3) Global object identification—Node interface and cursors.
+4) Connection arguments—first/after, last/before; validation.
+5) Sorting + cursors—stable ordering and compound keys.
+6) Backward compatibility of pagination arguments.
+7) Relay fragments—co-location with UI components.
+8) Refetchable fragments—normalization and cache updates.
+9) Patterns for totalCount and windowed counts.
+10) SEO and pagination—implications for SSR/SSG.
+
+############################################
+# 8) Caching & Client State
+############################################
+1) Normalized cache vs document cache (Apollo, Relay differences).
+2) Cache policies—cache-first, network-only, cache-and-network.
+3) Optimistic UI—when and how; rollback on errors.
+4) Cache invalidation—field policies, entity IDs, type policies.
+5) Reactive variables and local-only fields (Apollo Client).
+6) Fragment-based updates—writeFragment/readFragment patterns.
+7) Persisted cache—storage adapters, eviction policies.
+8) CDN caching for GraphQL—GET persisted queries, vary headers.
+9) ETL to REST proxying for CDN—hybrid approaches.
+10) Cache stamping—surrogate keys and server invalidation hooks.
+
+############################################
+# 9) Security & Governance
+############################################
+1) Authentication—headers, cookies, tokens; context population.
+2) Authorization—field-level rules, directives, ABAC/RBAC.
+3) Query depth/complexity limiting—throttling abusive queries.
+4) Persisted/allowlisted queries—blocking arbitrary queries.
+5) Disabling or limiting introspection in production—risks/benefits.
+6) Input validation & custom scalars—sanitizing user inputs.
+7) Error masking—avoid leaking stack traces/PII to clients.
+8) Rate limiting—per API key/user/IP; gateway vs resolver-level.
+9) CSRF & CORS—POST semantics, same-site cookies.
+10) SSRF/SQLi risks via resolvers—data-source hardening and egress rules.
+
+############################################
+# 10) Tooling, Schema Lifecycle & DX
+############################################
+1) GraphQL Code Generator—types, SDKs, React hooks.
+2) graphql-inspector—breaking change detection and diffing.
+3) Schema registries—changelogs, approvals, composition checks.
+4) GraphiQL/Playground configuration—tabs, headers, variables.
+5) Linting and formatting SDL—graphql-eslint, Prettier plugins.
+6) Persisted query tooling—APQ pipelines and CDNs.
+7) Operation safelists—client build-time hashing and deployment.
+8) Tracing/metrics—Apollo Studio, OpenTelemetry, custom plugins.
+9) Mocking—schema mocking for rapid UI dev and tests.
+10) IDE integrations—language servers, autocomplete, doc comments.
+
+############################################
+# 11) Client Ecosystem (Apollo, Relay, urql, etc.)
+############################################
+1) Apollo Client—normalized cache, type policies, links.
+2) Relay—compile-time artifacts, fragments, connections.
+3) urql—exchanges, simplicity vs features; when to pick it.
+4) Fetch policies and error policies—impact on UX.
+5) Fragments—composition and co-location patterns in UI.
+6) Subscriptions on the client—WS links, retry/backoff.
+7) File uploads—client configuration and progress reporting.
+8) SSR/SSG—Next.js data fetching with GraphQL.
+9) Handling partial data—loading states and suspense patterns.
+10) Pagination helpers—Relay-style hooks vs custom.
+
+############################################
+# 12) Testing & Observability
+############################################
+1) Unit testing resolvers—mocking context/data-sources.
+2) Integration testing the schema—execute() against SDL.
+3) Contract testing—preventing breaking changes via CI.
+4) Snapshot testing operations—pros/cons.
+5) Load testing—depth/complexity profiles and stressful queries.
+6) Tracing resolvers—timing, N+1 detection, slow fields.
+7) Logging queries/variables responsibly—PII concerns.
+8) Error categorization—user vs system errors; error codes.
+9) Health checks—gateway + subgraph readiness, schema checks.
+10) Observability in federated graphs—per-subgraph traces.
+
+############################################
+# 13) Federated GraphQL, Gateways & Composition
+############################################
+1) Apollo Federation—subgraphs, gateway, composition flow.
+2) Entities and @key—how references between subgraphs work.
+3) @provides and @requires—data dependency hints and planning.
+4) Federation 1 vs Federation 2—key differences.
+5) Ownership boundaries—org structures and schema governance.
+6) Query planning across subgraphs—latency considerations.
+7) Schema stitching—how it differs from federation; when to use.
+8) Cross-subgraph auth—context propagation and scopes.
+9) Error boundaries per subgraph—partial failures handling.
+10) Performance—dataloader across subgraphs, caching at gateway.
+
+############################################
+# 14) Error Handling, Evolution & Best Practices
+############################################
+1) Error payload structure—message, path, locations, extensions.
+2) Returning partial data with errors—client strategies.
+3) Nullability as a design tool—error flows without blowing up queries.
+4) Deprecation—@deprecated reasons, migration windows, tooling.
+5) Avoid breaking changes—additive evolution, default values.
+6) Schema modularization—domain-driven SDL modules.
+7) Input validation patterns—composable directives vs runtime checks.
+8) Performance budgets—complexity ceilings and allowed fields.
+9) Documentation—schema descriptions, examples, and links.
+10) Multi-tenant schemas—tenant-aware fields and limits.
+
+############################################
+# 15) Practical Coding / Tasks
+############################################
+1) Define a minimal schema (Query.hello: String!) and run a query.
+2) Add a custom scalar DateTime with serialization/parse validation.
+3) Create a Mutation to createUser(input: CreateUserInput!): CreateUserPayload!
+4) Implement a resolver pipeline with auth check → validation → business logic.
+5) Implement DataLoader to batch user lookups and eliminate N+1.
+6) Add cursor-based pagination to listPosts(first, after) → PostConnection.
+7) Implement a Subscription for onMessageAdded using graphql-ws.
+8) Add @deprecated to a field and demonstrate client migration.
+9) Create a union SearchResult = User | Post and query with inline fragments.
+10) Create an interface Node { id: ID! } and implement on multiple types.
+11) Use fragments to co-locate UI needs with components; share across pages.
+12) Implement error masking: map internal errors to generic user errors.
+13) Add persisted queries (APQ) and enable GET for CDN caching.
+14) Add query depth and complexity limits; reject abusive queries.
+15) Implement a custom directive @auth(role: Role!) enforcing RBAC on fields.
+16) Build a file upload mutation using the multipart request spec.
+17) Add an input validation layer using custom scalars + directive.
+18) Implement range vs seek pagination; compare behavior and cost.
+19) Create an enum Status and evolve it without breaking clients.
+20) Introduce field-level cache with a resolver memoization layer.
+21) Add tracing to resolvers and export timings via OpenTelemetry.
+22) Implement a schema-wide @lowercase/@trim directive for inputs.
+23) Build a federation demo with two subgraphs and a gateway.
+24) Use @key to reference entities across subgraphs and resolve them.
+25) Handle subgraph partial failures; return partial data with errors.
+26) Add a schema registry workflow with linting and breaking-change checks.
+27) Implement schema introspection only for specific roles/envs.
+28) Build a “search” query combining multiple data sources in one request.
+29) Add optimistic UI to a mutation via Apollo Client and reconcile cache.
+30) Implement Relay connections with edges/node/pageInfo and cursors.
+31) Create a batch mutation (input: [CreateItemInput!]!) with per-item results.
+32) Add server-sent events (SSE) transport for subscriptions.
+33) Implement a custom error policy on the client (all vs none vs ignore).
+34) Build a gateway-level cache for read queries with invalidation hooks.
+35) Write integration tests that execute operations against the schema.
+36) Add field policies in Apollo Client for merging paginated results.
+37) Generate TypeScript types and React hooks via GraphQL Code Generator.
+38) Build a Next.js page that queries server-side and hydrates the cache.
+39) Add role claims to context and enforce at resolver + directive levels.
+40) Implement @rateLimit directive (window, max) with Redis.
+41) Add a “node(id: ID!)” root field for global object lookup.
+42) Create a custom scalar Email with strict RFC-like validation.
+43) Implement batch loading with keys composed of (id, locale).
+44) Add a composite index hint in your DB data source to support a query.
+45) Split schema into modules and compose with makeExecutableSchema.
+46) Add a “searchSuggestions” field using trie/FTS behind resolvers.
+47) Implement an audit trail by wrapping resolvers with a plugin.
+48) Add a persisted operation safelist in CI and block unknown queries.
+49) Build a hybrid graph (REST + DB) using Apollo data sources.
+50) Create a changelog document for every schema change and publish it.
+51) Build a sandbox GraphiQL with prefilled headers and variables.
+52) Implement a scheduler that pushes subscription events periodically.
+53) Add CSRF protections for cookie-based auth mutations.
+54) Return partial success for bulk mutations with per-item errors.
+55) Add request-level cache keyed by operation + variables hash.
+56) Implement live queries (polling or server-driven) and compare to subs.
+57) Create a constraint directive (e.g., @length(min: …, max: …)).
+58) Add multi-tenant context (tenantId) and restrict data at resolvers.
+59) Write a codegen plugin config to emit typed SDK for Node services.
+60) Measure query cost vs time; publish SLOs and reject outliers.
+
+============================================================
+# Bonus: Quick Checks & Short Answers
+============================================================
+• Why GraphQL prefers additive schema evolution over versions.
+• Pros/cons of exposing introspection in production.
+• When to choose union vs interface.
+• Why non-null helps error containment and client expectations.
+• Handling circular fragments; validation and client ergonomics.
+• Why APQ enables CDN caching and how to key the cache.
+• Differences among graphql-ws, subscriptions-transport-ws, and SSE.
+• How DataLoader keys impact cache hit rate and batching.
+• Pitfalls of offset pagination at scale; why cursor-based is preferred.
+• Strategies for masking server errors without losing observability.
+
+============================================================
+# End of GraphQL Set
+============================================================
+
+============================================================
+Redis Interview Questions & Practical Tasks (150+)
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# 1) Fundamentals & Basics
+############################################
+1) What is Redis and what problems does it solve?
+2) Key Redis characteristics (in-memory, single-threaded, fast).
+3) Common Redis use cases (cache, queues, counters, sessions).
+4) Redis vs Memcached—differences and trade-offs.
+5) Redis vs relational DBs—when to use each?
+6) Redis data model: keys → values (rich data structures).
+7) RESP protocol (RESP2 vs RESP3)—high-level overview.
+8) Redis persistence overview (RDB vs AOF vs Mixed/AOF v2).
+9) Synchronous vs asynchronous commands—examples and risks.
+10) What is atomicity in Redis and why does it matter?
+11) Redis server architecture (event loop, I/O multiplexing).
+12) What is I/O threading and when is it beneficial?
+13) Latency vs throughput—what affects each in Redis?
+14) Redis versioning and backward compatibility basics.
+15) What is redis.conf and how does configuration precedence work?
+
+############################################
+# 2) Keys & Expiration Semantics
+############################################
+1) Key naming conventions and namespaces (colon-separated).
+2) EXPIRE/PEXPIRE/EXPIREAT—differences and use cases.
+3) TTL/PTTL—how to read remaining time and semantics.
+4) Volatile keys vs persistent keys—management strategies.
+5) Active vs passive expiration—how Redis evicts expired keys.
+6) Touching TTL on write—does it reset automatically?
+7) Persist—removing expiration and pitfalls.
+8) Keyspace notifications—enabling and subscribing.
+9) Key collisions and naming to avoid cross-feature conflicts.
+10) SCAN vs KEYS—when and why to prefer SCAN.
+
+############################################
+# 3) Core Data Types: Strings, Hashes, Lists, Sets
+############################################
+1) Strings—SET/GET/INCR/DECR/APPEND/GETRANGE use cases.
+2) Hashes—HSET/HGET/HGETALL vs JSON-like uses.
+3) Lists—LPUSH/RPUSH/LPOP/RPOP/LRANGE typical patterns.
+4) Sets—SADD/SREM/SISMEMBER/SINTER/SDIFF/SMEMBERS.
+5) Memory efficiency: small hashes/ziplist (listpack) encodings.
+6) When to store a document as a Hash vs String (JSON).
+7) Idempotent writes—SET vs SETNX/SETEX semantics.
+8) Batching MGET/MSET and pipelines for throughput.
+9) Blocking list ops—BLPOP/BRPOP—queue patterns and caveats.
+10) Set operations for recommendations/tags (SINTER/SUNION).
+11) Hash fields vs separate keys—trade-offs and access patterns.
+12) Preserve order with Lists vs dedupe with Sets—design choices.
+13) Using PFs/bitmaps vs Sets for cardinality/flags—when to switch?
+14) LUA/Functions for multi-key atomic updates on core types.
+15) Object metadata (OBJECT IDLETIME/ENCODING) for debugging.
+
+############################################
+# 4) Sorted Sets & Leaderboards
+############################################
+1) Why Sorted Sets (ZSET) and their common use cases.
+2) ZADD/NX/XX/CH/INCR—semantics and patterns.
+3) ZRANGE/ZRANGEBYSCORE/ZREVRANGE—ranking and slicing.
+4) ZSCORE/ZRANK—getting a member’s rank/score.
+5) Removing old entries (ZREMRANGEBYSCORE/ZREMRANGEBYRANK).
+6) Secondary indexes: modeling time-ordered data with ZSETs.
+7) Leaderboards with ties and pagination strategies.
+8) Maintaining top-N windows efficiently.
+9) Compound scores (e.g., timestamp + weight) encoding.
+10) Memory considerations: member size, score precision.
+
+############################################
+# 5) Probabilistic & Bit-level: HLL, Bitmaps, Bloom
+############################################
+1) HyperLogLog—PFADD/PFCOUNT/PFMERGE; error bounds and use cases.
+2) Bitmaps—SETBIT/GETBIT/BITCOUNT/BITFIELD; daily activity tracking.
+3) Bit operations—BITOP AND/OR/XOR/NOT; segmentation.
+4) Count-Min Sketch / Top-K (RedisBloom module)—when and why.
+5) Bloom & Cuckoo filters (RedisBloom)—FP/FN trade-offs.
+6) Choosing between Sets, HLL, Bitmaps for metrics.
+7) Bitfield counters and overflow policies.
+8) Performance and memory trade-offs of probabilistic structures.
+9) Estimators vs exact counts—reporting implications.
+10) Migrating from exact to approximate—guardrails.
+
+############################################
+# 6) Geospatial Indexing
+############################################
+1) GEOADD/GEOPOS/GEODIST operations.
+2) GEORADIUS/GEORADIUSBYMEMBER vs GEOSEARCH (new APIs).
+3) Units (m, km, mi, ft) and precision considerations.
+4) Storing metadata alongside geospatial members.
+5) Bounding box vs radius queries—GEOSEARCH options.
+6) Pagination and sorting by distance (WITHDIST/WITHCOORD).
+7) Accuracy vs performance—geohash limitations.
+8) Typical use cases (nearby stores/drivers/POIs).
+
+############################################
+# 7) Streams (Log Data Structure)
+############################################
+1) Streams vs Pub/Sub—durability and replay differences.
+2) XADD parameters (MAXLEN ~) and trimming policies.
+3) XREAD vs XREADGROUP—consumer groups and parallelism.
+4) Consumer groups—XGROUP CREATE/SETID/DESTROY.
+5) Acknowledgment flow—XACK and pending entries.
+6) XPENDING—monitoring and recovering stuck messages.
+7) Claiming (XCLAIM/XAUTOCLAIM)—rebalance and retries.
+8) At-least-once vs effectively-once—patterns and Lua.
+9) Message IDs (ms-seq) vs auto-generated (*) semantics.
+10) Designing message payloads—schema evolution.
+11) Dead-letter queues—patterns with Streams.
+12) Ordering guarantees within a partition/Stream.
+13) Multi-Stream reads—fan-in patterns.
+14) Backpressure handling with Streams.
+15) Streams vs lists as queues—trade-offs.
+
+############################################
+# 8) Pub/Sub & Notifications
+############################################
+1) PUBLISH/SUBSCRIBE/PSUBSCRIBE basics.
+2) Delivery guarantees and loss on subscriber disconnects.
+3) Pattern subscriptions and channel naming conventions.
+4) Fan-out patterns and scaling (sharding by channel).
+5) Pub/Sub vs Streams selection criteria.
+6) Keyspace/Keyevent notifications—uses and pitfalls.
+7) Security considerations for public channels.
+8) Ordering and out-of-order handling strategies.
+9) Durable fan-out patterns with Streams + consumer groups.
+10) Bridging Pub/Sub to external brokers (Kafka/NATS) patterns.
+
+############################################
+# 9) Transactions, Concurrency & Scripting
+############################################
+1) MULTI/EXEC/DISCARD—transaction semantics.
+2) WATCH/UNWATCH—optimistic locking and retries.
+3) Why transactions are not rollback-able like RDBMS.
+4) Pipelining vs transactions—differences and when to combine.
+5) Lua scripting—EVAL/EVALSHA (atomic, single-thread).
+6) Redis Functions (fcall/fcall_ro)—why functions over scripts?
+7) Determinism & pure logic in scripts—best practices.
+8) Safe key access—KEYS spec and command flags in scripts.
+9) Distributed locks—SET NX PX; pitfalls (clock, expiration).
+10) Redlock algorithm—pros/cons and proper usage notes.
+11) Idempotent operations—tokens, fences, and scripts.
+12) Implementing rate limits atomically (Lua + counters).
+13) Avoiding hot keys and contention in high QPS workloads.
+14) Script timeouts and killing long-running scripts.
+15) Testing scripts and functions—debugging tools.
+
+############################################
+# 10) Persistence: RDB, AOF, Mix
+############################################
+1) RDB snapshots—SAVE/BGSAVE; pros/cons.
+2) AOF—append-only log; fsync policies (always/everysec/no).
+3) AOF rewrite—BGREWRITEAOF mechanics.
+4) Multi-part AOF (AOF v2)—benefits and recovery.
+5) Mixed persistence—RDB preamble + AOF tail.
+6) Durability vs performance—tuning write policies.
+7) Crash recovery behavior and data loss windows.
+8) Forking cost—copy-on-write and memory spikes.
+9) Disk I/O saturation—mitigation strategies.
+10) Persistence on containers and network storage—gotchas.
+11) Verifying backups and restore drills.
+12) Online config of persistence without downtime.
+
+############################################
+# 11) Replication & Sentinel (HA)
+############################################
+1) Replication basics—replicaof, PSYNC (partial resync).
+2) Asynchronous replication—lag and consistency implications.
+3) Read-only replicas—read scaling and stale reads.
+4) Promoting replicas manually—failover process.
+5) Redis Sentinel—monitor, notify, failover orchestration.
+6) Quorum and TILT mode in Sentinel.
+7) Configuring Sentinel for multi-DC/zone scenarios.
+8) Client discovery after failover—service endpoints.
+9) Replication backlog and buffer sizing.
+10) Diskless replication—trade-offs and prerequisites.
+11) Handling traffic during failover—timeouts and retries.
+12) Split-brain prevention strategies.
+
+############################################
+# 12) Cluster (Sharding & Scalability)
+############################################
+1) Redis Cluster hash slots (0..16383) and CRC16 hashing.
+2) Hash tags {…} to co-locate keys—patterns and caveats.
+3) Multi-key ops constraints in Cluster (same slot).
+4) MOVED vs ASK redirects—client responsibilities.
+5) Re-sharding and rebalancing slots—tools and steps.
+6) Cluster availability model—minority/majority partitions.
+7) Replicas-per-master—HA and failover in Cluster.
+8) Client-side vs server-side sharding—comparisons.
+9) Key distribution skew and hot partitions—mitigation.
+10) Pub/Sub & Streams in Cluster—routing behavior.
+11) Cluster config epoch and failover flow.
+12) Backups/restore in Cluster—shard-wise considerations.
+13) Multi-region clusters—latency and replication caveats.
+14) Scaling write throughput—shards vs pipelines.
+15) Migrating from standalone to Cluster—cutover patterns.
+
+############################################
+# 13) Performance, Memory & Evictions
+############################################
+1) Memory policies—volatile/allkeys (LRU/LFU/TTL/noeviction).
+2) How LRU/LFU approximations work.
+3) MEMORY USAGE/DOCTOR—inspection and tips.
+4) maxmemory and eviction tuning—gotchas.
+5) Fragmentation ratio and jemalloc behavior.
+6) Lazyfree async deletion—UNLINK vs DEL.
+7) Pipeline and batching for higher throughput.
+8) Avoiding big keys and large responses—chunking.
+9) Hot keys detection—MONITOR, latency monitor, slowlog.
+10) Network overhead—Nagle, TCP settings, MTU.
+11) Command time complexity—O(1) vs O(n) awareness.
+12) Client buffer limits—protecting server memory.
+13) Active defragmentation—when to enable.
+14) NUMA, CPU pinning, and container limits.
+15) Read/write splitting and local caches.
+
+############################################
+# 14) Security, Access Control & Protocol
+############################################
+1) AUTH, ACLs (users, categories, key patterns).
+2) Encrypt in transit—TLS setup and performance impact.
+3) Protecting from untrusted networks—binding & firewalls.
+4) Disabling risky commands (CONFIG, KEYS) via ACLs.
+5) Multi-tenant safety—key prefixes and ACL patterns.
+6) RESP injection and safe serialization of values.
+7) Backups security—keys at rest and rotation.
+8) Audit trails—command filtering and logging.
+9) Cross-DC exposure risks—sentinel/cluster ports.
+10) Safe handling of Pub/Sub channels with ACLs.
+
+############################################
+# 15) Tooling & Operations
+############################################
+1) redis-cli tips (–raw, –scan, –eval, –latency).
+2) redis-benchmark—interpreting results properly.
+3) redis-sentinel/redis-server flags and config includes.
+4) Exporting metrics—INFO, latency doctor, slowlog.
+5) Backup/restore workflows—RDB/AOF integrity checks.
+6) Zero-downtime config changes—CONFIG SET vs restart.
+7) Running on Kubernetes—helm charts and persistence.
+8) Observability—Prometheus exporters, Grafana dashboards.
+9) Sizing instances—memory, CPU, persistence overhead.
+10) Cost management—tiering (cache vs database roles).
+
+############################################
+# 16) Modules & Extensions
+############################################
+1) What are Redis Modules and how are they loaded?
+2) RedisJSON—storing/querying JSON; JSON.GET/SET/ARR/OBJ ops.
+3) RediSearch—secondary indexes, full-text, aggregations.
+4) RedisBloom—Bloom, Cuckoo, CMS, Top-K use cases.
+5) RedisTimeSeries—TS.ADD/TS.RANGE/TS.MRANGE basics.
+6) RedisGraph (legacy) and alternatives—status and options.
+7) Interoperability: RediSearch + RedisJSON querying.
+8) Module persistence and backup considerations.
+9) Performance impact of modules and memory accounting.
+10) Version compatibility and deployment patterns.
+11) Choosing modules vs rolling your own schema on core types.
+12) Operational tooling and module-specific exporters.
+
+############################################
+# 17) Client Patterns & Data Modeling
+############################################
+1) Cache-aside vs write-through vs write-behind—pros/cons.
+2) Read-through with loader functions and TTLs.
+3) Stampede protection—locking, request coalescing, jitter.
+4) Rate limiting algorithms (fixed/window/sliding/token-bucket).
+5) Leaderboards and time-bounded rankings (ZSET).
+6) Unique visitors/DAU/MAU—HLL + Sets hybrid.
+7) Feature flags and rollout counters—Hash + Pub/Sub.
+8) Idempotency keys and dedup windows—SET NX PX.
+9) Distributed locks—when to use and when to avoid.
+10) Queues: Lists vs Streams vs external brokers—decision tree.
+11) Session storage and rolling TTL patterns.
+12) Geo proximity search—GEO layers + metadata keys.
+13) Event sourcing with Streams + snapshots.
+14) Multi-tenant key design (prefixes, tags, ACLs).
+15) Schema evolution strategies; migrating keys safely.
+
+############################################
+# 18) Testing, Monitoring & Reliability
+############################################
+1) Unit-testing Redis code—mocks vs test containers.
+2) Fault injection—simulate failover and packet loss.
+3) Synthetic load—redis-benchmark patterns that resemble prod.
+4) SLOs for latency/availability—tracking and alerting.
+5) Slowlog analysis—thresholds and remediation.
+6) Latency spikes—forks, AOF rewrite, defrag—mitigations.
+7) Backpressure alerts—client-output-buffer limits.
+8) Disaster recovery drills—RPO/RTO for RDB/AOF.
+9) Version upgrades—rolling vs blue/green.
+10) Observability on clusters—per-shard metrics and heatmaps.
+
+############################################
+# 19) Practical Coding / Tasks
+############################################
+1) Implement cache-aside for a product API with TTL + jitter.
+2) Build a rate limiter (sliding window) using INCR + EXPIRE.
+3) Build a token-bucket limiter using Lua for atomicity.
+4) Implement a distributed lock with SET NX PX and safe release.
+5) Create a leaderboard (ZSET) with daily/weekly resets.
+6) Track unique visitors per day using PFADD/PFCOUNT.
+7) Track daily activity flags via bitmaps; compute monthly counts.
+8) Store and query nearby drivers using GEOADD/GEOSEARCH.
+9) Build a simple queue using LPUSH/BRPOP with visibility timeout.
+10) Build a durable queue with Streams + consumer groups.
+11) Implement dead-letter handling for failed Stream messages.
+12) Create a pub/sub notification system for real-time updates.
+13) Implement idempotency for POST requests with SET NX PX.
+14) Implement a write-through cache with MSET and invalidation.
+15) Add request coalescing to prevent cache stampede (lock key).
+16) Build a session store with rolling TTL on user activity.
+17) Implement a full-text search using RediSearch + RedisJSON.
+18) Create a JSON document store with JSON.SET/GET and indexes.
+19) Build a timeseries ingestion pipeline with RedisTimeSeries.
+20) Implement a top-K trending items tracker (RedisBloom TopK).
+21) Implement approximate unique counts with HLL vs exact Sets; compare.
+22) Add optimistic concurrency using WATCH/MULTI/EXEC.
+23) Write a Lua script to atomically transfer credits between two users.
+24) Write a Lua script to claim the earliest pending Stream entry fairly.
+25) Implement a priority queue using multiple lists/zsets.
+26) Write a job scheduler using ZSET scores as due timestamps.
+27) Build a feed fan-out with Lists/Streams + per-user inboxes.
+28) Implement a rolling counter (per-minute/hour) using Hash fields.
+29) Add per-tenant namespacing and ACL rules for keys.
+30) Create a maintenance tool to SCAN and delete orphaned keys safely.
+31) Build a “read-through” cache wrapper that auto-hydrates on miss.
+32) Implement cache invalidation on DB change via Pub/Sub.
+33) Build a geo-fenced alert system with GEO + Pub/Sub.
+34) Implement a sliding window unique IP detector (HLL + TTL).
+35) Build a bitmap-based attendance tracker with weekly rollups.
+36) Implement a Stream-based ETL that fans out to multiple sinks.
+37) Add consumer group monitoring dashboards (XPENDING metrics).
+38) Implement a Stream retry/backoff strategy with XCLAIM.
+39) Build an audit log using append-only Streams and periodic snapshots.
+40) Write a CLI tool to measure key distribution and hot keys.
+41) Implement a multi-part AOF backup/restore demo.
+42) Stand up master-replica + Sentinel and perform failover drills.
+43) Create a small 3-master cluster; rebalance slots and test MOVED.
+44) Add hash tags to support multi-key ops in Cluster; demonstrate.
+45) Benchmark pipelines vs single operations; plot latency histograms.
+46) Implement async deletion of large keys with UNLINK and verify latency.
+47) Add LFU eviction policy and observe hit ratio under pressure.
+48) Write a watchdog that alerts on replica lag and backlog usage.
+49) Build a “search suggestions” index using ZADD with prefix scores.
+50) Export Redis metrics to Prometheus and create Grafana dashboards.
+
+============================================================
+# Bonus: Quick Checks & Short Answers
+============================================================
+• Why Redis is single-threaded yet highly concurrent.
+• When to prefer Streams over Pub/Sub (and vice versa).
+• Differences between SCAN and KEYS in production.
+• How eviction policy choice impacts correctness and UX.
+• How AOF fsync policy affects durability and latency.
+• Why WATCH with retries is required for optimistic concurrency.
+• Why Redlock is controversial and safer alternatives.
+• When approximate structures (HLL/TopK) are acceptable.
+• Cluster multi-key constraints and hash tags best practices.
+• Typical sources of latency spikes and how to mitigate them.
+
+============================================================
+# End of Redis Set
+============================================================

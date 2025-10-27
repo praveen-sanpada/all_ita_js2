@@ -1,0 +1,1164 @@
+############################################
+# 1) Fundamentals & Basics (JS Core, Variables & Types)
+############################################
+1) What is JavaScript, and what are its main features?
+2) How does JavaScript differ from Java?
+3) What are JavaScript’s primitive data types?
+4) Null vs undefined vs undeclared—what’s the difference?
+5) var vs let vs const—scoping, hoisting, and reassignment rules?
+6) What is type coercion, and when does it occur implicitly?
+7) == vs ===—how do they differ and when to use which?
+8) What is the result of "5" + 2 vs 5 + "2", and why?
+9) What is the ternary operator? Provide the syntax.
+10) What are truthy and falsy values? List common falsy values.
+11) What are template literals, and when are they useful?
+12) What are JavaScript keywords and reserved words?
+13) Primitive vs reference data types—implications for equality and mutation?
+14) How does JavaScript allocate memory for variables and objects?
+15) isNaN() vs Number.isNaN()—behavior differences?
+16) What is the typeof operator, and what are its quirks?
+17) What is NaN, and how can you reliably check for it?
+18) What are Infinity and -Infinity, and when do they arise?
+19) How can you convert strings to numbers safely?
+20) What is BigInt, and where would you use it?
+21) What are implicit and explicit conversions? Give examples.
+22) How do you detect an array, and why is typeof insufficient?
+
+############################################
+# 2) Functions & Scope
+############################################
+1) How do you define a function (declaration vs expression)?
+2) What is the difference between function declaration and function expression?
+3) What is a callback function, and when is it used?
+4) What is scope in JavaScript (global, function, block)?
+5) What is hoisting, and how does it affect var, let, const, and functions?
+6) What is the Temporal Dead Zone (TDZ)?
+7) Local scope vs global scope—pitfalls and best practices?
+8) What is an IIFE (Immediately Invoked Function Expression), and why use it?
+9) arguments object vs rest parameters—differences and trade-offs?
+10) Can a function be assigned to a variable or passed as data? Examples?
+11) What are closures, and why are they useful? Provide a practical example.
+12) What is recursion? Example and stack precautions?
+13) What is a pure function, and why is purity desirable?
+14) What are higher-order functions, and how are they used?
+15) What are default parameters, and when to prefer them?
+
+############################################
+# 3) Modern JS (ES6+)
+############################################
+1) What are arrow functions, and how do they differ from regular functions?
+2) Why can’t arrow functions use the arguments object directly?
+3) How does destructuring work for arrays and objects?
+4) Spread operator (...) vs rest parameter (...)? Use cases for each?
+5) How do you shallow-clone arrays/objects in ES6?
+6) How do map(), filter(), and reduce() differ? Provide examples.
+7) for...of vs for...in—iteration targets and differences?
+8) What are classes in JavaScript, and how does extends implement inheritance?
+9) ES modules (ESM)—import/export default vs named exports?
+10) What are template literals, tagged templates, and common uses?
+11) Optional chaining (?.) and nullish coalescing (??)—when to use them?
+12) What are symbols, and why might you use Symbol.for?
+13) WeakMap and WeakSet—lifecycle and memory use cases?
+14) Object.freeze() vs Object.seal() vs Object.preventExtensions()?
+15) What is top-level await, and what are its constraints?
+16) CommonJS vs ESM—differences, interop, and pitfalls?
+17) What are import maps, and when are they helpful?
+
+############################################
+# 4) Asynchronous JavaScript
+############################################
+1) What is the event loop, and how does it schedule work?
+2) Synchronous vs asynchronous code—key differences?
+3) What are callbacks, and what causes “callback hell”?
+4) What is a Promise? List its states and lifecycle.
+5) How do .then(), .catch(), and .finally() work?
+6) Promise.all(), Promise.race(), Promise.allSettled(), Promise.any()—differences?
+7) What is async/await, and how does it simplify Promises?
+8) How do you handle errors with async/await?
+9) setTimeout(fn, 0) vs synchronous execution—ordering implications?
+10) Microtasks vs macrotasks—examples and execution order?
+11) Sequential vs parallel async execution—how to implement each?
+12) How do you promisify a callback-style API?
+13) What is the Fetch API, and how do you handle HTTP/network errors?
+14) What is AbortController/AbortSignal, and how do you cancel fetch?
+15) What is async iteration (for await...of)? Example use?
+16) What are generators (function*) and yield, and how do they differ from async functions?
+
+############################################
+# 5) Objects, Prototypes, and `this`
+############################################
+1) How is `this` determined in different invocation contexts?
+2) Arrow functions vs regular functions—how do they bind `this`?
+3) What are call(), apply(), and bind()? When to use each?
+4) What is prototypal inheritance in JavaScript?
+5) __proto__ vs prototype—what’s the difference?
+6) How do you check whether an object has its own property?
+7) What does Object.create(null) do, and why would you use it?
+8) Shallow copy vs deep copy—techniques and caveats?
+9) Object.freeze(), Object.seal(), Object.preventExtensions()—behaviors?
+10) What are mixins, and how can you implement them?
+11) Attributes vs properties in the DOM—how do they differ?
+
+############################################
+# 6) Advanced Concepts
+############################################
+1) What is currying, and why is it useful?
+2) What is memoization? Provide an implementation example.
+3) Event bubbling vs capturing—what’s the difference?
+4) What is event delegation, and why is it beneficial?
+5) preventDefault() vs stopPropagation() vs stopImmediatePropagation()?
+6) Debouncing vs throttling—differences and code examples?
+7) What is the Shadow DOM, and how does it encapsulate styles/markup?
+8) LocalStorage vs SessionStorage vs Cookies—limits and security?
+9) What is 'use strict' (Strict Mode), and what changes under it?
+10) Tail Call Optimization—what is it, and is it widely supported?
+11) Proxy and Reflect—common traps and metaprogramming use cases?
+12) What is structuredClone, and how does it compare to JSON methods?
+13) WeakRef and FinalizationRegistry—when to (carefully) use them?
+14) What are Intl APIs (NumberFormat/DateTimeFormat/PluralRules), and why use them?
+15) What are source maps, and how do they help debugging?
+
+############################################
+# 7) DOM Manipulation & Web APIs
+############################################
+1) How can you select DOM elements (querySelector, querySelectorAll, etc.)?
+2) innerHTML vs textContent—security/performance implications?
+3) How do you create, insert, and remove elements in the DOM?
+4) What is document.createDocumentFragment(), and why use it?
+5) How do you manipulate classes using classList?
+6) What are event listeners, and how do you attach/detach them?
+7) getElementById vs querySelector vs querySelectorAll—differences?
+8) What are Service Workers, and what problems do they solve?
+9) What are Web Workers, and how do they differ from Service Workers?
+10) What is CORS, and how do preflight requests work?
+11) How do you write code defensively against XSS?
+12) What are MutationObserver, IntersectionObserver, and ResizeObserver?
+13) How do you use the History API for SPA navigation?
+14) What is the Performance API (marks/measures), and how is it used?
+
+############################################
+# 8) Coding / Problem Solving (Programs & Mini-Tasks)
+############################################
+1) Reverse a string without using Array.prototype.reverse().
+2) Remove duplicate elements from an array while preserving order.
+3) Check whether a string is a palindrome (case/space-insensitive).
+4) Find the largest number in a nested array.
+5) Implement Array.prototype.reduce() as a polyfill.
+6) Create a closure-based counter with increment() and value().
+7) Implement debounce(fn, wait).
+8) Implement throttle(fn, wait).
+9) Deep clone an object (avoid JSON pitfalls).
+10) Compute factorial recursively and iteratively.
+11) Generate the first n Fibonacci numbers.
+12) Swap two variables without a temp variable.
+13) Implement Array.prototype.flat(depth) for nested arrays.
+14) Flatten a deeply nested object to a single-level path map.
+15) Find missing numbers in an array (1..n).
+16) Find duplicates in an array (efficiently).
+17) Merge two sorted arrays into a sorted result.
+18) Implement a simple EventEmitter (on/off/once/emit).
+19) Create a memoized version of a pure function.
+20) Implement a queue using arrays (enqueue/dequeue/peek).
+21) Implement a stack with arrays (push/pop/peek).
+22) Count character occurrences in a string.
+23) Capitalize the first letter of each word in a sentence.
+24) Remove all falsy values from an array.
+25) Group array items by a property (groupBy).
+26) Find the longest word in a sentence.
+27) Wrap fetch in a promise-based helper with timeout and retries.
+28) Create a simple LRU cache.
+29) Build a tiny TODO app in vanilla JS (CRUD in DOM).
+30) Implement a simple template engine with interpolation.
+31) Implement curry(fn) and compose(...fns).
+32) Polyfill Function.prototype.bind.
+33) Implement a tiny router (hash/history) for SPAs.
+34) Implement a promise pool with concurrency limit.
+35) Implement retry with exponential backoff and jitter.
+36) Implement a simple Observable pattern (subscribe/next/error/complete).
+37) Build a simple drag-and-drop interaction.
+38) Implement a deep-equal function for objects/arrays.
+
+############################################
+# 9) OOP & Design Patterns
+############################################
+1) Explain encapsulation, inheritance, polymorphism, and abstraction in JS.
+2) What is the Module pattern and Revealing Module pattern?
+3) What is the Singleton pattern? When is it appropriate/inappropriate?
+4) What is the Factory pattern? Provide a simple example.
+5) What is the Observer pattern? Implement a minimal version.
+6) How does MVC/MVVM apply to JavaScript applications?
+
+############################################
+# 10) Performance, Tooling & Testing
+############################################
+1) What is garbage collection in JS, and what can cause memory leaks?
+2) Common memory leak patterns in web apps, and how to avoid them?
+3) What is tree shaking, and how does sideEffects in package.json affect it?
+4) What is unit testing? Compare Jest, Mocha, Vitest.
+5) What are mocking and stubbing, and when are they useful?
+6) How do you optimize DOM manipulation for performance?
+7) requestAnimationFrame vs setTimeout for animations—differences?
+8) How do Web Workers help offload CPU-heavy tasks?
+9) What is event delegation, and how does it improve performance?
+10) What are reflow/repaint (layout/paint), and how to minimize them?
+11) What are bundlers vs dev servers (Webpack/Rollup/Vite/Parcel), and when to use which?
+12) What are source maps, and how do you configure them in builds?
+13) What are code-splitting and dynamic import(), and why use them?
+14) How do you analyze bundle size and fix regressions?
+
+############################################
+# 11) Bonus / Tricky / Advanced
+############################################
+1) Why is typeof null === "object"?
+2) What does the new keyword do internally (steps)?
+3) What is an IIFE, and what problems did it solve pre-modules?
+4) What are polyfills and transpilation, and how do Babel/core-js help?
+5) call vs apply vs bind—semantic and performance differences?
+6) Shallow copy vs deep copy—why does JSON stringify/parse fail sometimes?
+7) Map vs Object—iteration, key types, and performance trade-offs?
+8) Set vs Array—uniqueness, lookup, and typical use cases?
+9) == vs ===—edge cases with null/undefined and objects?
+10) let vs const vs var—re-declaration, reassignment, and hoisting?
+11) How does the browser event loop differ from Node’s phases?
+12) Microtasks vs macrotasks—real examples (Promise vs setTimeout)?
+13) What are generators and the yield keyword—control flow patterns?
+14) What is async iteration, and how does for await...of work?
+15) How to handle uncaught errors in Node.js globally?
+16) What are SameSite cookies, and how do they relate to CSRF?
+17) How do you securely handle credentials with fetch (CORS + cookies)?
+18) What is Content Security Policy (CSP), and how does it prevent XSS?
+19) What is WebAssembly, and how might you use it with JS?
+20) What is the BroadcastChannel API, and where is it useful?
+
+
+############################################
+# 1) TypeScript Basics & Fundamentals
+############################################
+1) What is TypeScript? List its key features.
+2) How does TypeScript differ from JavaScript?
+3) What are the advantages of using TypeScript?
+4) Explain the TypeScript compilation process (tsc → JS).
+5) How does TypeScript improve code quality and maintainability?
+6) Transpiling vs compiling—what’s the difference in TS context?
+7) How do you set up TypeScript in a project from scratch?
+8) What is tsconfig.json and what are common/important compiler options?
+9) let vs const vs var in TypeScript—differences and best practices?
+10) TypeScript vs Babel—when and why would you use each?
+
+############################################
+# 2) Types in TypeScript
+############################################
+1) What are the primitive types in TS (string, number, boolean, symbol, bigint)?
+2) What is the any type? Pros, cons, and safer alternatives.
+3) unknown vs any—how do they differ and when to use unknown?
+4) What is the void type? Typical usage in functions.
+5) What is the never type? Provide examples where it’s inferred.
+6) How do null and undefined behave under --strictNullChecks?
+7) What are literal types (string/number/boolean literals)? Use cases.
+8) What are union types? Provide examples.
+9) What are intersection types? Provide examples.
+10) Type alias vs interface—differences and when to prefer each.
+11) Optional and default parameters—typing and behavior.
+12) What are tuple types? When are they useful?
+13) How do you type arrays in TS? (T[], Array<T>)
+14) What are enums and string enums? Trade-offs and best practices.
+15) Readonly and const assertions—how and when to use them.
+
+############################################
+# 3) Functions & Type System
+############################################
+1) How do you type functions in TypeScript (params + return type)?
+2) Optional and default function parameters—typing details.
+3) Rest parameters—how to type them idiomatically.
+4) Function overloading—how to declare and implement overloads.
+5) Arrow functions—typing and contextual typing.
+6) The this type in functions—typing and pitfalls.
+7) Call signatures in interfaces—how to declare them.
+8) Function types vs interface function signatures—differences.
+9) Generics in functions—syntax and examples.
+10) Generic constraints (extends)—why and how to use them.
+
+############################################
+# 4) Object-Oriented Programming (OOP) in TypeScript
+############################################
+1) What are classes and objects in TS? Basic syntax and usage.
+2) Class vs interface—differences and intended use.
+3) Access modifiers: public, private, protected, readonly.
+4) Constructors—typing and initialization rules.
+5) Parameter properties in constructors—what are they and why useful?
+6) Static members in classes—typing and usage.
+7) Inheritance in TypeScript—extends and super.
+8) Method overriding—rules and typing considerations.
+9) Abstract classes—when and how to use them.
+10) Interfaces vs abstract classes—trade-offs.
+11) Implementing multiple interfaces—syntax and caveats.
+12) Getters and setters—typing and use cases.
+13) Polymorphism in TypeScript—examples.
+14) Encapsulation using access modifiers—patterns.
+15) Mixins in TypeScript—what they are and how to implement them.
+
+############################################
+# 5) Advanced Types
+############################################
+1) Generics in classes—syntax and examples.
+2) Generic constraints in classes—why/when to constrain.
+3) What does the keyof operator do? Practical use cases.
+4) typeof type queries—how to derive types from values.
+5) Index types and mapped types—how they work together.
+6) Conditional types—syntax, distribution, and examples.
+7) Template literal types—validation and string manipulation patterns.
+8) Discriminated unions—how and why they simplify type narrowing.
+9) Utility types: Partial, Required, Pick, Omit, Readonly, Record, Exclude, Extract, NonNullable—when to use each.
+10) Type guards: typeof, instanceof, and in—how they narrow types.
+11) User-defined type guards—how to write predicate functions.
+12) Type assertions (as)—safe usage vs pitfalls.
+13) Nullable types and strict null checks—best practices.
+14) Recursive types—patterns and common caveats.
+15) Variadic tuple types—what they are and when to use them.
+16) How does control-flow analysis affect type narrowing in TS?
+
+############################################
+# 6) Modules & Namespaces
+############################################
+1) ES modules vs namespaces—differences and recommendations.
+2) Import and export syntax—common patterns.
+3) Default exports vs named exports—trade-offs.
+4) Re-exporting modules—barrel files and pitfalls.
+5) Dynamic imports (import())—typing and use cases.
+6) Triple-slash directives (/// <reference … />)—when are they needed?
+7) Ambient modules—what they are and when to declare them.
+8) Module augmentation—how to extend existing modules’ types.
+9) Type-only imports/exports—why and how to use them.
+10) Avoiding circular dependencies—strategies in TS projects.
+
+############################################
+# 7) Decorators
+############################################
+1) What are decorators in TypeScript? Status and configuration.
+2) Class decorators—signature and examples.
+3) Method decorators—parameters and use cases.
+4) Property decorators—how they work and limitations.
+5) Parameter decorators—how to implement and when to use.
+6) Experimental decorator support—tsconfig flags and implications.
+7) Real-world use cases for decorators.
+8) How do you create custom decorators?
+9) What is the metadata reflection API (reflect-metadata)?
+10) Decorators vs mixins—comparative use cases.
+
+############################################
+# 8) Async Programming & Promises
+############################################
+1) How does TypeScript support async/await?
+2) How do you type Promises (Promise<T>) correctly?
+3) Async function return types—how are they inferred?
+4) Error handling patterns with async/await—typing considerations.
+5) Typed callbacks—patterns to avoid any.
+6) Generics in promises—typing wrapped/awaited values.
+7) Using fetch with TypeScript—typing responses safely.
+8) Typing Observables (RxJS)—basic patterns.
+9) Async iterators and for-await-of—typing examples.
+10) Synchronous vs asynchronous code—type-safety concerns.
+
+############################################
+# 9) DOM & Browser APIs
+############################################
+1) Typing DOM elements (HTMLElement, HTMLDivElement, etc.).
+2) Event handling types—Event, MouseEvent, KeyboardEvent.
+3) How to type querySelector/querySelectorAll with assertions or generics.
+4) addEventListener type safety—proper callback types.
+5) Preventing null errors with optional chaining and non-null assertion.
+6) Working with forms—typing inputs and submit handlers.
+7) Typing custom events and CustomEvent detail payloads.
+8) Intersection Observer API typing—targets and entries.
+9) Type-safe manipulation of DOM attributes and dataset.
+10) How to narrow Node vs Element vs specific element types.
+
+############################################
+# 10) Error Handling & Utility Types
+############################################
+1) How do you type try/catch blocks? What is unknown in catch?
+2) Custom error classes—typing and best practices.
+3) Using never for functions that never return—examples.
+4) Utility types recap: Partial, Required, Pick, Omit—practical uses.
+5) Readonly arrays and tuples—how and why to use them.
+6) keyof and mapped types for object manipulation—patterns.
+7) Type-safe JSON parsing—strategies to avoid any.
+8) Nullish coalescing and optional chaining—type effects.
+9) Conditional types for safer APIs—common idioms.
+10) Template literal types for validation—examples.
+
+############################################
+# 11) React with TypeScript
+############################################
+1) JSX vs TSX—differences and setup.
+2) Typing props in functional components—inline vs interfaces.
+3) Typing state with useState—generic annotations and inference.
+4) Typing useReducer—state, actions, and reducers.
+5) Typing the Context API—createContext and useContext patterns.
+6) Typing refs with useRef—mutable vs DOM refs.
+7) forwardRef and generic types—typing forwarded refs.
+8) Higher-order components—typing props and return types.
+9) Typing event handlers—React.ChangeEvent, MouseEvent, etc.
+10) Typing forms—React Hook Form and custom form utilities.
+11) Typing the children prop—ReactNode vs specific render props.
+12) Default props—typing patterns without React.FC.
+13) React.FC vs explicit function components—pros/cons.
+14) Generic components in React—constraints and inference.
+15) Handling unknown data from APIs—narrowing and guards.
+
+############################################
+# 12) Node.js with TypeScript
+############################################]
+1) Typing Express Request and Response objects.
+2) Typing Express/Koa middleware functions.
+3) Using @types packages—DefinitelyTyped ecosystem.
+4) Typing async route handlers—Promise/void rules.
+5) Typing Mongoose models and documents.
+6) Typing query parameters and route params.
+7) Typing environment variables—process.env patterns.
+8) Generic services and repository pattern—typing strategies.
+9) Error handling in Node + TS—error shapes and middleware.
+10) Typing Socket.io events—server and client contracts.
+
+############################################
+# 13) Testing & Tooling
+############################################
+1) Typing Jest tests—describe/it/test and matchers.
+2) Typing test data—factories and builders.
+3) Typing mocks and spies—jest.fn, jest.mock patterns.
+4) Using ts-jest—configuration and source maps.
+5) ESLint rules for TypeScript—recommended configs.
+6) Prettier with TypeScript—conflicts and resolutions.
+7) Type-safe logging—logger interfaces and structured logs.
+8) CI considerations for TypeScript projects—type-checking in pipelines.
+9) Using TypeScript with Storybook—CSF typing and props tables.
+10) Debugging TypeScript—source maps and editor tooling.
+
+############################################
+# 14) Practical Coding Exercises
+############################################
+1) Implement a function with strictly typed parameters and return type.
+2) Create a generic Stack<T> class with push/pop/peek and length.
+3) Implement a generic Queue<T> class (enqueue/dequeue/peek).
+4) Filter an array using a type-safe predicate (type guard).
+5) Merge two objects with type-safe keys and values.
+6) Deep-clone an object while preserving types.
+7) Flatten nested arrays with generics and variadic tuples.
+8) Create a typed EventEmitter class with on/off/emit and payload typing.
+9) Implement a type-safe API fetch wrapper (error/result union).
+10) Implement a method-logging decorator with proper typings.
+11) Implement a generic Cache<K, V> with TTL and type-safety.
+12) Validate an object’s structure using user-defined type guards.
+13) Implement a LinkedList<T> with typed nodes and iterators.
+14) Create a strongly-typed Redux store (actions, reducers, selectors).
+15) Build a type-safe configuration loader with env parsing.
+16) Implement debounce and throttle with precise function types.
+17) Write a type-safe wrapper for localStorage (serialize/deserialize).
+18) Implement a class with private fields and typed getters/setters.
+19) Provide type-safe conversion between JSON and TS domain objects.
+20) Implement factory functions with generics and constraints.
+
+############################################
+# 1) Fundamentals & Basics
+############################################
+1) What is React.js? What are its main features?
+2) How does React differ from Angular and Vue?
+3) What is the Virtual DOM and how does it work?
+4) Real DOM vs Virtual DOM—key differences and trade-offs.
+5) What are components in React? What types of components exist?
+6) Functional components vs class components—differences and when to use each.
+7) What is JSX and why is it used?
+8) Can browsers read JSX directly? How is JSX transformed?
+9) Difference between an element and a component in React.
+10) What are props in React? How are they passed and read?
+11) Props vs state—conceptual differences and use cases.
+12) How do you pass props between components (parent → child, child → parent patterns)?
+13) What are keys in React lists and why are they important?
+14) What is state lifting and when should you use it?
+15) Controlled vs uncontrolled components—differences and implications.
+16) What are fragments (<></>) and why use them?
+17) React.createElement() vs JSX—what’s the difference under the hood?
+18) How do you prevent unnecessary component re-renders?
+19) What is reconciliation in React (high level)?
+20) React.Component vs React.PureComponent—differences and use cases.
+21) What are default props and how are they defined (function vs class components)?
+22) What is prop drilling and how can it be mitigated?
+23) What is React.StrictMode and what does it do?
+24) How do you handle conditional rendering patterns in React?
+25) How do you render lists efficiently and safely?
+
+############################################
+# 2) React Lifecycle & Class Components
+############################################
+1) What are class component lifecycle methods? List them by phase.
+2) What are the mounting, updating, and unmounting phases?
+3) Which methods run in the mounting phase and what are their roles?
+4) Which methods run in the updating phase and what are their roles?
+5) What is componentDidMount? Provide common use cases.
+6) What is componentDidUpdate? Provide common use cases.
+7) What is componentWillUnmount? Provide common use cases.
+8) getDerivedStateFromProps vs componentDidMount—when and why?
+9) What is shouldComponentUpdate and how to use it for optimization?
+10) How to prevent unnecessary re-renders using lifecycle methods?
+11) What is getSnapshotBeforeUpdate and when is it useful?
+12) How do error boundaries work in class components?
+
+############################################
+# 3) React Hooks
+############################################
+1) What are hooks in React and why were they introduced?
+2) Explain useState with an example (primitive and object state).
+3) Explain useEffect with dependencies and common patterns.
+4) Difference between useEffect and componentDidMount/componentDidUpdate.
+5) How does the useEffect dependency array work? Gotchas to avoid.
+6) Explain useContext with a simple example.
+7) Explain useRef and its common use cases (DOM refs, instance vars).
+8) Explain useMemo and useCallback—what they memoize and when to use them.
+9) useMemo vs useCallback—key differences with examples.
+10) What are custom hooks? Why and how do you create them?
+11) useReducer vs useState—when to choose one over the other.
+12) What is useLayoutEffect and how does it differ from useEffect?
+13) How do you avoid stale closures in hooks?
+14) How do you manage previous state or previous props values with hooks?
+15) How do you cancel async work or subscriptions in useEffect?
+16) What is useId and when is it helpful?
+17) What is useImperativeHandle with forwardRef and when to use it?
+
+############################################
+# 4) State Management
+############################################
+1) Local state vs global state vs props—differences and typical usage.
+2) What is Redux and why might you use it in a React app?
+3) Explain the Redux flow (Actions → Reducers → Store → UI).
+4) Redux vs Context API for global state—trade-offs and guidance.
+5) What is the useReducer hook and where does it shine?
+6) What are actions and reducers in Redux? Show examples.
+7) What are middleware in Redux? Example with redux-thunk.
+8) Redux Thunk vs Redux Saga—differences and use cases.
+9) What is React Query and what problems does it solve?
+10) How do you handle asynchronous state updates in React?
+11) Component state vs Redux state—when to keep data in each.
+12) Why is immutability important in React state? How do you enforce it?
+13) What are RTK (Redux Toolkit) slices and createAsyncThunk?
+
+############################################
+# 5) React Router & Navigation
+############################################
+1) What is React Router and what problems does it solve?
+2) BrowserRouter vs HashRouter—differences and when to use.
+3) Core building blocks: Route, Routes (v6), and Link components.
+4) How to pass parameters to routes (URL params and query strings).
+5) useParams vs useLocation—differences and examples.
+6) useNavigate vs history.push—what changed in v6?
+7) How to handle nested routing in React Router v6.
+8) What is dynamic routing and how does React Router support it?
+9) How to protect routes (authentication/authorization patterns).
+10) How to redirect in React Router v6.
+11) How to implement lazy-loaded routes with React.lazy and Suspense.
+
+############################################
+# 6) Forms in React
+############################################
+1) Controlled vs uncontrolled forms—differences and trade-offs.
+2) How to handle input change in controlled components.
+3) How to manage multiple inputs in a single form.
+4) How to perform form validation in React (custom + libraries).
+5) How to use Formik and Yup for forms and validation.
+6) How to reset form fields programmatically.
+7) onSubmit vs onClick for form submission—differences.
+8) How to prevent default form submission and handle async submits.
+9) How to manage complex form state and nested fields.
+10) How to handle file inputs and uploads in forms.
+
+############################################
+# 7) Performance Optimization
+############################################
+1) How to prevent unnecessary re-renders in React apps.
+2) What is React.memo and when should you use it?
+3) How to use useMemo and useCallback for performance optimization.
+4) What is code-splitting and why is it valuable?
+5) What is lazy loading in React? How to implement with React.lazy/Suspense.
+6) What is list virtualization (react-window/react-virtualized)?
+7) How to optimize rendering of large lists and tables.
+8) PureComponent vs Component—differences and performance implications.
+9) Why are keys important in lists for performance and correctness?
+10) How to optimize context updates and avoid re-render storms.
+11) How to profile React performance with React Profiler.
+12) How to debounce and throttle expensive operations in React.
+13) How does memoizing selectors (e.g., Reselect) help Redux performance?
+
+############################################
+# 8) Event Handling
+############################################
+1) How to handle events in React (synthetic events)?
+2) Event handling differences in class components vs functional components.
+3) What is event pooling in React and what changed over time?
+4) How to prevent default behavior and stop propagation in events.
+5) How to pass arguments to event handlers safely/effectively.
+6) Synthetic events vs native events—differences and interop.
+7) onClick vs onClickCapture—event phases in React.
+8) How to attach multiple handlers or compose handlers for one element.
+9) What is event delegation in React? Patterns and caveats.
+10) How to handle keyboard and accessibility events properly.
+
+############################################
+# 9) Styling in React
+############################################
+1) What are the common ways to style components in React?
+2) CSS Modules vs styled-components—differences and trade-offs.
+3) What is CSS-in-JS and why might you use it?
+4) How to conditionally apply classes and styles in React.
+5) Inline styles vs external stylesheets—pros and cons.
+6) How to use SASS/LESS in React projects.
+7) How to implement theming in React apps (Context, styled-components ThemeProvider).
+8) How to scope styles to components without collisions.
+9) How to handle responsive design and media queries in React.
+10) How to manage critical CSS and code-split styles.
+
+############################################
+# 10) Testing in React
+############################################
+1) Unit testing vs integration testing for React components.
+2) How to test React components using Jest (configuration and basics).
+3) How to use React Testing Library (queries, assertions).
+4) How to test custom hooks and hooks behavior.
+5) How to test components with asynchronous effects (fetch, timers).
+6) How to test events and DOM interactions.
+7) How to mock API calls (fetch/axios) and modules in tests.
+8) Snapshot testing in React—benefits and pitfalls.
+9) What is Enzyme? How does it differ from React Testing Library?
+10) How to test Redux-connected components and stateful flows.
+11) How to test React Router navigation and protected routes.
+12) How to test error boundaries and fallback UIs.
+
+############################################
+# 11) React Advanced Concepts
+############################################
+1) What is reconciliation in React? (deeper dive)
+2) Explain the Fiber architecture and its goals.
+3) What are portals in React and why use them?
+4) How to render outside the DOM hierarchy with portals (modals, tooltips).
+5) What are error boundaries? How do they differ from try/catch?
+6) Higher-Order Components (HOC)—what they are and common patterns.
+7) HOC vs render props—contrast patterns and trade-offs.
+8) Render props—how to share logic using render functions.
+9) What is the Context API and when should you use it?
+10) Context vs Redux—overlap and differences in responsibility.
+11) What are Suspense and concurrent features? When to use them.
+12) How to use React Profiler to find performance bottlenecks.
+13) Virtual DOM diffing algorithm—how React decides what to update.
+14) Why keys are important for dynamic lists (identity vs index).
+15) Controlled vs uncontrolled components—nuances and best practices.
+16) Lazy-loading images and components—patterns and libraries.
+17) How to handle errors in async components and effects.
+18) What is StrictMode in React and what warnings does it surface?
+19) How to build accessible components (ARIA, keyboard nav).
+20) What is server-side rendering (SSR) vs client-side rendering (CSR) vs SSG?
+21) What is hydration and how do mismatches occur?
+22) What are headless component libraries and when to use them?
+
+############################################
+# 12) React Programming / Practical Tasks
+############################################
+1) Create a counter app using useState (increment/decrement/reset).
+2) Build a todo app with add, remove, edit, and filter.
+3) Create a multi-step form (wizard) with validation.
+4) Implement a search with a filterable list and highlight matches.
+5) Build a modal using portals with focus trap and ESC to close.
+6) Implement infinite scroll for a list (IntersectionObserver).
+7) Create a custom hook for fetching data with loading/error states.
+8) Build a controlled form with schema validation (Formik + Yup or RHF + Zod).
+9) Implement a theme switcher (dark/light) persisted in localStorage.
+10) Build a table with sortable columns and accessible headers.
+11) Build a tab component with keyboard navigation (ARIA-compliant).
+12) Implement a carousel/slider with autoplay and manual controls.
+13) Build a dropdown menu with click-outside/ESC close behavior.
+14) Implement drag-and-drop reordering (react-beautiful-dnd or native).
+15) Build a responsive navbar integrated with React Router.
+16) Implement a debounced search input with cancellable requests.
+17) Build a simple chat UI with message list and composer.
+18) Create a notification/toast system with queue and auto-dismiss.
+19) Memoize an expensive component to prevent re-renders (React.memo + useMemo).
+20) Build a dashboard layout with responsive cards and charts.
+21) Create a component using forwardRef and expose methods via useImperativeHandle.
+22) Implement a dynamic form renderer driven by a JSON schema.
+23) Build a file uploader with drag-and-drop and progress indicator.
+24) Implement a reusable tooltip component (portal + positioning).
+25) Build a countdown timer using useEffect and cleanup.
+26) Implement nested routes and breadcrumbs with React Router v6.
+27) Build a modal with animation transitions (CSSTransition/Framer Motion).
+28) Create a responsive grid layout component (CSS Grid + hooks).
+29) Implement client-side pagination for large table data.
+30) Build a small e-commerce product list with add-to-cart and cart drawer.
+31) Implement optimistic UI updates for a mutation (e.g., likes).
+32) Create a skeleton loader and shimmer for pending content.
+33) Implement error boundaries and show fallback UIs.
+34) Add Suspense + React.lazy for route-based code splitting.
+35) Build a wizard form that persists partial state across routes.
+36) Create a “usePrevious” custom hook and use it in a component.
+37) Implement a useEventListener custom hook for window/document events.
+38) Build a controlled select with search (combobox) and keyboard nav.
+39) Create a responsive image component with lazy-loading and srcset.
+40) Implement a real-time presence list using WebSocket or SSE.
+41) Create a useLocalStorage/useSessionStorage custom hook.
+42) Implement a context-based theme system with granular memoization.
+43) Build a heatmap calendar component (flexible data input).
+44) Implement a form wizard with RHF and nested field arrays.
+45) Build a notification center with grouping and read/unread states.
+46) Implement an accessible date picker from scratch (or headless UI).
+47) Create a markdown editor with preview (split-pane).
+48) Build a virtualized list for 100k items with react-window.
+49) Implement route guards (auth) and role-based access control.
+50) Create a performance test page and profile/improve re-renders.
+
+############################################
+# 1) Fundamentals & Basics
+############################################
+1) What is Node.js and what are its main features?
+2) How does Node.js differ from JavaScript in the browser?
+3) How does Node.js compare with traditional server platforms (e.g., PHP/Apache)?
+4) Explain the Node.js architecture (libuv, event loop, thread pool).
+5) What is the Event Loop in Node.js? High-level phases?
+6) How does the single-threaded model in Node.js actually work?
+7) Synchronous vs asynchronous code in Node.js—trade-offs and examples.
+8) What are Node.js global objects? Give common examples.
+9) process.nextTick() vs setImmediate()—differences and use cases.
+10) CommonJS vs ES Modules in Node.js—key differences and interop.
+11) What is npm? npm vs yarn vs pnpm—key differences.
+12) What are Buffers in Node.js and when are they used?
+13) What are Streams in Node.js? Name and describe stream types.
+14) Readable vs Writable streams—differences and typical APIs.
+15) setTimeout vs setImmediate in Node.js—timing and ordering details.
+16) What is npx and when would you use it?
+17) What built-in fetch support exists in modern Node.js?
+18) How do environment variables work in Node.js (process.env)?
+19) What is the role of libuv in Node.js?
+20) How does Node.js handle file I/O under the hood?
+
+############################################
+# 2) Node.js Modules
+############################################
+1) What are modules in Node.js and why are they useful?
+2) Core vs local vs third-party modules—differences and examples.
+3) How do require() and module.exports work? (CommonJS)
+4) What is the difference between require() and import?
+5) What is the purpose of package.json? Key fields?
+6) dependencies vs devDependencies—what belongs where?
+7) How do you create and publish a custom Node.js module?
+8) exports vs module.exports—differences and gotchas.
+9) How do you use the path module (join, resolve, dirname, basename)?
+10) How do you read/write files with fs and fs/promises?
+11) How do you safely handle JSON files (parse/stringify, BOM, errors)?
+12) Synchronous vs asynchronous fs methods—when to use each?
+13) What is the module resolution algorithm in Node.js?
+14) What is module caching and how does it work?
+15) How do you avoid circular dependencies?
+
+############################################
+# 3) Asynchronous Programming
+############################################
+1) What are callbacks in Node.js? Show a typical pattern.
+2) What is “callback hell” and how can you avoid it?
+3) Explain Promises in Node.js—states and chaining.
+4) Explain async/await in Node.js—syntax and pitfalls.
+5) Callback vs Promise vs async/await—trade-offs and migration.
+6) What is EventEmitter? Common methods and use cases.
+7) Difference between events and streams conceptually.
+8) Advantages of asynchronous programming in I/O-bound apps.
+9) How do you handle errors in async code (callbacks vs promises vs async/await)?
+10) What is process.on('uncaughtException') and when (not) to use it?
+11) What is process.on('unhandledRejection') and best practices?
+12) Microtasks vs macrotasks queue in Node.js.
+
+############################################
+# 4) Express.js / Web Servers
+############################################
+1) What is Express.js and what problems does it solve?
+2) How do you create a basic HTTP server with Express?
+3) app.get(), app.post(), app.use()—differences and examples.
+4) How do you structure routes in Express (Router)?
+5) How to read query parameters and route params in Express.
+6) What is middleware in Express? Types and order of execution.
+7) How do you implement centralized error handling in Express?
+8) app.use() vs app.all()—differences and use cases.
+9) How do you serve static files in Express?
+10) Express vs Koa—key differences.
+11) How do you enable CORS in Express safely?
+12) How do you handle file uploads (multer/busboy) in Express?
+
+############################################
+# 5) APIs & REST
+############################################
+1) How do you design and build REST APIs in Node.js?
+2) What are CRUD operations in a REST API?
+3) REST vs GraphQL—trade-offs and when to choose each.
+4) How does CORS work and how to configure it in Node.js?
+5) PUT vs PATCH—differences and guidelines.
+6) How do you implement authentication for REST APIs?
+7) How do you issue and validate JWT tokens in Node.js?
+8) What is rate limiting and how to implement it?
+9) How do you implement pagination (offset vs cursor) in APIs?
+10) How do you handle file uploads and storage in an API?
+11) How do you version APIs in Node.js (URI/headers)?
+12) How do you implement content negotiation?
+
+############################################
+# 6) Database Integration
+############################################
+1) How do you connect Node.js to MongoDB (native driver/Mongoose)?
+2) How do you connect Node.js to MySQL/PostgreSQL?
+3) What is Mongoose? Advantages and common patterns.
+4) ODM vs ORM in Node.js—differences and library examples.
+5) Relational vs non-relational databases—trade-offs for Node apps.
+6) CRUD operations in MongoDB with Node.js—patterns and pitfalls.
+7) CRUD operations in MySQL/PostgreSQL with Node.js.
+8) What is connection pooling and how to configure it?
+9) How do you handle database transactions (MongoDB/SQL)?
+10) SQL vs NoSQL—how to choose in a Node.js context?
+11) How do you handle indexing and query optimization?
+12) How do you securely manage DB credentials/secrets?
+
+############################################
+# 7) Authentication & Security
+############################################
+1) How do you implement authentication in Node.js apps?
+2) Session-based vs token-based authentication—differences.
+3) How do you hash passwords with bcrypt/argon2?
+4) How do you implement OAuth2/OpenID Connect in Node.js?
+5) How do you prevent SQL injection (parameterized queries/ORM practices)?
+6) How do you prevent XSS and template injection?
+7) What does helmet do and which headers matter most?
+8) Rate limiting and brute-force protection—patterns and tools.
+9) How do you enable HTTPS/TLS in Node.js (http/https modules, proxies)?
+10) How do you validate and sanitize input data (Joi, Zod, express-validator)?
+11) CSRF considerations for session-based apps.
+12) How do you store and rotate secrets (dotenv, Vault, KMS)?
+
+############################################
+# 8) Testing in Node.js
+############################################
+1) How do you test Node.js apps—pyramid (unit, integration, E2E)?
+2) How to use Mocha + Chai (or Vitest/Jest) for unit tests.
+3) How do you test asynchronous code properly?
+4) How do you mock database calls (sinon, jest.fn, testcontainers)?
+5) What is Jest and how do you set it up for Node?
+6) How do you write snapshot tests for APIs?
+7) How do you test HTTP endpoints (supertest/undici fetch)?
+8) How do you stub timers and process timeouts in tests?
+9) How do you isolate test state (test DB, transactions)?
+10) Code coverage for Node.js—tools and thresholds.
+
+############################################
+# 9) Event Loop & Performance
+############################################
+1) Explain the Node.js Event Loop in detail—phases and order.
+2) Microtasks vs macrotasks—how scheduling impacts behavior.
+3) How does Node.js achieve concurrency on a single thread?
+4) What are Worker Threads? When to use them over child processes?
+5) How do you use the cluster module? Pros/cons vs load balancer.
+6) child_process.spawn() vs exec() vs execFile()—differences.
+7) How do you improve Node.js performance (I/O, CPU-bound, caching)?
+8) How do you detect and fix memory leaks in Node.js?
+9) How do you use streams to process large files efficiently (backpressure)?
+10) How do you profile Node apps (node --inspect, Chrome DevTools)?
+11) What is the --max-old-space-size flag and when to tune it?
+12) perf_hooks and clinic.js—how to analyze performance.
+
+############################################
+# 10) Node.js Advanced Concepts
+############################################
+1) What is the process object? Key properties and events.
+2) What is the global object in Node.js vs browser window?
+3) Buffers—binary data handling, encoding/decoding.
+4) process.nextTick() vs setImmediate()—deep dive and ordering.
+5) How to create and use custom events with EventEmitter.
+6) What are child processes and IPC (inter-process communication)?
+7) How to handle uncaught exceptions and unhandled rejections safely.
+8) Module caching—how it works and how to invalidate.
+9) require() vs import—resolution, ESM interop, and pitfalls.
+10) How to build streaming APIs (pipeline, finished, backpressure).
+11) What is the cluster vs worker_threads decision matrix?
+12) zlib compression, crypto module, and TLS basics.
+13) HTTP/2 in Node.js—benefits and usage.
+14) What is top-level await in ESM and constraints?
+15) How do you implement graceful shutdown (SIGTERM/SIGINT)?
+
+############################################
+# 11) Node.js Practical Programming / Tasks
+############################################
+1) Create a simple HTTP server using the http module.
+2) Build a CRUD REST API with Express (users/posts).
+3) Implement JWT authentication (login, refresh, revoke).
+4) Create a file upload API with multer (validation + limits).
+5) Implement pagination and filtering on an API endpoint.
+6) Build a real-time chat with Socket.io (rooms, typing indicators).
+7) Add structured logging with Winston/Pino and HTTP request logging with Morgan.
+8) Create reusable authentication/authorization middleware.
+9) Implement a rate limiter middleware (Redis-based).
+10) Add caching (in-memory/Redis) for expensive endpoints.
+11) Connect to MongoDB (Mongoose) and implement CRUD with validation.
+12) Connect to PostgreSQL/MySQL and implement CRUD with transactions.
+13) Implement a background job queue (BullMQ/RabbitMQ/SQS).
+14) Add centralized error-handling middleware with proper status codes.
+15) Build an email-sending API (Nodemailer, provider API).
+16) Generate PDFs server-side (pdfkit/puppeteer).
+17) Build an image processing API (Sharp—resize/crop/convert).
+18) Implement a WebSocket notification system.
+19) Create a dynamic route loader with Express Router.
+20) Use dotenv for environment-based configuration.
+21) Implement brute-force protection and account lockouts.
+22) Build a blog API (posts, comments, auth, pagination).
+23) Log all API requests with correlation/request IDs.
+24) Create a search API with filtering/sorting and indexes.
+25) Implement a secure file download API (range requests).
+26) Build a weather proxy API using a third-party service.
+27) Implement graceful shutdown (drain connections, close DB).
+28) Add clustering to improve CPU utilization.
+29) Build a collaborative editor prototype with Socket.io (OT-lite).
+30) Mock a payment API with idempotency keys.
+31) Build reusable validation middleware (Joi/Zod).
+32) Schedule recurring tasks with node-cron (reports, cleanup).
+33) Implement API rate limiting with Redis (sliding window).
+34) Implement refresh token rotation for JWT.
+35) Build a simple analytics API (events ingestion, aggregation).
+36) Build a GraphQL API with Apollo Server (schema, resolvers).
+37) Add a caching layer (LRU/Redis) for hot endpoints.
+38) Stream large files via HTTP using streams and pipeline.
+39) Build a stock price fetcher with SSE/WebSocket updates.
+40) Implement multi-environment config (dev/stage/prod).
+41) Build a task scheduler API (enqueue, status, cancel).
+42) Implement WebSocket/SSE heartbeat, ping/pong, reconnection.
+43) Build a URL shortener API (hash, redirect, analytics).
+44) Implement secure cookie-based sessions (cookie flags).
+45) Add i18n/multi-language support (messages, locale negotiation).
+46) Implement clustered logging and centralized log shipping.
+47) Add role-based access control (RBAC) to an API.
+48) Send push notifications via FCM/APNs from Node.js.
+49) Implement server-side pagination + filtering for a large dataset.
+50) Create a hybrid REST + GraphQL gateway.
+51) Image upload with validation, compression, and S3 storage.
+52) Build an SMS-sending API (Twilio/etc.) with request signing.
+53) Implement full-text search with MongoDB/Postgres.
+54) Build a small e-commerce backend (products, cart, checkout mock).
+55) Add server-side response caching with ETags/Cache-Control.
+56) Implement OpenAPI/Swagger docs and codegen for clients.
+57) Add health/readiness endpoints and uptime checks.
+58) Implement CI pipeline (lint, test, build, coverage) for Node service.
+59) Containerize Node app with an optimized Dockerfile (multi-stage).
+60) Add performance profiling endpoint and flamegraph tooling.
+
+############################################
+# 1) Fundamentals & Basics
+############################################
+1) What is Express.js and why is it used?
+2) What is the difference between Node.js and Express.js?
+3) Explain the architecture of Express.js.
+4) What advantages does Express offer over the raw Node.js http module?
+5) What is middleware in Express.js?
+6) What is the difference between app.use() and app.all()?
+7) Explain the request–response cycle in Express.
+8) How does Express handle routing internally?
+9) Express vs Koa.js—key differences and trade-offs.
+10) How do you create a basic Express server?
+
+############################################
+# 2) Routing
+############################################
+1) How do you handle GET and POST requests in Express?
+2) Route parameters vs query parameters—differences and use cases.
+3) How do you handle optional route parameters?
+4) app.get() vs app.post() vs app.route()—differences.
+5) How do you implement a 404 handler for undefined routes?
+6) How do you create nested routes in Express?
+7) What are dynamic routes? Provide an example.
+8) How do you redirect requests to another route?
+9) How do you add route-level middleware?
+10) app.use() vs router.use()—differences.
+
+############################################
+# 3) Middleware
+############################################
+1) What is middleware in Express.js?
+2) Types of middleware: application, router, error-handling, third-party.
+3) How do you write custom middleware?
+4) How do you handle errors using middleware?
+5) What is the order of middleware execution and why does it matter?
+6) How do you use third-party middleware like body-parser (or built-ins)?
+7) How do you serve static files with middleware?
+8) How do you parse JSON and URL-encoded data?
+9) next() vs res.end()—when and how to use each?
+10) How do you implement authentication via middleware?
+
+############################################
+# 4) Request & Response Handling
+############################################
+1) How do you access request parameters in Express?
+2) How do you access query strings and body data?
+3) req.params vs req.query vs req.body—differences.
+4) How do you send a JSON response?
+5) How do you send custom HTTP status codes with responses?
+6) How do you handle file uploads (multer) in Express?
+7) How do you set and read cookies in Express?
+8) How do you handle redirects and render templates?
+9) How do you stream responses using res.write()?
+10) res.send() vs res.json() vs res.end()—differences.
+
+############################################
+# 5) Template Engines
+############################################
+1) What is a template engine and why use one with Express?
+2) How do you use EJS with Express?
+3) How do you use Pug (Jade) with Express?
+4) How do you pass variables from server to templates?
+5) How do you use partials and layouts in template engines?
+6) Server-side rendering vs client-side rendering—differences.
+7) How do you integrate Handlebars with Express?
+8) How do you render dynamic HTML (loops/conditions) in templates?
+9) How do you implement reusable components/partials?
+10) How do you handle template rendering errors?
+
+############################################
+# 6) REST API & CRUD
+############################################
+1) How do you create RESTful APIs in Express?
+2) REST vs GraphQL in an Express context—when to choose each?
+3) How do you implement CRUD operations (Create/Read/Update/Delete)?
+4) How do you implement query filtering, sorting, and pagination?
+5) How do you handle POST request bodies in Express?
+6) How do you send appropriate HTTP status codes?
+7) How do you structure API endpoints for scalability?
+8) How do you version APIs in Express?
+9) How do you implement soft deletes?
+10) How do you implement bulk operations (batch endpoints)?
+
+############################################
+# 7) Error Handling & Logging
+############################################
+1) How do you handle synchronous vs asynchronous errors?
+2) How do you implement centralized error-handling middleware?
+3) try/catch vs error-handling middleware—when to use which?
+4) How do you handle 404 and 500 errors?
+5) How do you log requests using morgan?
+6) How do you use winston for structured logging?
+7) How do you implement custom error classes?
+8) How do you handle unhandled promise rejections?
+9) How do you track API request latency?
+10) How do you monitor and manage logs in production?
+
+############################################
+# 8) Security in Express
+############################################
+1) How do you prevent XSS attacks in Express apps?
+2) How do you prevent SQL injection in Express apps?
+3) How do you implement HTTPS/TLS in Express?
+4) What does helmet middleware do and which headers are important?
+5) How do you enable and configure CORS?
+6) How do you implement API rate limiting?
+7) How do you implement JWT-based authentication?
+8) How do you securely store passwords (bcrypt/argon2)?
+9) How do you implement role-based access control (RBAC)?
+10) How do you secure file uploads (type/size/scan/storage)?
+
+############################################
+# 9) Sessions & Authentication
+############################################
+1) Session-based vs token-based authentication—differences.
+2) How do you use express-session for session management?
+3) How do you store sessions in Redis?
+4) How do you implement JWT authentication in Express?
+5) How do you implement refresh token rotation and revocation?
+6) How do you implement OAuth2 login in Express?
+7) How do you log out users securely?
+8) How do you protect routes with authentication middleware?
+9) passport-local vs passport-jwt—differences and use cases.
+10) How do you integrate passport.js in an Express app?
+
+############################################
+# 10) Database Integration
+############################################
+1) How do you connect Express with MongoDB?
+2) How do you connect Express with MySQL/PostgreSQL?
+3) How do you use Mongoose with Express?
+4) How do you implement CRUD operations with Mongoose?
+5) How do you implement transactions in MongoDB (sessions)?
+6) How do you handle database connection errors?
+7) How do you implement query optimization and indexing?
+8) How do you implement schema validation with Mongoose?
+9) How do you handle database migrations (SQL/NoSQL)?
+10) How do you integrate multiple databases in one Express app?
+
+############################################
+# 11) Testing & Debugging
+############################################
+1) How do you test Express routes using Mocha/Chai?
+2) How do you test asynchronous routes?
+3) How do you mock database calls in tests?
+4) How do you test APIs using Supertest?
+5) Unit tests vs integration tests—how to structure each?
+6) How do you debug Express apps with node --inspect / DevTools?
+7) How do you write snapshot tests for APIs?
+8) How do you use the debug module for selective logging?
+9) How do you test standalone middleware functions?
+10) How do you test error-handling flows and edge cases?
+
+############################################
+# 12) Performance & Optimization
+############################################
+1) How do you improve Express API performance?
+2) How do you implement caching (Redis/memory-cache)?
+3) How do you enable gzip/Brotli compression?
+4) How do you handle large file uploads efficiently?
+5) How do you use streams/pipeline for performance?
+6) How do you enable clustering for multi-core usage?
+7) How do you monitor Node.js memory/CPU for an Express app?
+8) How do you implement DB connection pooling effectively?
+9) How do you implement rate limiting to prevent abuse?
+10) How do you reduce response time and TTFB?
+
+############################################
+# 13) Advanced Topics
+############################################
+1) How do you implement WebSockets alongside Express (Socket.io/ws)?
+2) How do you implement Server-Sent Events (SSE)?
+3) How do you use async/await cleanly inside middleware?
+4) How do you build microservices with Express (service boundaries)?
+5) How do you host a GraphQL server with Express (Apollo/Express-GraphQL)?
+6) How do you stream and chunk large file responses?
+7) How do you integrate message queues (RabbitMQ/SQS/Kafka) with Express?
+8) How do you design multi-tenant Express applications?
+9) How do you implement robust API versioning strategies?
+10) How do you implement graceful shutdown (SIGTERM, draining in-flight reqs)?
+
+############################################
+# 14) Practical Coding / Tasks
+############################################
+1) Create a basic Express server.
+2) Create a CRUD API for a blog application.
+3) Implement JWT authentication for users (login/refresh/logout).
+4) Implement a file upload API using multer with validation.
+5) Build an API with filtering, sorting, and pagination.
+6) Implement middleware for structured request logging.
+7) Implement centralized error-handling middleware with error classes.
+8) Serve static files (images, CSS, JS) with caching headers.
+9) Implement route-level auth middleware (RBAC/ABAC).
+10) Build a real-time chat app using Express + Socket.io.
+11) Implement an email-sending API using Nodemailer/provider API.
+12) Implement a PDF generation API using pdfkit/puppeteer.
+13) Create an API to upload, compress, and store images (Sharp + S3).
+14) Build a REST + GraphQL hybrid API gateway.
+15) Implement rate-limiting middleware for API endpoints (Redis).
+16) Implement a caching middleware for API responses (ETag/Redis).
+17) Build a URL shortener API with redirects and analytics.
+18) Implement role-based access control across routes.
+19) Implement a WebSocket notification system (events, heartbeat).
+20) Implement server-side pagination for heavy DB queries.
+21) Build a multi-language (i18n) support API.
+22) Implement scheduled tasks using node-cron (cleanup/reports).
+23) Create a payment processing mock API with idempotency keys.
+24) Build a small e-commerce API (products, cart, checkout mock).
+25) Implement graceful shutdown and resource cleanup.
+26) Build APIs to stream video/audio with range requests.
+27) Implement secure cookie-based session management.
+28) Build an analytics events ingestion API (batch + aggregation).
+29) Implement reusable validation middleware (Joi/Zod).
+30) Build a multi-user collaborative editor API (Socket.io + OT-lite).

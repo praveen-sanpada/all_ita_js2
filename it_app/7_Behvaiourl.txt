@@ -1,0 +1,102 @@
+===============================================================================
+Interview Master Pack — Intro / Behavioral / Culture (Copy-Paste Friendly)
+===============================================================================
+
+───────────────────────────────────────────────────────────────────────────────
+🧩 A. INTRODUCTORY / ICE-BREAKER (GENERAL)
+───────────────────────────────────────────────────────────────────────────────
+1) Tell me about yourself.
+2) Walk me through your resume.
+3) How did you get into software engineering?
+4) What’s your favorite programming language, and why?
+5) What kind of projects have you worked on recently?
+6) What are you currently learning or improving in your skillset?
+7) What kind of software development do you enjoy most (frontend, backend, full stack, etc.)?
+8) Why did you choose this company?
+9) What excites you most about this role?
+10) How do you stay up-to-date with the latest technology trends?
+11) Describe your ideal work environment.
+12) What’s your proudest technical accomplishment?
+13) What’s a technical challenge you recently solved?
+14) What motivates you to write good code?
+15) What are your long-term career goals?
+
+───────────────────────────────────────────────────────────────────────────────
+🧠 B. BEHAVIORAL (USE STAR: Situation → Task → Action → Result)
+───────────────────────────────────────────────────────────────────────────────
+1) Teamwork & Collaboration
+   1. Tell me about a time you worked in a team to solve a tough problem.
+   2. How do you handle conflicts with team members?
+   3. Describe a time when you had to give or receive constructive feedback.
+   4. Tell me about a time you supported a teammate under pressure.
+   5. How do you handle disagreements about code design or implementation?
+
+2) Problem Solving & Debugging
+   1. Describe a difficult bug you faced — how did you find and fix it?
+   2. Tell me about a time you had to learn something new to complete a project.
+   3. Have you ever failed to meet a project deadline? What did you learn?
+   4. Explain a situation when you optimized a slow or inefficient system.
+   5. How do you prioritize tasks when multiple bugs or issues appear simultaneously?
+
+3) Ownership & Accountability
+   1. Tell me about a time you took initiative without being asked.
+   2. Have you ever disagreed with a manager’s technical decision? What did you do?
+   3. Describe a time when you made a mistake — how did you handle it?
+   4. When have you gone above and beyond your job responsibilities?
+   5. Tell me about a project where you were the main point of contact or leader.
+
+4) Adaptability & Learning
+   1. Tell me about a time you had to quickly learn a new technology or framework.
+   2. Describe a time when project requirements changed suddenly. How did you adapt?
+   3. How do you deal with working under pressure or tight deadlines?
+   4. Share an example of when you had to step outside your comfort zone.
+   5. What’s a new tool or method you’ve recently adopted that improved your workflow?
+
+5) Communication
+   1. Describe a situation where you had to explain a complex technical concept to a non-technical stakeholder.
+   2. How do you handle code reviews — both giving and receiving feedback?
+   3. Tell me about a time when miscommunication led to a project issue. How did you fix it?
+   4. How do you ensure clarity when collaborating remotely with teammates?
+   5. How do you approach documentation and code clarity?
+
+6) Leadership & Mentoring (Mid–Senior)
+   1. Describe your experience mentoring junior engineers.
+   2. How do you make technical decisions for your team?
+   3. Tell me about a time you resolved a technical disagreement among developers.
+   4. How do you ensure your team follows good engineering practices?
+   5. Describe a time you led a project from idea to delivery.
+
+7) Product & Impact Awareness
+   1. Tell me about a time your code had a measurable business impact.
+   2. How do you balance writing clean code with meeting deadlines?
+   3. Have you ever suggested a feature or improvement that helped users?
+   4. How do you ensure your work aligns with product goals?
+   5. Tell me about a time you used data or metrics to guide engineering decisions.
+
+───────────────────────────────────────────────────────────────────────────────
+⚙️ C. SELF-REFLECTION & CULTURE FIT
+───────────────────────────────────────────────────────────────────────────────
+1) What’s one thing you’ve improved about your coding process recently?
+2) How do you handle burnout or stress?
+3) What kind of feedback do you find most helpful?
+4) What are you currently reading or learning about in software development?
+5) What’s the most important quality of a great software engineer?
+6) What do you think makes a software team successful?
+7) How do you approach continuous learning and growth?
+8) What does good software engineering culture mean to you?
+9) How do you balance innovation vs. technical debt?
+10) Describe a time when you demonstrated resilience in your career.
+
+───────────────────────────────────────────────────────────────────────────────
+📌 BONUS: STAR QUICK TEMPLATE (paste into notes for each story)
+───────────────────────────────────────────────────────────────────────────────
+- Situation: (Context, scale, constraints)
+- Task: (Your objective/role)
+- Action: (Specific steps you took; tools/tech; collaboration)
+- Result: (Quantified impact, lessons, what you’d do next)
+- Evidence: (Metrics, links, dashboards, code, PRs)
+
+===============================================================================
+Need this as a printable PDF/Google Doc, or want model answers tailored to your resume?
+I can generate those instantly from this same template.
+===============================================================================

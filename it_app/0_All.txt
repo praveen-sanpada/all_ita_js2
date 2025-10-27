@@ -1,0 +1,453 @@
+================================================================================
+INTERVIEW MEGA PACK — One-Go, Copy-Paste Friendly
+Covers: Python • Node.js • Express • React • MySQL • MongoDB • AWS • System Design
+• DevOps / CI-CD • Security • Data Structures & Algorithms • Coding Fundamentals
+• Project / Architecture Questions • Behavioral
+================================================================================
+
+
+───────────────────────────────────────────────────────────────────────────────
+✅ PYTHON
+───────────────────────────────────────────────────────────────────────────────
+1) Python 2 vs 3—major differences that still matter?  
+2) Mutable vs immutable types; implications for dict/set keys.  
+3) List vs tuple vs array('i') vs deque—when to use which?  
+4) *args/**kwargs—call vs define-time binding; pitfalls.  
+5) Deep vs shallow copy; copy(), deepcopy(), dataclasses.replace().  
+6) List/Dict/Set comprehensions—performance & readability tradeoffs.  
+7) Generators, yield, generator expressions—memory/backpressure benefits.  
+8) Iterators & iterables—__iter__, __next__, StopIteration protocol.  
+9) Context managers & with—write a custom @contextmanager example.  
+10) GIL—what it is; impact on CPU-bound vs I/O-bound workloads.  
+11) Multiprocessing vs threading vs asyncio—selection matrix.  
+12) asyncio: event loop, tasks, awaitables, gather vs as_completed.  
+13) Packaging: pyproject.toml, venv, pipx, wheels vs sdists.  
+14) Type hints: typing, Protocols, TypedDict, pydantic/dataclasses.  
+15) Exceptions: custom hierarchies, finally vs contextlib.suppress.  
+16) File I/O: pathlib, buffered I/O, mmap basics.  
+17) Perf: profiling (cProfile), tracing, timeit; Numpy vectorization.  
+18) OOP: dunder methods, dataclass vs attrs vs pydantic models.  
+19) Logging best practices; structlog/loguru vs stdlib logging.  
+20) Testing: pytest fixtures/parametrize; mocking vs fakes.  
+21) Web: WSGI vs ASGI; FastAPI vs Flask; Sync/async DB drivers.  
+22) Security: venv pinning, dependency scanning, secrets handling.  
+23) SQL/ORM: SQLAlchemy Core vs ORM; sessions; n+1 queries.  
+24) Serialization: json vs orjson/ujson; pickle risks.  
+25) CLI: argparse/typer; packaging CLIs with entry points.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ NODE.JS
+───────────────────────────────────────────────────────────────────────────────
+1) Event loop phases; microtasks vs macrotasks (Promises vs timers).  
+2) CommonJS vs ESM; interop pitfalls; top-level await.  
+3) Streams: readable/writable/duplex/transform; pipeline/backpressure.  
+4) Buffer & binary encodings; text decoding/encoding.  
+5) Cluster vs worker_threads vs child_process—when to use which?  
+6) process.nextTick vs setImmediate—ordering.  
+7) HTTP servers: keep-alive, timeouts, headers, compression.  
+8) Node 18+ fetch/undici; AbortController patterns.  
+9) Env/config: dotenv vs process.env; twelve-factor best practices.  
+10) Error handling: unhandledRejection/uncaughtException strategies.  
+11) Logging: pino/winston; correlation/request IDs.  
+12) Security: helmet/csurf, Joi/Zod validation, rate limiting.  
+13) NPM/Yarn/PNPM; lockfiles; workspaces/monorepos.  
+14) Profiling: --inspect, clinic.js, flamegraphs.  
+15) Testing: Jest/Vitest; supertest; testcontainers.  
+16) Caching: memory/Redis; stale-while-revalidate patterns.  
+17) File I/O: fs/promises; streaming large files (range requests).  
+18) Observability: OpenTelemetry traces/metrics/logs.  
+19) Choosing frameworks: Express/Koa/Fastify/Hapi tradeoffs.  
+20) Deployment: Node versions, container base images, healthchecks.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ EXPRESS
+───────────────────────────────────────────────────────────────────────────────
+1) app.use vs app.all vs app.METHOD; order of middleware.  
+2) Router() modules; route-level middleware; param middleware.  
+3) Error handling middleware (4 args) and async error patterns.  
+4) Body parsing: express.json/urlencoded; file uploads (multer/busboy).  
+5) Auth: sessions vs JWT; cookies (HttpOnly, Secure, SameSite).  
+6) CORS configuration; preflight; credentialed requests.  
+7) Static assets; caching headers; ETag/Last-Modified.  
+8) Validation/sanitization: express-validator/Joi/Zod.  
+9) Rate limiting & brute-force protection (Redis).  
+10) Logging: morgan + structured logger; request IDs.  
+11) Security: helmet headers; CSP pitfalls; CSRF for cookie auth.  
+12) Versioning APIs; error model; problem+json.  
+13) Performance: compression, gzip/Brotli; keep-alive timeouts.  
+14) Pagination (offset/cursor); filtering; sorting conventions.  
+15) Health/readiness/liveness endpoints; graceful shutdown.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ REACT
+───────────────────────────────────────────────────────────────────────────────
+1) Virtual DOM & reconciliation; keys and identity.  
+2) Function vs class components; React.PureComponent vs memo.  
+3) Hooks: useState/useEffect deps; stale closures; cleanup.  
+4) useMemo vs useCallback; when memoization helps/hurts.  
+5) Context vs Redux/RTK vs React Query—responsibility boundaries.  
+6) Suspense/lazy; route-level code splitting.  
+7) Controlled vs uncontrolled inputs; form libs (RHF/Formik).  
+8) Performance: virtualization (react-window), list keys, Reselect.  
+9) Accessibility: ARIA roles, keyboard handlers, focus mgmt.  
+10) Error boundaries; logging & recovery strategies.  
+11) SSR/SSG/ISR: hydration pitfalls; Next.js tradeoffs.  
+12) Testing: RTL queries, user-events, mocking fetch.  
+13) Custom hooks; reuse & composition patterns.  
+14) Router v6: nested routes, loaders/actions (if using Remix/Next).  
+15) CSS choices: CSS-in-JS, Modules, Tailwind; theming patterns.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ MYSQL
+───────────────────────────────────────────────────────────────────────────────
+1) Engines: InnoDB vs MyISAM; transactions, FK, row vs table locks.  
+2) Data types: CHAR vs VARCHAR; INT/BIGINT/DECIMAL; DATETIME vs TIMESTAMP.  
+3) Keys: primary/unique/composite; auto-increment; surrogate vs natural.  
+4) Indexes: B-Tree, Hash (Memory), Full-Text; covering indexes.  
+5) Query plans: EXPLAIN; ref/const/range; using index vs filesort.  
+6) Normalization vs denormalization; when to break rules.  
+7) Joins: inner/left/right; anti-join patterns; EXISTS vs IN.  
+8) Aggregations; GROUP BY; HAVING; window functions.  
+9) Transactions: ACID; isolation levels; gap locks; deadlocks.  
+10) MVCC & repeatable read nuances; phantom rows.  
+11) Partitioning strategies; sharding vs replicas; read/write split.  
+12) Stored routines, triggers, events—pros/cons, audit patterns.  
+13) Backup/restore: mysqldump, xtrabackup; PITR via binlogs.  
+14) Security: users/roles, least privilege, TLS; SQL injection defense.  
+15) Performance: slow query log, buffer pool tuning, connection pooling.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ MONGODB
+───────────────────────────────────────────────────────────────────────────────
+1) BSON, ObjectId; document/collection/db hierarchy.  
+2) Schema design: embed vs reference; one-to-N/Many-to-Many patterns.  
+3) CRUD basics; updateOne/updateMany/replaceOne; upserts.  
+4) Aggregation pipeline: $match/$group/$project/$sort/$facet.  
+5) Indexes: single, compound, TTL, text, hashed; partial/wildcard.  
+6) explain(); covered queries; avoiding COLLSCAN.  
+7) Transactions (multi-doc) vs single-doc atomicity; retryable writes.  
+8) Replication: replica sets; elections; read preference; lag.  
+9) Sharding: choosing a shard key; chunk balancing; scatter-gather.  
+10) Arrays & $elemMatch; $push/$pull/$addToSet; array indexes.  
+11) Validation: schema rules; MongoDB vs ODM (Mongoose) validation.  
+12) Security: SCRAM, roles, TLS; field-level encryption basics.  
+13) Backups: mongodump/restore; snapshots for clusters.  
+14) Performance: working set, indexes, projection, pagination (seek-after).
+
+───────────────────────────────────────────────────────────────────────────────
+✅ AWS
+───────────────────────────────────────────────────────────────────────────────
+1) Global infra: Regions/AZs/Edge; choosing regions & latency.  
+2) EC2: instance families, AMIs, EBS vs instance store, SGs/NACLs.  
+3) S3: storage classes, versioning, lifecycle, encryption (SSE-S3/KMS).  
+4) IAM: users/roles/policies; identity vs resource policies; MFA.  
+5) VPC: subnets, route tables, IGW/NAT, endpoints (GW/Interface).  
+6) RDS & DynamoDB: Multi-AZ, read replicas; capacity modes; streams.  
+7) Lambda: triggers, cold starts, layers, concurrency, DLQ.  
+8) API Gateway: REST vs HTTP; throttling, auth (IAM/keys/Cognito).  
+9) CloudFront: origins/behaviors; signed URLs; Lambda@Edge.  
+10) ELB/ALB/NLB; health checks; sticky sessions; ASG.  
+11) CloudWatch vs CloudTrail; Logs Insights; dashboards/alarms.  
+12) Route 53: routing policies (weighted/latency/failover); health checks.  
+13) Security: KMS, Secrets Manager, WAF, GuardDuty, Config.  
+14) Containers: ECS/EKS/Fargate; service autoscaling; ALB integration.  
+15) DevOps: CodeCommit/Build/Deploy/Pipeline; SAM/CDK/CFN.  
+16) DR & Backup: RPO/RTO; cross-region S3, pilot-light/warm-standby.  
+17) Cost: on-demand vs reserved vs spot; Savings Plans; tagging.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ SYSTEM DESIGN
+───────────────────────────────────────────────────────────────────────────────
+1) Clarify requirements: users, SLA, constraints, APIs, scope.  
+2) Capacity planning: QPS, data size, traffic patterns, growth.  
+3) High-level components: client/API GW/services/db/cache/queue.  
+4) Storage choices: SQL vs NoSQL vs search; consistency needs.  
+5) Caching tiers: CDN/edge, application cache, write-through/back.  
+6) Partitioning: sharding keys, hotspots, rebalance strategies.  
+7) Replication: sync vs async; leader/follower; quorum/Raft.  
+8) Consistency models: strong/eventual; read-your-writes; CRDTs basics.  
+9) Indexing/search: secondary indexes, Elasticsearch/OpenSearch.  
+10) File/object storage: S3/GCS; metadata DB; presigned URLs.  
+11) Queues/streams: SQS/Kafka; at-least/exactly-once; idempotency.  
+12) Workflows: saga, outbox, CDC, retries, DLQs.  
+13) APIs: REST vs gRPC vs GraphQL; versioning; pagination.  
+14) Security: authN/authZ, OAuth/OIDC, service-to-service (mTLS).  
+15) Observability: metrics/logs/traces; SLO/SLA/Error budgets.  
+16) Reliability: circuit breakers, bulkheads, rate limits, backoff.  
+17) Deployment: blue-green/canary; feature flags; rollback.  
+18) Data migration: backfills, dual-writes, shadow reads.  
+19) Cost & performance tradeoffs; capacity buffers.  
+20) Deep dives: URL shortener, chat, feed, notifications, rate limiter.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ DEVOPS / CI-CD
+───────────────────────────────────────────────────────────────────────────────
+1) CI vs CD vs Continuous Deployment; pipeline stages.  
+2) Branching strategies: trunk-based vs GitFlow; protected branches.  
+3) Build systems: Docker multi-stage images; caching; SBOMs.  
+4) Artifact repos: Docker registries; SemVer; provenance (SLSA).  
+5) Testing pyramid; flaky test mitigation; parallelization.  
+6) Secrets: vaults, OIDC-to-cloud, avoiding long-lived creds.  
+7) Infra as Code: Terraform vs CloudFormation/CDK; drift detection.  
+8) Kubernetes: deployments/HPAs; configs/secrets; ingress; probes.  
+9) Observability: Prometheus/Grafana; ELK/EFK; OpenTelemetry.  
+10) Releases: blue-green, canary, progressive delivery (Argo Rollouts).  
+11) Security: image scanning (Trivy), SAST/DAST, dependency pinning.  
+12) Rollbacks: automated criteria; feature flags; DB migration strategy.  
+13) Scalability: autoscaling signals; queue depth; RPS; latency SLOs.  
+14) Cost: rightsizing, bin packing, spot; caching CI jobs.  
+15) DX: caching dependencies, reusable workflows, matrix builds.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ SECURITY
+───────────────────────────────────────────────────────────────────────────────
+1) CIA triad; risk = threat × vulnerability × impact.  
+2) AuthN vs AuthZ; OAuth2/OIDC; session vs token; PKCE.  
+3) Secrets mgmt: KMS, Vault, rotation, envelope encryption.  
+4) AppSec: input validation, output encoding, prepared statements.  
+5) Web vulns: OWASP Top 10 (XSS, SQLi, CSRF, SSRF, IDOR, etc.).  
+6) Headers: CSP, HSTS, X-Frame-Options, Referrer-Policy.  
+7) Passwords: hashing (bcrypt/argon2), salting/peppering.  
+8) TLS: certs, mTLS, pinning; TLS versions/cipher suites.  
+9) API security: rate limiting, quotas, API keys vs JWT, scopes.  
+10) Network: firewalls, SGs/NACLs, VPN, Zero-Trust, microsegmentation.  
+11) Cloud: shared responsibility, IAM least privilege, GuardDuty/WAF.  
+12) Data: at-rest/in-transit encryption, tokenization, PII handling.  
+13) Logging: secure logs, redaction, tamper-evident storage.  
+14) SDLC: threat modeling, SAST/DAST/IAST/SCA, security gates.  
+15) Incident response: playbooks, detection, triage, post-mortems.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ DATA STRUCTURES & ALGORITHMS
+───────────────────────────────────────────────────────────────────────────────
+1) Arrays/strings: sliding window, two-pointers, binary search variants.  
+2) Linked lists: reversal, K-groups, cycle detection, merge.  
+3) Stacks/queues/deques: monotonic stack; LRU/LFU; histograms.  
+4) Trees: traversals, BST ops, LCA, diameter, serialization.  
+5) Heaps: k-smallest/largest, streaming median, top-k frequency.  
+6) Hashing: anagrams, subarray sums, longest streak, maps/sets.  
+7) Graphs: BFS/DFS, topo sort, SCC, MST (Kruskal/Prim), Dijkstra/BF.  
+8) DP: knapsack, LIS/LCS, edit distance, coin change, matrix DP.  
+9) Greedy: intervals, activity selection, Huffman, meeting rooms.  
+10) Math/bit: gcd/lcm, fast power, bit tricks, combinatorics.  
+11) Complexity: time/space, amortized analysis, Big-O proofs.  
+12) Practice sets: Kadane, 3Sum, merge intervals, KMP/Rabin-Karp.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ CODING FUNDAMENTALS (LANG-AGNOSTIC)
+───────────────────────────────────────────────────────────────────────────────
+1) Value vs reference semantics; copy-on-write; identity vs equality.  
+2) OOP pillars vs FP core ideas; composition over inheritance.  
+3) Error handling models: exceptions vs results/union types.  
+4) Concurrency primitives: locks, atomics, channels, async IO.  
+5) Testing levels; TDD vs pragmatic tests; contract tests.  
+6) API design basics: pagination, filtering, versioning, errors.  
+7) Data modeling: normalization, indexes, denormalization tradeoffs.  
+8) Caching strategies: TTLs, invalidation, coherence.  
+9) Logging & metrics; tracing basics; correlation IDs.  
+10) Security basics: least privilege, input validation, secrets.  
+11) Git fluency: rebase/merge, bisect, revert/cherry-pick, hooks.  
+12) Estimation & decomposition; critical path; risk registers.  
+13) Perf 101: Amdahl’s law; p95 vs average; profiling mindset.  
+14) Code review etiquette; readability; naming; diffs w/ context.
+
+───────────────────────────────────────────────────────────────────────────────
+✅ PROJECT / ARCHITECTURE QUESTIONS
+───────────────────────────────────────────────────────────────────────────────
+1) Walk through a system you designed end-to-end; tradeoffs chosen.  
+2) How did you size infra (QPS/storage growth)? What were bottlenecks?  
+3) How does your system recover from failures? (DR, retries, idempotency)  
+4) How do services authenticate/authorize with each other?  
+5) How do you test the system (unit/integration/e2e/contract/load)?  
+6) What’s your migration strategy (schema/data/backfill/dual-write)?  
+7) What observability signals exist and how are alerts tuned?  
+8) How did you handle cost optimization without hurting SLOs?  
+9) Where would you add caching/sharding/indexing next and why?  
+10) If traffic 10× overnight, what breaks first; what’s your plan?  
+11) How are secrets and configs managed across environments?  
+12) What are your deployment strategies and rollback hooks?  
+13) How do you ensure API compatibility across versions?  
+14) What tech debt exists; how do you prioritize remediation?  
+15) What would you redesign now with hindsight?
+
+───────────────────────────────────────────────────────────────────────────────
+✅ BEHAVIORAL (STAR)
+───────────────────────────────────────────────────────────────────────────────
+1) Team conflict you resolved constructively.  
+2) A high-severity incident you led; result/lessons.  
+3) A time you missed a deadline; how you communicated/adjusted.  
+4) Initiative you drove without being asked; measurable impact.  
+5) Coaching/mentoring story; growth outcomes.  
+6) Handling changing requirements; managing scope.  
+7) Explaining technical risk to non-technical stakeholders.  
+8) Proudest accomplishment; why it matters to users/business.  
+9) Failure you owned; what you changed afterward.  
+10) Example of aligning engineering work to product metrics.
+
+───────────────────────────────────────────────────────────────────────────────
+📎 QUICK UTILITIES
+───────────────────────────────────────────────────────────────────────────────
+• STAR Note Template → Situation / Task / Action / Result / Evidence (metrics, PRs)  
+• System Design Checklist → Requirements → Capacity → APIs → Storage → Cache →  
+  Partition → Replication → Consistency → Security → Observability → Deploy → DR  
+• DSA Drill → (Arrays/Strings → Hash/Stack/Queue → Trees/Graphs → DP/Greedy → Bits)
+
+================================================================================
+Need this as separate printable docs or with model answers? I can generate
+clean Markdown/PDF handouts per section instantly.
+================================================================================
+
+===============================================================================
+MAIN TECH STACK — 100 HIGH-YIELD INTERVIEW QUESTIONS (Copy-Paste Friendly)
+Covers: Python • Node.js • Express • React • MySQL/SQL • MongoDB • AWS
+• System Design • DevOps/CI-CD • Security • Data Structures & Algorithms
+===============================================================================
+
+───────────────────────────────────────────────────────────────────────────────
+PYTHON (10)
+───────────────────────────────────────────────────────────────────────────────
+1) Python’s data model: mutability & hashability—what types are hashable and why?
+2) GIL: impact on CPU vs I/O; when to choose threading, asyncio, multiprocessing?
+3) Differences: list vs tuple vs deque vs array('i')—performance & use cases.
+4) *args/**kwargs vs keyword-only args; functools.partial vs closures.
+5) Context managers: write one with __enter__/__exit__ and with @contextmanager.
+6) Iterators/generators: yield from, send/throw/close; backpressure patterns.
+7) Type hints: Protocol, TypedDict, Literal, Union |, dataclasses vs pydantic.
+8) Packaging: pyproject.toml, wheels vs sdists, editable installs, pipx.
+9) AsyncIO: gather vs as_completed, task cancellation, timeouts, shields.
+10) Testing & profiling: pytest fixtures/parametrize, cProfile, line_profiler.
+
+───────────────────────────────────────────────────────────────────────────────
+NODE.JS (10)
+───────────────────────────────────────────────────────────────────────────────
+11) Event loop phases; microtask vs macrotask ordering with Promises & timers.
+12) CommonJS vs ESM: default import pitfalls, top-level await, interop patterns.
+13) Streams: pipeline(), backpressure, range responses for large file downloads.
+14) worker_threads vs cluster vs child_process—selection matrix & IPC patterns.
+15) process.nextTick vs setImmediate—when each triggers and why it matters.
+16) Undici/fetch, AbortController, retries with exponential backoff & jitter.
+17) Observability: OpenTelemetry traces/metrics/logs in Node services.
+18) Error handling: domains (legacy) vs async functions; global handlers safely.
+19) Security: dependency pinning, npm audit/SCA, supply-chain hardening.
+20) Performance: V8 optimizations, hot paths, avoiding hidden class deopts.
+
+───────────────────────────────────────────────────────────────────────────────
+EXPRESS (8)
+───────────────────────────────────────────────────────────────────────────────
+21) Middleware order: app.use vs app.all vs app.METHOD; param middleware.
+22) Error middleware (4 args) for sync/async; centralized error contracts.
+23) Request validation/sanitization: Zod/Joi vs express-validator.
+24) Auth: sessions vs JWT; HttpOnly/Secure/SameSite cookies; CSRF protection.
+25) CORS (preflight, credentials) and safe defaults for public APIs.
+26) Pagination/filter/sort conventions; cursor vs offset; HATEOAS vs simple.
+27) Static file caching: ETag/Last-Modified; compression (gzip/Brotli).
+28) Graceful shutdown: draining keep-alive, closing DB/queue connections.
+
+───────────────────────────────────────────────────────────────────────────────
+REACT (10)
+───────────────────────────────────────────────────────────────────────────────
+29) Reconciliation & keys: identity vs index; common pitfalls in lists.
+30) useEffect dependency rules; stale closures; cleanup & race prevention.
+31) Memoization: useMemo/useCallback vs React.memo; when it hurts performance.
+32) State colocations vs global state; Context vs Redux Toolkit vs React Query.
+33) Suspense & lazy for code splitting; hydration issues in SSR/Next.js.
+34) Controlled vs uncontrolled inputs; form libs (RHF/Formik) tradeoffs.
+35) Accessibility: ARIA patterns, focus management, keyboard navigation.
+36) Error boundaries: what they catch; logging & recovery UX.
+37) Performance tooling: React Profiler, flamegraphs, why-did-you-render.
+38) Rendering strategies: CSR vs SSR vs SSG/ISR; cache & data fetching patterns.
+
+───────────────────────────────────────────────────────────────────────────────
+MYSQL / SQL (8)
+───────────────────────────────────────────────────────────────────────────────
+39) InnoDB: MVCC, gap locks, phantom reads; isolation levels in practice.
+40) Index design: covering, composite order, selectivity, partial indexes (InnoDB).
+41) EXPLAIN plan reading: type=const/ref/range; using index; filesort/temp table.
+42) Normalization vs denormalization; audit/event tables; write amplification.
+43) Window functions: ranking, partitions, running totals; performance tips.
+44) Transactions: deadlock detection, retry logic, idempotency keys.
+45) Partitioning: range/hash; pruning; pros/cons vs sharding/replicas.
+46) Backup/restore: mysqldump vs xtrabackup; PITR with binlogs; encryption.
+
+───────────────────────────────────────────────────────────────────────────────
+MONGODB (8)
+───────────────────────────────────────────────────────────────────────────────
+47) Schema design: embed vs reference; one-to-many/many-to-many patterns.
+48) Aggregation pipeline: $match→$project→$group→$sort→$facet performance tips.
+49) Index types: compound, TTL, text, hashed, partial; covered queries.
+50) Working set & projection; avoiding COLLSCAN; explain() reading.
+51) Transactions vs single-document atomicity; retryable writes & idempotency.
+52) Sharding: choosing shard key; chunk migrations; minimizing scatter-gather.
+53) Array operations: $elemMatch, array indexes, $push/$pull/$addToSet.
+54) Security: SCRAM, roles, TLS; FLE basics; backup strategies.
+
+───────────────────────────────────────────────────────────────────────────────
+AWS (10)
+───────────────────────────────────────────────────────────────────────────────
+55) Regions/AZs/edge; multi-region design choices & data residency.
+56) EC2 families, AMIs, EBS vs instance store; SGs vs NACLs; IMDSv2.
+57) S3: storage classes, lifecycle, versioning, replication, presigned URLs.
+58) IAM: identity vs resource policies; condition keys; roles vs users; MFA.
+59) VPC: subnets, route tables, IGW, NAT, endpoints (GW/Interface) patterns.
+60) RDS vs DynamoDB: scaling, consistency, read replicas, Streams/CDC.
+61) Lambda: concurrency, cold starts, DLQ, Layers; async vs sync invokes.
+62) API Gateway: REST vs HTTP; throttling, auth (IAM/keys/Cognito), CORS.
+63) CloudFront: behaviors, signed URLs/cookies, Lambda@Edge; cache invalidation.
+64) Observability & security: CloudWatch vs CloudTrail, KMS, WAF, GuardDuty.
+
+───────────────────────────────────────────────────────────────────────────────
+SYSTEM DESIGN (10)
+───────────────────────────────────────────────────────────────────────────────
+65) Requirements & SLOs; functional vs non-functional; SLIs & error budgets.
+66) Capacity planning: QPS, storage, growth; p95/p99 latency targets.
+67) Data storage choice: SQL vs NoSQL vs search; secondary indexes & CQRS.
+68) Caching layers: CDN, app cache, write-through/back; cache invalidation.
+69) Partitioning & hotspots: shard keys, consistent hashing, rebalancing.
+70) Replication & consistency: leader/follower, quorum, Raft/Paxos basics.
+71) Messaging: SQS/Kafka; at-least/exactly-once; outbox/CDC/idempotency.
+72) API style: REST vs gRPC vs GraphQL; pagination, versioning, contracts.
+73) Reliability patterns: circuit breakers, bulkheads, retries, backoff/jitter.
+74) Deployments: blue-green, canary, feature flags; schema/data migrations.
+
+───────────────────────────────────────────────────────────────────────────────
+DEVOPS / CI-CD (8)
+───────────────────────────────────────────────────────────────────────────────
+75) CI vs CD vs Continuous Deployment; trunk-based vs GitFlow; protected branches.
+76) Docker multi-stage builds; image hardening; SBOM; provenance (SLSA).
+77) Terraform vs CloudFormation/CDK; drift detection; module design.
+78) Kubernetes: readiness/liveness/startup probes; HPA signals; Ingress.
+79) Observability: Prometheus/Grafana, ELK/EFK, OpenTelemetry in CI/CD.
+80) Progressive delivery: canary/blue-green, Argo Rollouts/Flagger.
+81) Secrets: OIDC to cloud, KMS/Vault, sealed-secrets; avoiding long-lived creds.
+82) Rollbacks: automated criteria, DB migration strategy, feature flags.
+
+───────────────────────────────────────────────────────────────────────────────
+SECURITY (8)
+───────────────────────────────────────────────────────────────────────────────
+83) CIA triad; risk = threat × vulnerability × impact; defense-in-depth.
+84) OAuth2/OIDC: flows (Auth Code + PKCE, Client Credentials); token lifetimes.
+85) Password storage: bcrypt/argon2, salting/peppering; auth throttling.
+86) Web vulns: SQLi/XSS/CSRF/SSRF/IDOR; mitigations & headers (CSP/HSTS).
+87) API security: rate limiting/quotas, JWT scopes, mTLS, API gateways.
+88) Secrets mgmt: envelope encryption (KMS), rotation, least privilege IAM.
+89) Logging: PII redaction, tamper-evident storage, correlation IDs.
+90) Incident response: detection → triage → containment → eradication → RCA.
+
+───────────────────────────────────────────────────────────────────────────────
+DATA STRUCTURES & ALGORITHMS (10)
+───────────────────────────────────────────────────────────────────────────────
+91) Two-pointers/sliding window patterns; typical pitfalls & complexity.
+92) Binary search variants: first/last occurrence, rotated arrays, lower_bound.
+93) Monotonic stack: next greater element, histogram, rainwater.
+94) Heaps: k-smallest/largest, streaming median, top-k frequency.
+95) Graphs: BFS/DFS, topo sort (Kahn/DFS), SCC (Kosaraju/Tarjan), MST, Dijkstra.
+96) Trees: LCA, diameter, serialization/deserialization, balanced checks.
+97) DP: knapsack, LIS/LCS, edit distance, coin change, matrix path sums.
+98) Greedy: interval scheduling, meeting rooms, Huffman, activity selection.
+99) Bits: fast power, subset enumeration, set/clear/toggle ith bit.
+100) Complexity analysis & amortized analysis (stacks, hash tables, union-find).
+
+===============================================================================
+Want these expanded into answer keys or printable handouts (per stack)?
+I can generate concise “model answers” or cheat sheets for any section.
+===============================================================================

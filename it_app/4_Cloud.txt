@@ -1,0 +1,993 @@
+============================================================
+AWS Interview Questions & Practical Tasks (150+)
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# 1) AWS Fundamentals
+############################################
+1) What is AWS and what business problems does it solve?
+2) Key benefits of AWS (global reach, elasticity, OpEx vs CapEx, managed services).
+3) Explain the AWS Global Infrastructure (Regions, AZs, Edge locations).
+4) Regions vs Availability Zones—differences and selection criteria.
+5) Main AWS service categories (Compute, Storage, Database, Networking, Security, Analytics, ML, DevOps).
+6) IaaS vs PaaS vs SaaS—where do common AWS services fit?
+7) What is the AWS Free Tier and what are typical gotchas?
+8) Explain the Shared Responsibility Model with concrete examples.
+9) On-Demand vs Reserved vs Savings Plans vs Spot—cost/perf trade-offs.
+10) What is the AWS Well-Architected Framework (pillars & outcomes)?
+
+############################################
+# 2) EC2 (Elastic Compute Cloud)
+############################################
+1) What is EC2 and typical use cases vs managed compute options?
+2) EC2 vs Lambda—latency, control, cost, operational burden.
+3) Instance families (General, Compute, Memory, Storage, Accelerated) and sizing.
+4) How to launch an EC2 instance (AMI, VPC, Subnet, SG, Key pair, IAM role).
+5) AMIs—sources, baking strategies, Golden AMI vs Image Builder.
+6) EBS-backed vs Instance Store—persistence and performance implications.
+7) SSH connectivity (key pairs, SSM Session Manager, bastion hosts).
+8) Security Groups (stateful) vs NACLs (stateless) for EC2.
+9) Start/Stop/Terminate/Hibernate—state, billing, data effects.
+10) Placement Groups (Cluster/Spread/Partition)—when to use each.
+
+############################################
+# 3) S3 (Simple Storage Service)
+############################################
+1) What is S3 and typical patterns (data lake, static hosting, backups)?
+2) Buckets vs Objects—naming, regions, path vs virtual-hosted style.
+3) Storage classes (Standard, IA, One Zone-IA, Glacier tiers, Intelligent-Tiering).
+4) Versioning—benefits, MFA Delete, lifecycle interactions.
+5) Lifecycle Policies—tiering, expiration, incomplete MPU cleanup.
+6) Static website hosting on S3—public access blocker & CloudFront fronting.
+7) S3 access control—Block Public Access, Bucket Policies, IAM, ACLs.
+8) Encryption—SSE-S3, SSE-KMS, SSE-C; client-side encryption basics.
+9) S3 Object Lock (WORM), Legal Hold, Retention modes.
+10) Restricting access with Bucket Policies (IP/VPC endpoint/Principal conditions).
+
+############################################
+# 4) IAM (Identity and Access Management)
+############################################
+1) What is IAM and why least privilege matters?
+2) IAM Users vs Groups vs Roles—assumption and trust policies.
+3) IAM Policies (JSON)—identity-based vs resource-based.
+4) Inline vs Managed policies—when to choose which.
+5) Creating a programmatic-access user and key management hygiene.
+6) IAM Roles for EC2/Lambda—temporary credentials and STS.
+7) Policy evaluation logic (implicit deny, explicit allow, explicit deny).
+8) MFA enablement and enforcement strategies.
+9) Permission boundaries, SCPs (with Organizations), and session policies.
+10) Access Analyzer and IAM Access Advisor—what they do.
+
+############################################
+# 5) VPC (Virtual Private Cloud) & Networking
+############################################
+1) VPC basics—CIDR planning and implications for growth.
+2) Default vs Custom VPC—defaults, limits, and best practice setup.
+3) Subnets—public vs private, mapping public IPs, IPv6 dual-stack.
+4) Internet Gateway vs NAT Gateway/Instance—egress patterns.
+5) Route Tables—associations, local routes, blackholes.
+6) Security Groups (stateful) vs NACLs (stateless)—rules & order.
+7) VPC Endpoints—Gateway (S3/DynamoDB) vs Interface (PrivateLink).
+8) VPC Peering vs Transit Gateway—when to use which.
+9) Site-to-Site VPN vs AWS Direct Connect—latency, throughput, HA.
+10) Hybrid DNS with Route 53 Resolver inbound/outbound endpoints.
+
+############################################
+# 6) Databases in AWS
+############################################
+1) RDS overview & engines (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, Aurora).
+2) Multi-AZ vs Read Replicas—HA vs scaling reads.
+3) Backups, snapshots, PITR—RDS/Aurora differences.
+4) Aurora vs standard RDS engines—storage, replicas, Global Database.
+5) DynamoDB basics—partition keys, sort keys, item size limits, hot partitions.
+6) DynamoDB capacity modes (Provisioned + Auto Scaling vs On-Demand).
+7) DynamoDB Streams & Lambda triggers, TTL, GSIs/LSIs.
+8) ElastiCache (Redis/Memcached)—caching patterns, cluster modes.
+9) DMS for migrations—homogeneous vs heterogeneous.
+10) Redshift (data warehousing) vs Athena (serverless SQL) vs EMR (big data).
+
+############################################
+# 7) Lambda & Serverless
+############################################
+1) What is AWS Lambda—event-driven, scaling, pricing model.
+2) Lambda vs EC2 vs Fargate—cold starts, control, cost.
+3) Triggers and event sources (API Gateway, S3, DynamoDB Streams, EventBridge).
+4) Synchronous vs Asynchronous invocation—DLQs and retries.
+5) Lambda Layers & Extensions—use cases and versioning.
+6) Environment variables, secrets (KMS/Secrets Manager), and configs.
+7) Concurrency (reserved, provisioned), throttling, scaling behavior.
+8) Packaging & deployment (SAM/Serverless Framework/CDK).
+9) Observability—CloudWatch Logs, Metrics, X-Ray, structured logging.
+10) VPC-enabled Lambdas—ENI management and cold start impact.
+
+############################################
+# 8) API Gateway
+############################################
+1) What is API Gateway—API front door patterns.
+2) REST API vs HTTP API—features, cost, and selection.
+3) Lambda proxy integration vs service integrations (SQS, Step Functions).
+4) Usage plans, API keys, throttling, quotas—rate limiting strategies.
+5) IAM-based auth vs Cognito Authorizers vs Lambda Authorizers (JWT/custom).
+6) CORS—preflight and configuration pitfalls.
+7) Stages, stage variables, and deployments—blue/green patterns.
+8) Regional vs Edge-Optimized endpoints—latency considerations.
+9) Access logs, execution logs, CloudWatch metrics—troubleshooting.
+10) Caching at API Gateway—TTL, invalidation, cache keys.
+
+############################################
+# 9) CloudFront & CDN
+############################################
+1) What is CloudFront and how it reduces latency.
+2) Edge locations, POPs, and regional edge caches—request flow.
+3) Origins (S3/ALB/Custom) and behaviors—cache keys and policies.
+4) Cache invalidations—cost and alternatives (versioned file names).
+5) Signed URLs vs Signed Cookies—private content delivery.
+6) Origin Access Control (OAC) vs Origin Access Identity (OAI) for S3.
+7) Lambda@Edge vs CloudFront Functions—use cases and limits.
+8) HTTPS/TLS policies, HSTS, and viewer certificates (ACM).
+9) GEO restrictions and country-based rules.
+10) Logging and metrics—standard vs real-time logs, monitoring tips.
+
+############################################
+# 10) ELB & Auto Scaling
+############################################
+1) Elastic Load Balancing types—ALB vs NLB vs CLB—use cases.
+2) Health checks—path/port, success codes, and failover behavior.
+3) Target groups—instance, IP, Lambda targets and stickiness.
+4) Auto Scaling Groups—desired/min/max, cooldowns, warm pools.
+5) Scaling policies—target tracking, step, scheduled.
+6) Cross-zone load balancing and multi-AZ architecture.
+7) Sticky sessions on ALB—trade-offs and state management.
+8) Integrating ELB with ASG for zero-downtime deploys.
+9) Monitoring—ELB/ASG metrics in CloudWatch, alarms, anomalies.
+10) Blue/green & canary deploy patterns with ALB routing rules.
+
+############################################
+# 11) CloudWatch, CloudTrail & X-Ray (Observability)
+############################################
+1) CloudWatch Metrics vs Logs vs Alarms—how they relate.
+2) Creating custom metrics—Embedded Metric Format (EMF).
+3) CloudWatch Log Insights—querying and visualizing logs.
+4) CloudTrail—API auditing, event history, org trails.
+5) Difference between CloudWatch and CloudTrail purposes.
+6) X-Ray—tracing distributed systems, sampling, service maps.
+7) Synthetics canaries—URL tests, broken links, API probes.
+8) Dashboards—multi-account/region, cost and best practices.
+9) Metric filters and alarms for security and ops events.
+10) Centralized logging patterns (Organization-level, Kinesis Firehose).
+
+############################################
+# 12) Route 53 & Advanced Networking
+############################################
+1) Route 53—hosted zones, domain registration, pricing model.
+2) Public vs Private hosted zones—split-horizon DNS.
+3) Routing policies—simple, weighted, latency, geolocation, multi-value, failover.
+4) DNS failover—health checks, status codes, and regions.
+5) Alias records vs CNAME—ALB/S3/CF integration and no-cost queries.
+6) Hybrid DNS—Resolver endpoints & conditional forwarding.
+7) VPC Endpoints—Gateway vs Interface; security group considerations.
+8) PrivateLink—publishing private services across VPCs/accounts.
+9) IPv6 adoption patterns in VPC and Route 53.
+10) DNSSEC support—trust chain and requirements.
+
+############################################
+# 13) Security & Compliance
+############################################
+1) AWS KMS—CMKs, grants, key rotation, envelope encryption.
+2) Encrypting data at rest (S3/RDS/EBS/CloudTrail) and in transit.
+3) AWS WAF—managed rules, rate-based rules, ALB/API Gateway integration.
+4) Security Groups & NACLs—least privilege patterns.
+5) GuardDuty—threat detection sources and findings lifecycle.
+6) Inspector—package/vuln scanning vs EC2/ECR coverage.
+7) AWS Config—rules, conformance packs, remediation.
+8) Secrets Manager vs SSM Parameter Store—when to choose each.
+9) Macie—S3 sensitive data discovery and findings.
+10) IAM Access Analyzer—public and cross-account resource detection.
+
+############################################
+# 14) Containers & Orchestration
+############################################
+1) ECS vs EKS—control plane, ops model, and ecosystem differences.
+2) Fargate vs EC2 launch types—cost, isolation, limits.
+3) Task definitions & services—desired count, LB integration, autoscaling.
+4) Service discovery—Cloud Map, internal ALB, DNS.
+5) ECR—private registries, image scanning, lifecycle policies.
+6) Capacity Providers and Spot for ECS—savings with safety.
+7) EKS node groups vs Fargate profiles; cluster add-ons (CoreDNS, VPC CNI).
+8) Pod security & IAM Roles for Service Accounts (IRSA).
+9) Observability—Fluent Bit/CloudWatch, Prometheus/Grafana on EKS.
+10) Blue/green & canary deployments with CodeDeploy/Argo Rollouts.
+
+############################################
+# 15) DevOps & Deployment (IaC)
+############################################
+1) CodeCommit vs GitHub—when to use which.
+2) CodePipeline—stages, actions, cross-account deployments.
+3) CodeBuild—buildspec, caching, privileged mode for Docker.
+4) CodeDeploy—EC2/On-Prem/Lambda/ECS deployment strategies.
+5) CI/CD on AWS—reference architectures and best practices.
+6) SAM vs CloudFormation vs CDK—trade-offs and team fit.
+7) CloudFormation stacks, nested stacks, StackSets (multi-account).
+8) Drift detection & change sets—safe rollouts.
+9) Elastic Beanstalk—when it fits, when it doesn’t.
+10) Parameter Store/Secrets Manager in pipelines—secure configs.
+
+############################################
+# 16) Backup & Disaster Recovery
+############################################
+1) AWS Backup—supported resources, backup vaults, copy jobs.
+2) Backup plans—schedules, lifecycle to cold storage, vault locks.
+3) Restore testing—runbooks and automation.
+4) Cross-region & cross-account backups—why and how.
+5) DR concepts—RPO, RTO, cost vs recovery trade-offs.
+6) Pilot Light, Warm Standby, Multi-Site Active/Active—comparisons.
+7) S3 CRR (replication)—ownership, KMS, delete marker behavior.
+8) EBS snapshots—fast snapshot restore, archive tier.
+9) Database-specific DR—RDS/Aurora Global DB, DynamoDB Global Tables.
+10) DR game days—validation and continuous improvement.
+
+############################################
+# 17) Cost Management & Billing
+############################################
+1) Cost Explorer & Budgets—alerts, anomaly detection.
+2) Pricing models—On-Demand, RIs, Savings Plans, Spot; selection heuristics.
+3) Tagging strategy for cost allocation—cost allocation tags, accounts/OUs.
+4) Rightsizing EC2/EKS/ECS workloads—tools and signals.
+5) Data transfer costs—ingress/egress, AZ-to-AZ, CF, NAT, PrivateLink.
+6) S3 cost levers—storage classes, lifecycle, request tiering.
+7) DynamoDB cost controls—On-Demand vs Provisioned + Auto Scaling.
+8) Athena/Glue/EMR/Redshift cost optimization patterns.
+9) Cross-account design for chargeback/showback.
+10) Forecasting and FinOps culture—guardrails & reviews.
+
+############################################
+# 18) Analytics & Data Lake
+############################################
+1) Lake Formation—governance, permissions, blueprints.
+2) S3 data lake—partitioning, Hive-style paths, table formats (Parquet/Iceberg).
+3) Glue—crawlers, ETL jobs, Data Catalog integration.
+4) Athena—schema-on-read, CTAS, performance tuning.
+5) Redshift—RA3, Spectrum, materialized views, distribution/sort keys.
+6) EMR—when to use vs serverless analytics; autoscaling & spot.
+7) Kinesis Data Streams vs Firehose vs MSK—ingest choices.
+8) OpenSearch Service—search vs analytics use cases.
+9) Data lineage & governance—AWS Glue Data Catalog + LF tags.
+10) Streaming analytics—Kinesis Analytics, Flink on KDA.
+
+############################################
+# 19) Messaging & Integration
+############################################
+1) SQS—standard vs FIFO; visibility timeout, DLQs, batching.
+2) SNS—topics, fan-out to SQS/Lambda/HTTP, filtering policies.
+3) EventBridge—event buses, rules, schema registry.
+4) Step Functions—standard vs express workflows; retries/backoff.
+5) Idempotency in event-driven systems—keys and dedupe windows.
+6) Ordering & exactly-once patterns—FIFO, message groups, constraints.
+7) Cross-account eventing with EventBridge—permissions & routing.
+8) WebSockets & API Gateway—real-time messaging patterns.
+9) Choreography vs orchestration—pros/cons and when to choose.
+10) Dead-letter queue design & reprocessing strategies.
+
+############################################
+# 20) Hybrid, Edge & Migration
+############################################
+1) Storage Gateway (File, Volume, Tape)—hybrid storage patterns.
+2) Snow Family (Snowcone/Snowball/Snowmobile)—offline data transfer.
+3) Outposts—on-prem AWS; use cases and constraints.
+4) Direct Connect—link types, LAGs, routing with TGW.
+5) Database Migration Service (DMS)—change data capture.
+6) Server Migration/Refactor—Application Migration Service.
+7) Multi-account landing zone—Control Tower, Organizations, SCPs.
+8) Private 5G & IoT Core—edge connectivity at a glance.
+9) Application Discovery Service—portfolio assessment for migration.
+10) Common migration patterns—rehost, replatform, refactor, retire.
+
+############################################
+# 21) Machine Learning on AWS
+############################################
+1) SageMaker overview—studio, notebooks, training, deployment.
+2) Built-in algorithms vs BYO containers—trade-offs.
+3) Feature Store, Pipelines (ML CI/CD), Model Registry.
+4) Inference options—real-time endpoints, serverless inference, batch.
+5) Managed data labeling (Ground Truth) and data prep (Data Wrangler).
+6) Monitoring models—data drift, bias, Clarify & Model Monitor.
+7) Bedrock (foundational models)—high-level capabilities and guardrails.
+8) AI services (Comprehend, Rekognition, Transcribe, Translate).
+9) Security for ML—KMS, private endpoints, VPC-only mode.
+10) Cost controls in ML—Spot training, managed warm pools.
+
+############################################
+# 22) Practical AWS Tasks / Exercises
+############################################
+1) Launch an EC2 instance in a new VPC and securely SSH using SSM Session Manager.
+2) Create an S3 bucket, enable versioning, and add a lifecycle rule to GLACIER.
+3) Enforce S3 least privilege with a bucket policy scoped to a specific VPC endpoint.
+4) Create IAM users/roles: attach managed vs inline policies; enable MFA.
+5) Build a custom VPC (2 AZs) with public/private subnets, IGW, and NAT Gateway.
+6) Add an ALB with HTTPS (ACM cert) and target group health checks.
+7) Create an Auto Scaling Group with target tracking policy on CPU utilization.
+8) Deploy a Lambda + API Gateway backend with stage variables and CORS.
+9) Trigger Lambda on S3 object upload; write to DynamoDB with conditional writes.
+10) Create a DynamoDB table with GSI; implement on-demand → provisioned + auto scaling.
+11) Configure CloudFront for an S3 static site with OAC and custom error pages.
+12) Add WAF to ALB/CloudFront with managed rule groups and rate-limiting.
+13) Build CloudWatch dashboards & alarms for EC2/Lambda/RDS; add anomaly detection.
+14) Set up CloudTrail org trail to a centralized S3 bucket with KMS encryption.
+15) Create Route 53 hosted zone; configure weighted routing across two ALBs.
+16) Stand up ECR + ECS Fargate service behind an ALB; enable service autoscaling.
+17) Create a CI/CD pipeline (CodePipeline) that builds (CodeBuild) and deploys (CodeDeploy) to ECS.
+18) Define infrastructure with CloudFormation/SAM; add change sets before deploy.
+19) Use CDK to provision a Lambda + API + DynamoDB stack in TypeScript/Python.
+20) Configure AWS Backup plans for EBS/RDS and perform a restore test.
+21) Implement S3 Cross-Region Replication with KMS on both source and destination.
+22) Build SQS (Standard) queue + DLQ; add an event-driven Lambda processor with retries.
+23) Create an EventBridge rule to route events to multiple targets (Lambda, Step Functions).
+24) Implement Step Functions workflow with parallel branches and error handling.
+25) Migrate a sample database using DMS from on-prem/Postgres to RDS/Aurora.
+26) Set up a Transit Gateway to connect 3 VPCs and on-prem via VPN/Direct Connect (lab).
+27) Use GuardDuty, Config, and Security Hub; remediate a non-compliant resource automatically.
+28) Configure SSM Parameter Store/Secrets Manager and rotate a database password.
+29) Optimize costs: create a Cost Explorer budget + alerts; tag resources for cost allocation.
+30) Build a Kinesis Data Firehose delivery stream to S3 with data transformation (Lambda).
+31) Create an Athena table over S3 logs and run sample queries; enable partition projection.
+32) Configure OpenSearch Service domain; index data from Kinesis Firehose and query.
+33) Deploy an EKS cluster with IRSA; run a sample app and expose via ALB Ingress Controller.
+34) Implement blue/green deployment on Lambda with CodeDeploy + traffic shifting.
+35) Add S3 Object Lock (Compliance mode) and demonstrate legal hold behavior.
+36) Enable CloudFront Functions for header manipulation; compare to Lambda@Edge.
+37) Create a multi-account OU structure with SCPs to block risky actions.
+38) Build a multi-region active/passive DR plan; test Route 53 failover.
+39) Set up VPC Interface Endpoints for private API access; restrict S3 to VPC endpoints.
+40) Instrument a microservice with X-Ray; visualize traces and fix a latency bottleneck.
+
+============================================================
+# End of AWS Set
+============================================================
+
+============================================================
+DevOps Interview Questions & Practical Tasks (200+)
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# 1) DevOps Fundamentals
+############################################
+1) What is DevOps and what problems does it solve?
+2) Key benefits of DevOps (speed, reliability, collaboration, security).
+3) DevOps lifecycle stages (Plan→Code→Build→Test→Release→Deploy→Operate→Monitor).
+4) Agile vs DevOps—how they complement each other.
+5) CI vs CD—define and differentiate.
+6) Continuous Delivery vs Continuous Deployment—trade-offs and gates.
+7) What is Infrastructure as Code (IaC) and why it matters.
+8) What is Configuration Management—tools and use cases.
+9) What is Version Control and branching strategies (GitFlow, Trunk-Based).
+10) DevOps vs traditional IT operations—organizational and cultural shifts.
+11) DORA metrics (Deployment Frequency, Lead Time, MTTR, Change Failure Rate).
+12) What are runbooks, playbooks, and postmortems?
+
+############################################
+# 2) Version Control (Git & GitHub/GitLab)
+############################################
+1) What is Git and how it stores history (DAG, commits, blobs, trees)?
+2) Git vs SVN—distributed vs centralized.
+3) Local vs remote repositories—fetch/push semantics.
+4) Branches—lightweight pointers; typical flows.
+5) Merge vs rebase—pros, cons, and when to choose.
+6) Git stash—use cases and pitfalls.
+7) Resolving merge conflicts—strategies and tooling.
+8) Tags—annotated vs lightweight; versioning.
+9) git pull vs fetch vs clone—differences.
+10) Reverting a commit vs reset vs revert PR.
+11) Fork vs clone—collaboration patterns.
+12) Protecting branches and CODEOWNERS.
+13) Git hooks—client and server-side automation.
+14) Submodules and monorepos—trade-offs.
+15) Git LFS—when and how to use it.
+16) GitHub Actions / GitLab CI—basics of workflow files.
+
+############################################
+# 3) CI/CD Concepts
+############################################
+1) What is a pipeline? Stages, jobs, artifacts, caching.
+2) Build tools and package managers—role in CI/CD.
+3) Artifact repositories (Nexus, Artifactory, GitHub Packages).
+4) Webhooks—triggering pipelines on VCS events.
+5) Unit, integration, acceptance/e2e tests—where in pipeline.
+6) Test flakiness—detection and quarantine strategies.
+7) Rollback strategies—infra and app levels.
+8) Blue-green deployments—traffic switching patterns.
+9) Canary releases—progressive delivery and metrics.
+10) Manual approvals vs automated gates—when to use.
+11) Feature flags—separating deploy from release.
+12) Ephemeral preview environments—on PRs.
+
+############################################
+# 4) Jenkins
+############################################
+1) What is Jenkins and where it fits in CI/CD.
+2) Jenkins vs other CI tools (GitLab CI, CircleCI, GitHub Actions).
+3) Installing Jenkins and master/agent architecture.
+4) Freestyle vs Pipeline (Declarative vs Scripted).
+5) Jenkinsfile anatomy—pipeline, stages, steps, post.
+6) Multibranch pipelines and Jenkins shared libraries.
+7) SCM webhooks and polling—build triggers.
+8) Credentials management (username/password, tokens, SSH keys).
+9) Integrating Docker (agent docker, building images).
+10) Parallel stages and matrix builds.
+11) Caching, workspace management, and durability.
+12) Jenkins plugins—risk management and governance.
+
+############################################
+# 5) Docker
+############################################
+1) What is Docker—images, containers, registries.
+2) Docker vs VMs—OS-level vs hardware virtualization.
+3) Images—layers, union FS, immutability.
+4) Containers—lifecycle commands (run, exec, logs).
+5) Dockerfile basics—FROM, RUN, COPY, CMD, ENTRYPOINT.
+6) Building images—tagging, caching, no-cache.
+7) Running containers—ports, env vars, healthchecks.
+8) docker ps/top/stats/logs/inspect—operational commands.
+9) Volumes vs bind mounts—persistence and portability.
+10) Docker Compose—multi-container definitions and scaling.
+11) Networking—bridge, host, none, overlay (Swarm).
+12) Linking containers—user-defined networks and DNS.
+13) Health checks—grace periods and retries.
+14) Optimizing images—multi-stage builds, minimal bases, .dockerignore.
+15) Security—user, capabilities, seccomp, rootless.
+16) Image signing and SBOMs—cosign, Syft/Grype.
+17) Rate limits and registry auth.
+18) Docker Swarm—basics and limitations vs K8s.
+19) Caching dependencies in builds.
+20) Handling secrets at build and run time.
+
+############################################
+# 6) Kubernetes (K8s)
+############################################
+1) What is Kubernetes—desired state and reconciliation loops.
+2) Cluster components—API server, etcd, controller-manager, scheduler, kubelet.
+3) Nodes, Pods, Containers—relationships and lifecycle.
+4) Deployments vs ReplicaSets vs DaemonSets.
+5) Services—ClusterIP, NodePort, LoadBalancer; headless services.
+6) Ingress—controllers, path/host rules, TLS.
+7) ConfigMaps and Secrets—mounting and env injection.
+8) Namespaces—multi-tenancy and resource scoping.
+9) PVs, PVCs, StorageClasses—dynamic provisioning.
+10) Scaling—HPA/VPA/Cluster Autoscaler.
+11) Rolling updates and rollbacks—strategies and maxSurge/Unavailable.
+12) StatefulSets—stable identity and storage guarantees.
+13) Jobs and CronJobs—batch and scheduled workloads.
+14) Probes—liveness, readiness, startup.
+15) kubectl debugging—exec, logs, port-forward, describe, events.
+16) Security—RBAC, NetworkPolicies, PodSecurity (replacing PSP), admission.
+17) Service Mesh (Istio/Linkerd)—traffic shaping, mTLS, observability.
+18) Operators and CRDs—extending the control plane.
+19) Quotas and limits—requests/limits and eviction.
+20) Multi-cluster, multi-cloud patterns (fleet, GitOps).
+21) Packaging with Helm—charts, values, templating.
+22) CI/CD into Kubernetes—progressive delivery (Argo Rollouts/Flagger).
+
+############################################
+# 7) Configuration Management (Ansible/Chef/Puppet/Salt)
+############################################
+1) What is configuration management—idempotent system state.
+2) Ansible architecture—inventory, modules, playbooks, roles.
+3) Push vs pull models—Ansible vs Chef/Puppet.
+4) Writing Ansible playbooks—handlers, vars, loops, conditionals.
+5) Managing users, packages, services with Ansible.
+6) Idempotency, check mode, and diffs.
+7) Secrets in Ansible—Vault and best practices.
+8) Integrating CM tools into CI/CD.
+9) Chef recipes/cookbooks and Puppet manifests—high level.
+10) CM vs IaC—where each fits.
+
+############################################
+# 8) Monitoring, Observability & Logging
+############################################
+1) Monitoring vs observability—signals and unknown-unknowns.
+2) Metrics, logs, traces—what each reveals.
+3) Prometheus—pull model, exporters, relabeling.
+4) Grafana—dashboards, templating, alerting.
+5) ELK/Elastic stack—Ingest, parsing, indexing strategies.
+6) OpenTelemetry—unified signals and vendor neutrality.
+7) SLOs, SLIs, SLAs—error budgets and policy.
+8) Blackbox vs whitebox monitoring.
+9) Alerting—noise reduction, routing, on-call hygiene.
+10) CloudWatch vs CloudTrail—metrics/logs vs API auditing.
+11) Container and K8s monitoring—cAdvisor, kube-state-metrics.
+12) Cost-aware observability—sampling, retention, tiers.
+13) Log shipping—Fluent Bit/Fluentd/Vector choices.
+14) Trace-based debugging and service maps.
+15) Synthetic monitoring and RUM basics.
+16) Capacity planning with historical metrics.
+
+############################################
+# 9) Cloud & DevOps Integration
+############################################
+1) DevOps on AWS/Azure/GCP—native CI/CD vs 3rd-party.
+2) Terraform for cloud provisioning—state and backends.
+3) Terraform vs CloudFormation vs ARM/Bicep vs Deployment Manager.
+4) Serverless CI/CD—packaging, IAM, permissions, rollbacks.
+5) Using S3/Blob/GCS as artifact stores—lifecycle and retention.
+6) IAM roles/Service Accounts for pipelines and runners.
+7) Container registries—ECR/ACR/GCR/Artifact Registry.
+8) Deploying to ECS/EKS/AKS/GKE—auth flows.
+9) Cloud load balancers and DNS (Route 53, Azure DNS, Cloud DNS).
+10) Secrets management—KMS/CMK, Secret Manager/Key Vault/SM.
+11) Event-driven pipelines—EventBridge/Event Grid/PubSub.
+12) Policy guardrails—Config/Policy/Organization Policies.
+13) Multi-account/multi-subscription strategies.
+14) FinOps alignment with pipelines (cost checks).
+
+############################################
+# 10) Networking & Security
+############################################
+1) Securing CI/CD pipelines—principle of least privilege.
+2) HTTPS/TLS in containers and K8s—cert management (Cert-Manager).
+3) SSL offload vs end-to-end encryption.
+4) Managing env vars and secrets—.env pitfalls and alternatives.
+5) Credentials in Jenkins/GitHub Actions—scopes, rotation.
+6) Securing K8s Secrets—encryption at rest/KMS, external stores.
+7) RBAC in pipelines and clusters.
+8) K8s NetworkPolicies—east/west traffic control.
+9) Container image scanning—Trivy/Grype/Clair.
+10) SAST/DAST/IAST/SCA—what to run where.
+11) Dependency pinning, lockfiles, and provenance.
+12) Supply-chain threats (typosquatting, dependency confusion).
+13) Policy as Code—OPA/Conftest/Sentinel.
+14) Zero Trust basics for DevOps services.
+15) Secure artifact promotion (dev→staging→prod).
+16) Secrets scanning in VCS (gitleaks, secret scanning).
+17) SBOMs (CycloneDX/SPDX) in pipelines.
+18) Signing and verifying artifacts (cosign, Sigstore).
+
+############################################
+# 11) Scripting & Automation
+############################################
+1) Bash scripting patterns—safe mode (set -euo pipefail).
+2) Python for DevOps—venv, packaging CLIs, API clients.
+3) Automating infra provisioning (CLI + SDK + IaC).
+4) Automated Docker builds and push workflows.
+5) K8s deployment automation (kubectl/Helm/ArgoCD).
+6) Scheduling jobs—cron, systemd timers, Jenkins cron.
+7) Rollback scripts—idempotence and validation.
+8) Integrating automated tests in pipelines.
+9) Blue-green/canary automation scripts.
+10) ChatOps—triggering pipelines via chat bots.
+
+############################################
+# 12) Advanced CI/CD & DevOps Practices
+############################################
+1) Microservices CI/CD—independent pipelines and contracts.
+2) Multi-branch pipelines and path filters.
+3) Artifact versioning/semver and provenance.
+4) Immutable infrastructure—cattle not pets.
+5) GitOps—desired state via Git; ArgoCD/Flux.
+6) IaC pipelines—lint/validate/plan/apply with policies.
+7) Automated rollback on SLO breach (progressive delivery).
+8) Chaos engineering—fault injection and blast radius.
+9) A/B testing pipeline integrations.
+10) Feature flags at scale—kill switches and targeting.
+11) Monorepo CI strategies—bazel/nx caching, affected builds.
+12) Ephemeral runners and autoscaling build farms.
+
+############################################
+# 13) Supply Chain Security & Compliance
+############################################
+1) Threat modeling for pipelines and runner isolation.
+2) Code signing and verify steps (commit/branch protection).
+3) SBOM generation (Syft, CycloneDX) and storage.
+4) Provenance (SLSA levels) and attestation.
+5) Dependencies—renovate/bot PRs and review policies.
+6) Vulnerability management workflow (triage→patch→verify).
+7) Image allow/deny lists and admission controllers.
+8) CIS Benchmarks—Docker, K8s, Linux hardening.
+9) Compliance as Code—mapping controls to pipeline checks.
+10) Secret rotation and envelope encryption practices.
+11) Artifact retention policies and legal holds.
+12) Audit trails and tamper-evident logs.
+
+############################################
+# 14) Infrastructure as Code (Terraform/CFN/CDK/Pulumi)
+############################################
+1) Terraform basics—providers, resources, modules.
+2) Remote state, state locking (S3 + DynamoDB/Cloud Storage/Blob).
+3) Workspaces and environment separation.
+4) Module design, versioning, and registries.
+5) Drift detection and remediation workflows.
+6) Policy enforcement—OPA/Sentinel on terraform plan.
+7) Terragrunt—DRY, live/env structure, orchestration.
+8) Packer—golden images for faster deploys.
+9) CloudFormation—change sets, nested stacks, StackSets.
+10) CDK/Pulumi—imperative languages and testing.
+11) Testing IaC—tflint, checkov, cfn_nag, unit tests.
+12) Managing secrets and data sources in IaC.
+
+############################################
+# 15) SRE & Reliability Engineering
+############################################
+1) SLO design and error budgets—aligning with releases.
+2) Capacity planning and autoscaling signals.
+3) Incident response—on-call, escalation, blameless postmortems.
+4) Runbooks/playbooks—keeping them up-to-date.
+5) Reliability patterns—bulkheads, circuit breakers, retries/backoff.
+6) Rollouts with guardrails—automated halt on KPIs.
+7) Dark launches and shadow traffic.
+8) Multi-region and failover testing.
+9) Backups and disaster recovery drills.
+10) Thundering herd mitigation—queues, rate limits.
+11) Performance testing in pipelines—baseline and regressions.
+12) Cost reliability trade-offs (FinOps meets SRE).
+
+############################################
+# 16) Practical Exercises / Tasks
+############################################
+1) Initialize a Git repo, push to GitHub/GitLab, enforce branch protections.
+2) Create feature branch, open PR, resolve conflicts, squash merge.
+3) Configure Git hooks to enforce commit message conventions.
+4) Build a GitHub Actions workflow to run unit tests on PR.
+5) Build a GitLab CI pipeline with stages: build→test→package→deploy.
+6) Stand up Jenkins, create a multibranch pipeline with webhooks.
+7) Write a Declarative Jenkinsfile with parallel test stages and caching.
+8) Create a Dockerfile (multi-stage), build, scan with Trivy, push to registry.
+9) Write a docker-compose.yml for a 3-service app (web/api/db) with healthchecks.
+10) Optimize image size using distroless/alpine and layer caching.
+11) Create a Helm chart for the app with values overrides (dev/stage/prod).
+12) Deploy to Kubernetes (kubectl apply/helm install); verify rollout.
+13) Add liveness/readiness probes; simulate failure and observe behavior.
+14) Configure HPA to scale based on CPU and custom metrics.
+15) Create a NetworkPolicy to restrict pod-to-pod and egress traffic.
+16) Set up Ingress with TLS using cert-manager and Let’s Encrypt.
+17) Store configuration in ConfigMaps and sensitive data in Secrets.
+18) Add RBAC roles and rolebindings for least-privilege access.
+19) Implement a GitOps flow with ArgoCD; auto-sync on merge to main.
+20) Provision cloud infra with Terraform (VPC, subnets, security groups).
+21) Configure Terraform remote state backend with locking.
+22) Write Terragrunt wrappers to orchestrate multi-env deployments.
+23) Build a Packer template to produce a hardened base image.
+24) Add OPA/Conftest checks to block dangerous Terraform/K8s changes.
+25) Configure Prometheus + Grafana; create dashboards and alerts.
+26) Ship logs with Fluent Bit to Elasticsearch/OpenSearch; build Kibana dashboards.
+27) Instrument a service with OpenTelemetry and view traces.
+28) Set SLOs for a sample API; wire alerts to Slack/PagerDuty.
+29) Implement blue-green deploy on K8s using two Deployments + traffic swap.
+30) Implement canary releases with Argo Rollouts and automated analysis.
+31) Add feature flags (e.g., Unleash/LaunchDarkly) and toggle a feature.
+32) Create a Nexus/Artifactory repo; publish and consume artifacts.
+33) Generate SBOMs (Syft) and enforce policy to block critical vulns.
+34) Sign container images with cosign; verify in an admission controller.
+35) Build a pipeline that creates ephemeral preview environments per PR and tears them down.
+36) Secure pipeline secrets with a vault (HashiCorp Vault/Secrets Manager).
+37) Add dependency update bot (Renovate) with CI checks and code owners.
+38) Run SAST (Semgrep) and DAST (OWASP ZAP) in pipeline; publish reports.
+39) Implement backup/restore automation for a database (scheduled job).
+40) Create a DR playbook; run a game day to validate RTO/RPO.
+41) Add cost checks (infracost) to IaC PRs; block over-budget changes.
+42) Configure autoscaling build runners (Actions runners/K8s runners).
+43) Build a ChatOps bot to trigger deploys and rollbacks.
+44) Add performance testing (k6/JMeter) stage; fail on regression.
+45) Create a post-deploy verification step (synthetic checks) before promotion.
+46) Implement rollbacks triggered by failed health/SLO checks.
+47) Centralize audit logs for CI/CD and infra changes; alert on anomalies.
+48) Document the end-to-end pipeline architecture with diagrams-as-code (Mermaid/C4).
+49) Create a golden path template repo with CI/CD, linting, testing, security by default.
+50) Write a blameless postmortem from a simulated incident and track follow-ups.
+
+============================================================
+# End of DevOps Set
+============================================================
+
+============================================================
+Cybersecurity Interview Questions (200+)
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# 1) Cybersecurity Fundamentals
+############################################
+1) What is Cybersecurity and what problems does it solve?
+2) Explain the CIA triad (Confidentiality, Integrity, Availability) with examples.
+3) Information Security vs Cybersecurity—how do they differ and overlap?
+4) Define threat, vulnerability, and risk—how do they relate?
+5) Main categories of cyber threats (malware, social engineering, insider, supply chain, etc.).
+6) Threat actor vs attacker vs hacker—terminology and intent.
+7) Black hat vs white hat vs gray hat—ethical boundaries and legality.
+8) What is “defense in depth” and why is it effective?
+9) What is risk assessment and a basic risk formula approach?
+10) Penetration testing vs vulnerability assessment—scope and outcomes.
+11) Principle of least privilege—examples at OS, DB, and cloud layers.
+12) Security policies, standards, and procedures—differences and purpose.
+13) Active vs passive attacks—illustrate with scenarios.
+14) Common attack vectors (email, web, APIs, supply chain, insiders).
+15) Security controls: preventive vs detective vs corrective—examples.
+16) Security by design vs bolt-on security—trade-offs.
+17) Zero Trust vs “castle-and-moat”—key principles.
+18) Cyber kill chain and MITRE ATT&CK—how defenders use them.
+19) Security vs privacy—where they align and conflict.
+20) Key security metrics (MTTD, MTTR, dwell time) and why they matter.
+
+############################################
+# 2) Networking & Protocols
+############################################
+1) What is TCP/IP? Explain encapsulation and the 4/5-layer models.
+2) TCP vs UDP—reliability, ordering, and use cases.
+3) What is DNS and common DNS attacks (cache poisoning, hijacking)?
+4) What is a firewall? Packet filtering, stateful, next-gen—compare.
+5) Stateful vs stateless firewalls—how do they track sessions?
+6) VPN basics—site-to-site vs remote access; IPSec vs SSL VPNs.
+7) SSL/TLS and HTTPS—why we need both and what they protect.
+8) What is a proxy server and how does it differ from a reverse proxy?
+9) NAT vs PAT—address/port translation and security implications.
+10) What is a DMZ and where does it sit in a secure network?
+11) VLANs and network segmentation—benefits for security.
+12) IDS vs IPS—detection vs prevention and placement.
+13) Honeypot/honeynet—goals and operational risks.
+14) Packet sniffing/monitoring—SPAN, TAPs, and lawful intercept.
+15) Common L2/L3 attacks: DDoS, ARP spoofing, MAC flooding—defenses.
+16) MITM attacks—how they work and how to prevent them.
+17) IP spoofing and DNS poisoning—detection and mitigation.
+18) Port scanning—typical tools and evasion techniques.
+19) Reconnaissance techniques (OSINT, passive DNS, Shodan).
+20) Secure network protocols (SSH, SFTP) and weak ones (Telnet, FTP).
+
+############################################
+# 3) Operating System & Endpoint Security
+############################################
+1) Windows vs Linux security models—accounts, ACLs, auditing.
+2) Access control models: DAC, MAC, RBAC, ABAC—compare and contrast.
+3) Users, groups, and roles—least privilege at the OS level.
+4) Linux file permissions (rwx) and umask—explain and demonstrate.
+5) Privilege escalation—typical paths and mitigations.
+6) System hardening baselines (e.g., CIS)—why and how to apply.
+7) Patch management—prioritization, cadence, and rollback.
+8) Endpoint security: AV vs EDR vs XDR—capabilities and limits.
+9) Sandboxing and application isolation (AppArmor, SELinux, WDAC).
+10) Process isolation, namespaces, cgroups—security relevance.
+11) Authentication vs authorization—OS examples.
+12) MFA/2FA—factors, usability, and bypass attempts.
+13) Password storage and hashing (bcrypt, scrypt, Argon2)—best practices.
+14) Device control (USB, removable media) and data egress controls.
+15) Full-disk encryption (BitLocker, FileVault, LUKS)—keys and recovery.
+
+############################################
+# 4) Identity & Access Management (IAM)
+############################################
+1) Identity, authentication, authorization, accounting (IAAA)—define each.
+2) SSO and federation—SAML, OIDC basics and differences.
+3) OAuth 2.0 authorization flows—auth code, client credentials, device code.
+4) RBAC vs ABAC—policy examples and when to use each.
+5) Least privilege and privilege creep—governance strategies.
+6) Privileged Access Management (PAM) and just-in-time access.
+7) Password policies, rotation, and credential hygiene.
+8) Session management (timeouts, re-auth) and session fixation.
+9) Joiner–Mover–Leaver (JML) lifecycle—automation in IAM.
+10) Secrets management (vaults, KMS, HSM)—rotation and auditing.
+11) Kerberos basics—tickets, TGT, and common pitfalls.
+12) LDAP/Active Directory security—hardening and monitoring.
+
+############################################
+# 5) Cryptography & PKI
+############################################
+1) Symmetric vs asymmetric cryptography—performance and use cases.
+2) AES, 3DES/DES, RSA, ECC—strengths, key sizes, and retirement status.
+3) Hashing vs encryption—goals and properties; SHA-2/3 overview.
+4) Digital signatures—how they provide integrity and non-repudiation.
+5) PKI components—CAs, intermediates, CRL/OCSP, trust stores.
+6) TLS handshake—key steps, cipher suites, and PFS.
+7) HMAC—how it works and where to use it.
+8) Diffie–Hellman/ECDH—secure key exchange basics.
+9) Cipher modes (CBC, GCM, CTR)—security considerations.
+10) Block vs stream ciphers—trade-offs and examples.
+11) Salting and peppering passwords—why both matter.
+12) Key management—HSM/KMS, wrapping, rotation, escrow.
+13) Certificate pinning and Certificate Transparency—pros/cons.
+14) PFS and why it matters after key compromise.
+15) JWT signing vs encryption (JWS vs JWE)—risks and best practices.
+16) PGP/GPG—web of trust vs hierarchical trust.
+17) Post-quantum cryptography—NIST selections and migration planning.
+18) Common crypto misconfigurations and how to avoid them.
+
+############################################
+# 6) Web & API Security
+############################################
+1) Web application security fundamentals—attack surface overview.
+2) OWASP Top 10—summaries and recent shifts.
+3) SQL Injection—variants and parameterized query defenses.
+4) XSS (reflected, stored, DOM)—contextual output encoding.
+5) CSRF—how it works and modern mitigations (SameSite, tokens).
+6) Clickjacking—defenses (X-Frame-Options, CSP frame-ancestors).
+7) Session hijacking/fixation—secure session management practices.
+8) Security headers (CSP, HSTS, X-Content-Type-Options)—effects and pitfalls.
+9) Input validation vs output encoding—where each applies.
+10) GET vs POST—caching, logs, CSRF risk differences.
+11) Cookie security (HttpOnly, Secure, SameSite)—real-world settings.
+12) WAFs—capabilities, tuning, and bypass considerations.
+13) SSRF—why it’s dangerous in cloud and mitigations.
+14) JWT security—alg none, key confusion, long TTLs—avoidance.
+15) API security—authn/z, rate limiting, quotas, and abuse detection.
+16) OAuth 2.0 vs OIDC—web login, mobile, and SPA considerations.
+17) Security misconfiguration—default creds, verbose errors.
+18) Directory traversal—path normalization and sandboxing.
+19) Sensitive data exposure/cryptographic failures—data lifecycle.
+20) CORS—least-privilege rules and preflight implications.
+
+############################################
+# 7) Mobile & IoT Security
+############################################
+1) Common mobile threats (malware, rooting, app tampering).
+2) Android vs iOS security models—sandboxing and review processes.
+3) Rooting/jailbreaking—risks and enterprise detection.
+4) Mobile app sandboxing and secure IPC/storage.
+5) Secure coding for mobile (keystore/keychain, TLS pinning).
+6) IoT security challenges (scale, updates, physical access).
+7) Firmware security—secure boot, code signing, OTA updates.
+8) Device authentication—certs vs shared secrets.
+9) Network segmentation for IoT—why it’s essential.
+10) Secure IoT protocols (MQTT/CoAP) with TLS/DTLS.
+11) BLE security—pairing, encryption, and known weaknesses.
+12) Supply-chain risks in mobile/IoT ecosystems.
+
+############################################
+# 8) Malware, Threats & Attack Techniques
+############################################
+1) Malware taxonomy (virus, worm, trojan, ransomware, spyware, adware).
+2) Ransomware lifecycle—initial access to extortion.
+3) Virus vs worm—propagation differences.
+4) Phishing, spear-phishing, and whaling—defenses and awareness.
+5) Social engineering techniques (pretexting, baiting, quid pro quo).
+6) Zero-day vulnerability—disclosure and defense strategies.
+7) Botnets and C2—TTPs and takedown approaches.
+8) Keyloggers—hardware vs software and detection.
+9) Trojan horses—droppers, loaders, and persistence.
+10) Cryptomining malware—detection via telemetry.
+11) Malware propagation vectors (email, drive-by, USB, RDP).
+12) Logic bombs and time-based triggers.
+13) Polymorphic vs metamorphic malware—why signatures fail.
+14) Living-off-the-land (LOLbins) and fileless malware.
+15) Evasion techniques (anti-VM, obfuscation, packed binaries).
+
+############################################
+# 9) Cloud & Container Security
+############################################
+1) Cloud security challenges—shared tenancy and visibility.
+2) Public vs private vs hybrid cloud—security implications.
+3) SaaS vs PaaS vs IaaS—shared responsibility lines.
+4) Cloud IAM—principle of least privilege and resource scoping.
+5) MFA and conditional access in cloud environments.
+6) Cloud encryption—KMS/CMK, envelope encryption, key rotation.
+7) Cloud logging and SIEM ingestion—buckets, trails, and flow logs.
+8) Data Loss Prevention (DLP) in cloud—patterns and limits.
+9) Secure API access—signed requests, scopes, and throttling.
+10) Security Groups vs NACLs—traffic filtering differences.
+11) CSPM/CWPP—continuous posture and workload protection.
+12) Container image security—scanning, provenance, and SBOMs.
+13) Kubernetes security—RBAC, NetworkPolicies, admission controls.
+14) Serverless security—permissions, event sources, and secrets.
+15) Secrets in cloud—managers, rotation, and access boundaries.
+16) IaC security—policy as code and drift detection.
+
+############################################
+# 10) Vulnerability Management & Penetration Testing
+############################################
+1) Vulnerability scanning vs penetration testing—outcomes and cadence.
+2) Pen test phases—recon, scanning, exploitation, post-exploitation, reporting.
+3) Reconnaissance tools and OSINT techniques—examples.
+4) Nessus/OpenVAS—coverage limits and false-positive handling.
+5) Metasploit—modules, sessions, and opsec considerations.
+6) Black-box vs white-box vs gray-box testing—when to choose.
+7) Social engineering assessment—scoping and ethics.
+8) Password cracking (hashcat, wordlists, rules)—defenses that work.
+9) Privilege escalation (Windows/Linux)—common misconfigs.
+10) Web server hardening—minimal footprint and TLS best practices.
+11) Reverse engineering basics—static vs dynamic analysis.
+12) Automated vs manual testing—depth vs breadth.
+13) Reporting—risk ratings (CVSS), business impact, and fixes.
+14) Vulnerability management workflow—triage, SLA, exceptions.
+15) Bug bounty programs—scope control and safe harbor.
+
+############################################
+# 11) Security Monitoring, SIEM & Detection Engineering
+############################################
+1) SIEM vs log management—what makes a good use case?
+2) Correlation rules vs behavior analytics—when to use each.
+3) EDR vs NDR vs XDR—data sources and response actions.
+4) Mapping detections to MITRE ATT&CK—benefits and pitfalls.
+5) High-value telemetry—Windows Event IDs, Sysmon, DNS, auth logs.
+6) UEBA—what it adds beyond traditional rules.
+7) Alert fatigue—tuning, thresholds, and suppression strategies.
+8) Time sync and log integrity—NTP, hashing, WORM storage.
+9) Deception technologies—honey credentials, canary tokens.
+10) SOAR—when automation helps and when it harms.
+11) Threat intel feeds—STIX/TAXII, scoring, and enrichment.
+12) Detection as code—versioning, testing, and CI for rules.
+13) Health monitoring for logging pipelines—loss/fill detection.
+14) Data residency, retention, and privacy for logs.
+15) Purple teaming—iterative detection/defense improvements.
+
+############################################
+# 12) Incident Response, Forensics & Threat Hunting
+############################################
+1) IR lifecycle—prepare, identify, contain, eradicate, recover, lessons learned.
+2) Triage and severity classification—what to do first.
+3) Containment strategies—network isolation, account disablement.
+4) Eradication and recovery—gold images, re-keying, validation.
+5) Chain of custody—maintaining evidentiary value.
+6) Memory forensics—tools and artifacts of interest.
+7) Disk forensics—images, timelines, and carving.
+8) Order of volatility—what to collect and when.
+9) Timeline analysis—super timelines and event correlation.
+10) Network forensics—pcaps, NetFlow, TLS fingerprinting.
+11) Ransomware playbooks—decision points and communications.
+12) Crisis communications—legal, PR, and stakeholder updates.
+13) Tabletop exercises—design and expected outcomes.
+14) Threat hunting—hypothesis-driven hunts and telemetry needs.
+15) Indicators vs behaviors—why behavior-based hunts scale better.
+
+############################################
+# 13) Governance, Risk & Compliance (GRC) & Policy
+############################################
+1) Security policies vs standards vs guidelines—governance hierarchy.
+2) ISO/IEC 27001—ISMS scope, SoA, and certification.
+3) NIST CSF/800-53—core functions and control families.
+4) GDPR—data subject rights, lawful bases, DPIAs.
+5) SOC 2—Trust Services Criteria and audit readiness.
+6) HIPAA—privacy vs security rule and BAAs.
+7) Audits vs assessments vs continuous compliance—differences.
+8) Risk registers—scoring, appetite, and treatment plans.
+9) Vendor/third-party risk management—questionnaires and monitoring.
+10) Business Continuity (BCP) vs Disaster Recovery (DRP)—testing cadence.
+11) Security KPIs/KRIs—leading vs lagging indicators.
+12) Data classification and handling requirements.
+
+############################################
+# 14) Secure SDLC & DevSecOps
+############################################
+1) What is Secure SDLC and “shift-left” security?
+2) Threat modeling (STRIDE, PASTA)—where it fits in SDLC.
+3) SAST vs DAST vs IAST vs RASP—strengths and gaps.
+4) Software composition analysis (SCA) and dependency hygiene.
+5) Secrets scanning—preventing hard-coded credentials.
+6) SBOMs (CycloneDX/SPDX)—generation and policy enforcement.
+7) Container and image scanning—build-time vs run-time.
+8) IaC scanning (Terraform/K8s manifests)—policy as code.
+9) Security gates in CI/CD—balancing friction vs risk.
+10) Secure code review checklists—common issues to catch.
+11) Secure configuration defaults—principle of secure by default.
+12) Feature flags and kill switches—safe rollout patterns.
+13) Bug bars and severity thresholds—release criteria.
+14) Security champions program—scaling security culture.
+
+############################################
+# 15) Data Security & Privacy
+############################################
+1) DLP strategies—network, endpoint, and cloud controls.
+2) Tokenization vs encryption vs hashing—when to use each.
+3) Data masking—static vs dynamic.
+4) Anonymization vs pseudonymization—re-identification risks.
+5) Key rotation policies—crypto agility and automation.
+6) Backup encryption, immutability, and air-gapped storage.
+7) Data sovereignty and residency—geo and legal constraints.
+8) Secure deletion—media sanitization and crypto-shredding.
+9) Email security—SPF, DKIM, DMARC alignment.
+10) Secure file transfer—SFTP, FTPS, AS2—selection criteria.
+
+############################################
+# 16) Advanced & Emerging Topics
+############################################
+1) Zero Trust architecture—identity-centric controls and microsegmentation.
+2) SASE/SSE—converged networking and security services.
+3) Identity-first security—device posture and continuous auth.
+4) Homomorphic encryption and secure multiparty computation—use cases.
+5) Post-quantum migration planning—crypto inventories and prioritization.
+6) API threat protection—abuse detection and schema validation.
+7) OT/ICS security—differences from IT security and risk tolerance.
+8) Supply chain security—attestation, provenance, and build pipeline hardening.
+9) AI/ML security—model theft, prompt injection, data poisoning.
+10) Edge and 5G security—new attack surfaces and controls.
+11) Privacy engineering—differential privacy and federated learning.
+12) Red team–blue team–purple team—roles and interactions.
+
+============================================================
+# End of Cybersecurity Set (200+ Questions)
+============================================================

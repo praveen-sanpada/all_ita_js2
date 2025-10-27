@@ -1,0 +1,1238 @@
+============================================================
+🔥 500+ Important Coding & Programming Questions for Interviews
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# A — Arrays (1–50)
+############################################
+1) Reverse an array without using extra space.
+2) Find the maximum and minimum in an array.
+3) Find the second largest element.
+4) Rotate an array by k positions.
+5) Move all zeros to the end without changing order.
+6) Find the majority element (appears more than n/2 times).
+7) Find duplicate elements in an array.
+8) Find the missing number in a sequence of 1..n.
+9) Find all pairs with a given sum.
+10) Find the subarray with maximum sum (Kadane’s algorithm).
+11) Merge two sorted arrays.
+12) Remove duplicates from a sorted array.
+13) Product of all elements except self.
+14) Find leaders in an array (elements greater than all right elements).
+15) Maximum difference between two elements (i < j).
+16) Trapping rainwater problem.
+17) Find the minimum window subarray containing all elements of another array.
+18) Count inversions in an array.
+19) Find equilibrium index.
+20) Longest consecutive sequence in an array.
+21) Find intersection of two arrays.
+22) Longest subarray with sum k.
+23) Find all triplets with sum zero (3Sum problem).
+24) Rotate an array in-place using reversal algorithm.
+25) Find pairs with difference k.
+26) Maximum product subarray.
+27) Subarray with sum divisible by k.
+28) Count the number of subarrays with sum k.
+29) Maximum sum increasing subsequence.
+30) Find missing ranges in an array.
+31) Subarray with given XOR.
+32) Merge overlapping intervals.
+33) Find next greater element.
+34) Stock buy-sell to maximize profit.
+35) Count number of smaller elements after self.
+36) Sliding window maximum.
+37) Minimum size subarray sum ≥ s.
+38) Dutch national flag problem.
+39) Sort an array of 0s, 1s, 2s.
+40) Rearrange positive and negative numbers alternatively.
+41) Array partition problem (maximize sum of min pairs).
+42) Longest subarray of 1s after flipping at most k zeros.
+43) Find repeating and missing numbers in O(n) time.
+44) Check if array can be divided into pairs with sum divisible by k.
+45) Largest sum of contiguous subarray of size k.
+46) Maximum difference in a circular array.
+47) Minimum swaps to sort an array.
+48) Longest subarray with equal number of 0s and 1s.
+49) Find all elements appearing more than n/3 times.
+50) Maximum circular subarray sum.
+
+############################################
+# B — Strings (51–100)
+############################################
+1) Reverse a string.
+2) Check if a string is palindrome.
+3) Longest palindromic substring.
+4) Longest palindromic subsequence.
+5) Count vowels in a string.
+6) Reverse words in a sentence.
+7) Check if two strings are anagrams.
+8) Group anagrams together.
+9) Implement strstr() or indexOf() function.
+10) Count occurrences of a character in string.
+11) Remove duplicates from a string.
+12) Longest substring without repeating characters.
+13) Longest substring with at most K distinct characters.
+14) Minimum window substring containing all characters of another string.
+15) Check if one string is a rotation of another.
+16) Encode and decode strings.
+17) Find all permutations of a string.
+18) Find all palindromic substrings.
+19) Count subsequences matching a pattern.
+20) Convert string to integer (atoi).
+21) Implement regular expression matching.
+22) Wildcard matching.
+23) Valid parentheses.
+24) Generate all valid parentheses combinations.
+25) Roman to integer conversion.
+26) Integer to Roman conversion.
+27) Longest common prefix.
+28) Check if a string is a valid shuffle of two strings.
+29) String compression.
+30) Implement strstr() without library functions.
+31) Check if a string is a pangram.
+32) Check if a string can be palindrome by removing at most 1 character.
+33) Find the first non-repeating character.
+34) Find the longest repeating character replacement.
+35) Count number of substrings with exactly k unique characters.
+36) Minimum characters to add to make string palindrome.
+37) Check if string is valid number.
+38) Implement basic calculator for expression strings.
+39) Convert infix to postfix expression.
+40) Evaluate postfix expression.
+41) Reorder spaces in a sentence.
+42) Reverse vowels in a string.
+43) Maximum substring length after character replacement.
+44) Word break problem (dynamic programming).
+45) Count palindromic subsequences.
+46) Implement rabin-karp algorithm for pattern matching.
+47) Find longest common subsequence (LCS).
+48) Longest repeating subsequence.
+49) Count distinct subsequences.
+50) Minimum deletions to make string palindrome.
+
+############################################
+# C — Linked Lists (101–150)
+############################################
+1) Reverse a singly linked list.
+2) Detect cycle in a linked list.
+3) Remove duplicates from sorted linked list.
+4) Merge two sorted linked lists.
+5) Find middle of linked list.
+6) Find nth node from end.
+7) Delete a node without head pointer.
+8) Reverse a linked list in groups of k nodes.
+9) Detect and remove loop in linked list.
+10) Flatten a multilevel linked list.
+11) Add two numbers represented as linked lists.
+12) Intersection point of two linked lists.
+13) Remove Nth node from end.
+14) Rotate linked list by k positions.
+15) Copy a linked list with random pointer.
+16) Check if linked list is palindrome.
+17) Split linked list into odd-even nodes.
+18) Reverse alternate k nodes.
+19) Merge k sorted linked lists.
+20) Convert binary tree to doubly linked list.
+21) Reverse linked list recursively.
+22) Swap nodes in pairs.
+23) Delete nodes with greater value on right.
+24) Segregate even and odd nodes.
+25) Move last node to front.
+26) Find intersection of two sorted linked lists.
+27) Remove nodes having greater value on right side.
+28) Sum of linked list numbers.
+29) Delete all occurrences of a key.
+30) Add two numbers as linked list.
+31) Multiply numbers represented by linked list.
+32) Reverse nodes in even positions.
+33) Remove duplicates from unsorted linked list.
+34) Reverse linked list in pairs of k nodes recursively.
+35) Detect intersection of two linked lists.
+
+############################################
+# D — Stacks & Queues (151–200)
+############################################
+1) Implement stack using array.
+2) Implement stack using linked list.
+3) Implement queue using array.
+4) Implement queue using linked list.
+5) Implement circular queue.
+6) Implement deque using array.
+7) Implement stack using two queues.
+8) Implement queue using two stacks.
+9) Next greater element problem.
+10) Next smaller element problem.
+11) Min stack problem (getMin in O(1)).
+12) Largest rectangle in histogram.
+13) Evaluate postfix expression.
+14) Evaluate prefix expression.
+15) Infix to postfix conversion.
+16) Infix to prefix conversion.
+17) Check balanced parentheses.
+18) Maximum of all subarrays of size k.
+19) Sliding window maximum.
+20) Implement LRU cache.
+21) Sort a stack using recursion.
+22) Celebrity problem using stack.
+23) Stock span problem.
+24) Remove adjacent duplicates from string using stack.
+25) Reverse stack using recursion.
+26) Check for redundant brackets in expression.
+27) Implement two stacks in an array.
+28) Sort stack using extra stack.
+29) Decode string with pattern (e.g., "3[a]2[bc]").
+30) Next greater frequency element.
+31) Implement histogram largest rectangle.
+32) Stock buy-sell maximum profit using stack.
+33) Evaluate division problem.
+34) Check for valid sequence of brackets with multiple types.
+35) Implement k stacks in single array.
+36) Find maximum rectangular area in binary matrix.
+37) Sliding window maximum using deque.
+38) Maximum histogram area in O(n).
+39) Rainwater trapping using stack.
+40) Implement stack with getMin().
+41) Find span of stock’s price.
+42) Remove k digits to form smallest number.
+43) Decode nested expressions using stack.
+44) Check if array can represent preorder traversal of BST.
+45) Count number of valid parentheses combinations.
+46) Longest valid parentheses substring.
+47) Minimum cost to evaluate expression using stack.
+48) Implement stack using single queue.
+49) Implement queue using circular array.
+50) Implement sliding window using deque.
+
+============================================================
+🔥 500+ Important Coding & Programming Questions (Part 2)
+============================================================
+
+############################################
+# E — Trees (201–250)
+############################################
+1) Implement a binary tree and perform inorder, preorder, postorder traversal.
+2) Level order traversal (BFS) of a binary tree.
+3) Reverse level order traversal.
+4) Height of a binary tree.
+5) Diameter of a binary tree.
+6) Lowest Common Ancestor (LCA) in a binary tree.
+7) Check if a binary tree is balanced.
+8) Check if a binary tree is symmetric.
+9) Maximum path sum in a binary tree.
+10) Print all root-to-leaf paths.
+11) Count leaf nodes in a binary tree.
+12) Convert sorted array to balanced BST.
+13) Serialize and deserialize a binary tree.
+14) Zigzag level order traversal.
+15) Check if two trees are identical.
+16) Find the kth smallest/largest element in BST.
+17) Morris inorder traversal (without recursion/stack).
+18) Boundary traversal of a binary tree.
+19) Sum of all nodes in a binary tree.
+20) Count number of nodes in binary tree.
+21) Check if a tree is subtree of another tree.
+22) Diameter of binary tree using optimized recursion.
+23) Lowest common ancestor in BST.
+24) Maximum width of a binary tree.
+25) Print all cousins of a node.
+26) Construct binary tree from inorder and preorder.
+27) Construct binary tree from inorder and postorder.
+28) Flatten binary tree to linked list.
+29) Populate next right pointers in each node (perfect binary tree).
+30) Connect nodes at same level (any binary tree).
+31) Count nodes in complete binary tree efficiently.
+32) Maximum sum of nodes without adjacent nodes (DP on tree).
+33) Sum of nodes at kth level.
+34) Diagonal traversal of binary tree.
+35) Print all nodes at distance k from a given node.
+36) Check if binary tree is complete.
+37) Count number of unique BSTs (Catalan number).
+38) Construct BST from preorder array.
+39) Convert BST to sorted doubly linked list.
+40) Morris preorder traversal.
+41) All nodes at distance k from leaf nodes.
+42) Flatten binary tree to linked list in preorder.
+43) Sum of nodes between levels l and h.
+44) Find level with maximum sum.
+45) Print boundary nodes in anti-clockwise manner.
+46) Vertical order traversal.
+47) Top view of binary tree.
+48) Bottom view of binary tree.
+49) Left view of binary tree.
+50) Right view of binary tree.
+
+############################################
+# F — Graphs (251–300)
+############################################
+1) Implement graph using adjacency list and adjacency matrix.
+2) Depth-first search (DFS) traversal.
+3) Breadth-first search (BFS) traversal.
+4) Detect cycle in directed graph (DFS).
+5) Detect cycle in undirected graph (Union-Find / DFS).
+6) Count connected components in graph.
+7) Detect strongly connected components (Kosaraju’s algorithm).
+8) Find shortest path in unweighted graph (BFS).
+9) Dijkstra’s algorithm for shortest path.
+10) Bellman-Ford algorithm.
+11) Floyd-Warshall all pairs shortest path.
+12) Prim’s algorithm for Minimum Spanning Tree (MST).
+13) Kruskal’s algorithm for MST.
+14) Topological sorting (Kahn’s BFS and DFS).
+15) Detect cycle using topological sort.
+16) Check if graph is bipartite.
+17) Number of islands in a 2D grid.
+18) Minimum spanning tree total weight.
+19) Shortest path in weighted DAG.
+20) Word ladder problem (BFS).
+21) Count number of distinct paths in a DAG.
+22) Minimum number of edges to reach destination.
+23) Maximum flow using Ford-Fulkerson.
+24) Detect negative weight cycle (Bellman-Ford).
+25) Clone a graph (DFS/BFS).
+26) Graph coloring problem.
+27) Hamiltonian cycle detection.
+28) Eulerian path/circuit detection.
+29) Shortest path with exactly k edges.
+30) Minimum steps to reach target using BFS.
+31) Minimum spanning tree with adjacency matrix.
+32) Reconstruct graph from edges.
+33) Course schedule problem (topological sort).
+34) Rotten oranges problem (multi-source BFS).
+35) Minimum height trees in undirected graph.
+36) Alien dictionary (order of characters).
+37) Network delay time problem.
+38) Cheapest flights within K stops.
+39) Number of distinct islands.
+40) Count number of paths between two vertices.
+41) BFS for shortest path in weighted grid.
+42) DFS for connected components in matrix.
+43) Detect cycle in directed weighted graph.
+44) Detect cycle in undirected weighted graph.
+45) Find articulation points.
+46) Find bridges in a graph.
+47) Graph traversal using adjacency matrix.
+48) Bipartite graph check using DFS.
+49) Minimum operations to convert graph to tree.
+50) Shortest path in 0-1 BFS graph.
+
+############################################
+# G — Heaps / Priority Queue (301–320)
+############################################
+1) Implement Min Heap.
+2) Implement Max Heap.
+3) Heapify an array.
+4) Insert element in heap.
+5) Delete element from heap.
+6) K largest elements in array using heap.
+7) K smallest elements in array using heap.
+8) Find median in a running stream using heap.
+9) Merge k sorted arrays using heap.
+10) Heap sort algorithm.
+11) Find kth largest element using heap.
+12) Find kth smallest element using heap.
+13) Maximum sum of k consecutive elements using heap.
+14) Sliding window maximum using heap.
+15) Connect ropes with minimum cost.
+16) Implement priority queue using heap.
+17) Top k frequent elements using heap.
+18) Rearrange characters so that no two adjacent are same (heap).
+19) Task scheduler using priority queue.
+20) Minimize sum of product pairs using heap.
+
+############################################
+# H — Hashing / HashMaps (321–350)
+############################################
+1) Implement a hash map.
+2) Count frequency of elements.
+3) Two-sum problem using hashmap.
+4) Subarray sum equals k (using hashmap).
+5) Longest subarray with sum 0.
+6) Longest substring with k unique characters.
+7) Check if two strings are anagrams.
+8) Count distinct elements in an array.
+9) Find first non-repeating character in string.
+10) Find all pairs with given sum.
+11) Find duplicates in array.
+12) Intersection of two arrays.
+13) Longest consecutive elements in array.
+14) Subarray with sum divisible by k.
+15) Find majority element (> n/2 times).
+16) Find elements appearing more than n/3 times.
+17) Find the smallest window containing all characters of another string.
+18) Two sum with multiplicity.
+19) Check if a ransom note can be constructed from magazine.
+20) Count anagram substrings.
+21) Longest substring with at most k distinct characters.
+22) Check if array can be divided into pairs with sum divisible by k.
+23) Count pairs with XOR equal to K.
+24) Longest palindrome substring using hashmap.
+25) Subarray with equal number of 0s and 1s.
+26) Maximum length subarray with equal 0s,1s,2s.
+27) Count number of subarrays with sum k.
+28) Find duplicate number in array using hashmap.
+29) Frequency of all elements in an array.
+30) Find the first repeating element.
+
+############################################
+# I — Dynamic Programming (351–400)
+############################################
+1) Fibonacci sequence using DP (top-down & bottom-up).
+2) Climbing stairs problem (DP).
+3) Minimum cost path in a grid.
+4) Longest increasing subsequence (LIS).
+5) Longest decreasing subsequence.
+6) Longest common subsequence (LCS).
+7) Longest common substring.
+8) Edit distance problem (Levenshtein distance).
+9) Minimum coins to make amount.
+10) Coin change problem (number of ways).
+11) 0/1 Knapsack problem.
+12) Fractional knapsack (greedy + DP).
+13) Subset sum problem.
+14) Count number of subsets with given sum.
+15) Maximum sum increasing subsequence.
+16) Maximum product subarray.
+17) Maximum sum rectangle in 2D matrix.
+18) Matrix chain multiplication.
+19) Palindrome partitioning.
+20) Minimum cuts to partition palindrome substrings.
+21) Count number of palindromic substrings.
+22) Egg dropping problem (min attempts).
+23) Decode ways.
+24) Word break problem.
+25) Maximum sum with no adjacent elements.
+26) Painting fence problem.
+27) Maximum sum path in triangle.
+28) Boolean parenthesization problem.
+29) Minimum jumps to reach end.
+30) Count ways to reach end with jumps.
+31) Rod cutting problem.
+32) Longest bitonic subsequence.
+33) Maximum sum divisible by k.
+34) Partition equal subset sum.
+35) Minimum number of deletions to make palindrome.
+36) Minimum number of insertions to make palindrome.
+37) Optimal strategy for a game (Pick coins).
+38) Palindromic subsequence count.
+39) Count all possible paths in matrix from top-left to bottom-right.
+40) Maximum profit with at most k transactions (stock DP).
+41) Buy and sell stock with cooldown.
+42) Buy and sell stock with transaction fee.
+43) Maximum sum path in grid (with obstacles).
+44) Distinct subsequences problem.
+45) Subset XOR problem.
+46) Max sum of non-adjacent nodes in binary tree.
+47) Minimum edit operations (insert/delete/replace).
+48) DP on trees: count number of ways to color tree.
+49) Maximum sum rectangle in binary matrix.
+50) Longest arithmetic progression in array.
+
+############################################
+# J — Greedy Algorithms (401–420)
+############################################
+1) Activity selection problem.
+2) Fractional knapsack problem.
+3) Minimum number of coins for change (greedy).
+4) Job sequencing with deadlines.
+5) Huffman coding.
+6) Minimum number of platforms required for trains.
+7) Gas station / circular tour problem.
+8) Minimum cost to connect ropes.
+9) Maximum meetings in a room.
+10) Minimum swaps to sort array.
+11) Maximum sum increasing subsequence (greedy variant).
+12) Minimum sum absolute difference.
+13) Maximum sum path in 2 arrays.
+14) Task scheduling problem.
+15) Cover points with minimum number of intervals.
+16) Minimum number of jumps to reach end (greedy).
+17) Largest number formed from array elements.
+18) Minimum number of coins for given denominations.
+19) Fractional knapsack using priority queue.
+20) Maximum activities using finish time sorting.
+
+############################################
+# K — Bit Manipulation (421–440)
+############################################
+1) Check if a number is power of 2.
+2) Count set bits in a number.
+3) Count total set bits from 1 to n.
+4) XOR of all numbers from 1 to n.
+5) Find missing number in array using XOR.
+6) Find two non-repeating numbers in an array where others repeat twice.
+7) Single number problem.
+8) Subsets using bitmasking.
+9) Check if binary representation is palindrome.
+10) Multiply or divide by 2 using bit shift.
+11) Swap two numbers without temporary variable using XOR.
+12) Add two numbers without using + or -.
+13) Check if ith bit is set.
+14) Set ith bit.
+15) Clear ith bit.
+16) Toggle ith bit.
+17) Count trailing zeros in binary.
+18) Power of 2, 4, 8 check using bits.
+19) Generate all subsets of array using bitmask.
+20) Find missing and repeating number using bit manipulation.
+
+############################################
+# L — System Design Coding / Practical (441–460)
+############################################
+1) Design a URL shortener system.
+2) Design a chat application.
+3) Design a file storage system like Google Drive.
+4) Design an online bookstore.
+5) Design an e-commerce recommendation system.
+6) Design an API rate limiter.
+7) Design a parking lot system.
+8) Design a social media news feed.
+9) Design a ticket booking system.
+10) Design a leaderboard system.
+11) Design a note-taking app like Evernote.
+12) Design a search autocomplete system.
+13) Design a calendar app.
+14) Design a notification system.
+15) Design a multiplayer online game lobby system.
+16) Design a video streaming service like YouTube.
+17) Design an online exam system.
+18) Design a ride-sharing system like Uber.
+19) Design a stock trading platform.
+20) Design a job scheduling system.
+
+############################################
+# M — SQL / Python / JS Coding (461–480)
+############################################
+1) Find 2nd highest salary. (SQL)
+2) Find duplicate rows in a table. (SQL)
+3) Find missing numbers in a sequence. (SQL)
+4) Running total / cumulative sum in SQL.
+5) Find employees with max salary in each department. (SQL)
+6) Find customers with no orders. (SQL)
+7) Find common elements in two tables. (SQL)
+8) Reverse a string in Python.
+9) Count frequency of words in a text. (Python)
+10) Implement stack using Python list.
+11) Implement queue using Python deque.
+12) Find factorial using recursion in Python.
+13) Fibonacci series in Python.
+14) Find largest/smallest element in array.
+15) Remove duplicates from array/list.
+16) Flatten nested list.
+17) Merge two sorted arrays.
+18) Find longest substring without repeating characters. (Any)
+19) Implement debounce function in JS.
+20) Implement throttle function in JS.
+
+############################################
+# N — Competitive Programming / Misc (481–500+)
+############################################
+1) Sliding window maximum.
+2) Sliding window minimum.
+3) Maximum sum subarray (Kadane’s algorithm).
+4) Maximum product subarray.
+5) Minimum window substring.
+6) Largest rectangle in histogram.
+7) Trapping rain water problem.
+8) Next permutation.
+9) Previous permutation.
+10) Rotate matrix 90 degrees.
+11) Spiral matrix traversal.
+12) Search in rotated sorted array.
+13) Find peak element in array.
+14) Median of two sorted arrays.
+15) Merge intervals.
+16) Insert interval problem.
+17) Minimum platforms at railway station.
+18) Maximum length chain of pairs.
+19) Longest consecutive sequence in array.
+20) Count number of ways to reach target (combinatorics).
+
+============================================================
+# End of Set (500+ Coding & Programming Questions)
+============================================================
+
+============================================================
+DSA — 200+ Interview & Practice Questions
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# A — Basics & Fundamentals (1–25)
+############################################
+1) What is a data structure? Why is it important?
+2) Difference between linear and non-linear data structures.
+3) Difference between primitive and non-primitive data structures.
+4) What is an algorithm? Characteristics of a good algorithm.
+5) Explain time complexity and space complexity.
+6) What is Big O notation? Give examples.
+7) Explain Big Omega (Ω) and Big Theta (Θ).
+8) Difference between worst-case, best-case, and average-case complexity.
+9) Explain amortized analysis with an example.
+10) Difference between stack, queue, and deque.
+11) Difference between array and linked list.
+12) Difference between singly and doubly linked list.
+13) Difference between static and dynamic memory allocation.
+14) Explain recursion. Give pros and cons.
+15) Explain iteration vs recursion.
+16) What is tail recursion and non-tail recursion?
+17) What is the difference between linear and binary search?
+18) Difference between sorting algorithms (Bubble, Merge, Quick).
+19) Difference between stable and unstable sorting.
+20) Difference between in-place and out-of-place algorithms.
+21) Difference between adjacency matrix and adjacency list for graphs.
+22) Difference between directed and undirected graphs.
+23) Difference between weighted and unweighted graphs.
+24) What is a hash table? Explain collisions.
+25) Difference between depth-first search (DFS) and breadth-first search (BFS).
+
+############################################
+# B — Arrays & Strings (26–60)
+############################################
+1) How to reverse an array in-place.
+2) How to find the maximum and minimum in an array.
+3) How to find the second largest element in an array.
+4) How to move all zeros to the end of an array.
+5) How to rotate an array by k positions.
+6) How to find the majority element in an array.
+7) How to find duplicates in an array.
+8) How to find missing elements in an array of size n.
+9) How to implement a dynamic array.
+10) How to find subarrays with a given sum.
+11) How to merge two sorted arrays.
+12) How to find the intersection of two arrays.
+13) How to implement 2D arrays (matrix).
+14) How to find the transpose of a matrix.
+15) How to find diagonal sums of a matrix.
+16) How to search in a row-wise and column-wise sorted matrix.
+17) How to implement string reversal.
+18) How to check if a string is a palindrome.
+19) How to count vowels and consonants in a string.
+20) How to check for anagrams.
+21) How to remove duplicates from a string.
+22) How to implement pattern matching (Naive, KMP).
+23) How to find the longest substring without repeating characters.
+24) How to implement string compression.
+25) How to find all permutations of a string.
+26) How to check if two strings are rotations of each other.
+27) How to implement Rabin-Karp string search algorithm.
+28) How to reverse words in a sentence.
+29) How to find the first non-repeating character in a string.
+30) How to implement prefix/suffix arrays.
+31) How to implement sliding window problems.
+32) How to find subarrays with maximum sum (Kadane’s Algorithm).
+33) How to find the longest common prefix among strings.
+34) How to check for balanced parentheses in a string.
+35) How to implement Trie data structure for strings.
+
+############################################
+# C — Linked Lists (61–90)
+############################################
+1) How to implement a singly linked list.
+2) How to implement a doubly linked list.
+3) How to implement a circular linked list.
+4) How to reverse a linked list iteratively.
+5) How to reverse a linked list recursively.
+6) How to detect a cycle in a linked list.
+7) How to remove duplicates from a sorted linked list.
+8) How to find the middle element of a linked list.
+9) How to find the nth node from the end.
+10) How to merge two sorted linked lists.
+11) How to detect intersection of two linked lists.
+12) How to delete a node without head reference.
+13) How to rotate a linked list by k nodes.
+14) How to add two numbers represented by linked lists.
+15) How to implement a skip list.
+16) How to implement linked list using stacks or queues.
+17) How to detect and remove loop in a linked list.
+18) How to flatten a multilevel linked list.
+19) How to implement LRU cache using linked list.
+20) How to implement a polynomial linked list.
+21) How to swap nodes in pairs.
+22) How to reverse a sublist of a linked list.
+23) How to partition linked list around a value.
+24) How to check if linked list is palindrome.
+25) How to add a node at the beginning, middle, and end.
+26) How to delete a node at the beginning, middle, and end.
+27) How to detect intersection using hash or two-pointer approach.
+28) How to implement a circular queue using linked list.
+29) How to convert a binary number represented as linked list to decimal.
+30) How to implement doubly linked list with dummy head/tail.
+
+############################################
+# D — Stack & Queue (91–120)
+############################################
+1) Implement a stack using arrays.
+2) Implement a stack using linked list.
+3) How to implement stack with getMin() in O(1).
+4) Implement a queue using arrays.
+5) Implement a queue using linked list.
+6) Implement a circular queue.
+7) Implement a deque using arrays.
+8) Implement a deque using linked list.
+9) Implement stack using two queues.
+10) Implement queue using two stacks.
+11) Evaluate a postfix expression using stack.
+12) Convert infix expression to postfix expression.
+13) Check for balanced parentheses using stack.
+14) Implement next greater element using stack.
+15) Implement stock span problem using stack.
+16) Implement min-stack with O(1) operations.
+17) Implement max-stack with O(1) operations.
+18) Design a data structure for sliding window maximum.
+19) Implement queue with priority (priority queue).
+20) Implement circular deque.
+21) Implement double-ended queue using circular array.
+22) Implement undo-redo operations using stack.
+23) Implement backtracking using stack.
+24) Implement expression evaluation with variables.
+25) Implement a stack for function calls simulation.
+26) Implement postfix expression evaluation with variables.
+27) Implement a stack-based depth-first search.
+28) Implement queue-based breadth-first search.
+29) Implement a job scheduler using queue.
+30) Implement queue using priority heap.
+
+############################################
+# E — Trees & Graphs (121–165)
+############################################
+1) Implement binary tree and basic operations (insert, delete, traverse).
+2) Implement binary search tree (BST).
+3) How to find height of a tree.
+4) How to find depth of a node in a tree.
+5) Implement inorder, preorder, postorder traversal (recursive).
+6) Implement inorder, preorder, postorder traversal (iterative).
+7) Implement level-order traversal (BFS) of a tree.
+8) Implement DFS of a tree using stack.
+9) How to find LCA (Lowest Common Ancestor) in a BST.
+10) How to find diameter of a tree.
+11) How to check if a binary tree is balanced.
+12) How to check if a binary tree is symmetric.
+13) How to find max path sum in a tree.
+14) How to convert sorted array to BST.
+15) How to convert BST to doubly linked list.
+16) How to serialize and deserialize a tree.
+17) How to implement N-ary tree.
+18) How to implement Trie.
+19) How to implement segment tree.
+20) How to implement Fenwick tree (Binary Indexed Tree).
+21) Implement graph using adjacency matrix.
+22) Implement graph using adjacency list.
+23) Implement BFS of a graph.
+24) Implement DFS of a graph (recursive and iterative).
+25) Detect cycle in directed graph.
+26) Detect cycle in undirected graph.
+27) Implement topological sort using DFS.
+28) Implement topological sort using Kahn’s algorithm.
+29) Implement Dijkstra’s shortest path algorithm.
+30) Implement Bellman-Ford algorithm.
+31) Implement Floyd-Warshall algorithm.
+32) Implement Prim’s MST algorithm.
+33) Implement Kruskal’s MST algorithm.
+34) Find strongly connected components (Kosaraju’s algorithm).
+35) Implement graph coloring.
+36) Detect bipartite graph.
+37) Find articulation points in a graph.
+38) Find bridges in a graph.
+39) Find shortest path in unweighted graph.
+40) Find shortest path in weighted graph.
+41) Implement adjacency list and matrix conversion.
+42) Implement shortest path for DAG.
+43) Implement number of islands problem.
+44) Implement flood-fill algorithm.
+45) Implement word ladder problem using BFS.
+
+############################################
+# F — Hashing (166–180)
+############################################
+1) Implement a hash table with chaining.
+2) Implement a hash table with open addressing.
+3) Implement hash function for integers and strings.
+4) Handle collisions using linear probing.
+5) Handle collisions using quadratic probing.
+6) Handle collisions using double hashing.
+7) Implement LRU cache using hash map + doubly linked list.
+8) Implement LFU cache.
+9) Detect duplicates in array using hashing.
+10) Count frequency of elements using hash map.
+11) Find first non-repeating element using hash.
+12) Implement two-sum problem using hash.
+13) Implement group anagrams problem.
+14) Implement subarray sum equals k using hashing.
+15) Implement longest consecutive sequence using hash.
+
+############################################
+# G — Recursion & Backtracking (181–200)
+############################################
+1) Implement factorial recursively.
+2) Implement Fibonacci recursively.
+3) Implement Tower of Hanoi.
+4) Solve N-Queens problem.
+5) Solve rat in a maze problem.
+6) Solve sudoku using backtracking.
+7) Generate all subsets of a set.
+8) Generate all permutations of a set.
+9) Solve coin change problem recursively.
+10) Solve subset sum problem recursively.
+11) Solve palindrome partitioning problem.
+12) Solve word break problem recursively.
+13) Implement recursive binary search.
+14) Implement recursive power function.
+15) Implement recursive GCD.
+16) Implement recursive LCM.
+17) Implement recursive tree traversal.
+18) Solve knight’s tour problem.
+19) Solve Hamiltonian cycle problem.
+20) Solve combination sum problem recursively.
+
+============================================================
+# End of Set (DSA — 200+ Questions)
+============================================================
+
+============================================================
+DAA — 200+ Interview & Practice Questions
+(Code-Editor Copy/Paste Friendly)
+============================================================
+
+############################################
+# A — Basics & Fundamentals (1–25)
+############################################
+1) What is an algorithm? Define its characteristics.
+2) Difference between algorithm and program.
+3) Explain time complexity and space complexity.
+4) What is Big O notation? Give examples.
+5) What is Big Omega (Ω) and Big Theta (Θ) notation?
+6) Difference between worst-case, best-case, and average-case complexity.
+7) Explain asymptotic analysis.
+8) What is amortized analysis? Give an example.
+9) Explain recursion. What are its pros and cons?
+10) Difference between iterative and recursive algorithms.
+11) Difference between deterministic and non-deterministic algorithms.
+12) Difference between online and offline algorithms.
+13) Difference between exact and approximation algorithms.
+14) Difference between polynomial time and exponential time algorithms.
+15) Explain algorithm efficiency.
+16) Difference between stable and unstable algorithms.
+17) Difference between in-place and out-of-place algorithms.
+18) Explain greedy approach.
+19) Explain divide and conquer approach.
+20) Explain dynamic programming approach.
+21) Explain backtracking approach.
+22) Explain branch and bound technique.
+23) Explain brute force approach.
+24) Difference between heuristic and metaheuristic algorithms.
+25) Explain randomized algorithms. Give examples.
+
+############################################
+# B — Complexity Analysis (26–50)
+############################################
+1) Calculate time complexity of nested loops.
+2) Time complexity of binary search.
+3) Time complexity of linear search.
+4) Time complexity of merge sort.
+5) Time complexity of quicksort.
+6) Time complexity of heap sort.
+7) Time complexity of bubble sort.
+8) Time complexity of insertion sort.
+9) Time complexity of selection sort.
+10) Time complexity of counting sort.
+11) Time complexity of radix sort.
+12) Time complexity of bucket sort.
+13) Time complexity of DFS and BFS.
+14) Time complexity of Dijkstra’s algorithm.
+15) Time complexity of Prim’s algorithm.
+16) Time complexity of Kruskal’s algorithm.
+17) Space complexity of recursive algorithms.
+18) Time–space tradeoff examples.
+19) Difference between best, average, and worst case in sorting algorithms.
+20) Analyze time complexity of nested recursion.
+21) Analyze time complexity using Master Theorem.
+22) Apply Big O analysis on divide & conquer algorithms.
+23) Analyze space complexity of dynamic programming algorithms.
+24) Analyze amortized time complexity of data structures.
+25) Difference between O(1), O(log n), O(n), O(n log n), O(n²) complexities.
+
+############################################
+# C — Sorting & Searching Algorithms (51–85)
+############################################
+1) Implement bubble sort and analyze its complexity.
+2) Implement insertion sort.
+3) Implement selection sort.
+4) Implement merge sort.
+5) Implement quick sort.
+6) Implement heap sort.
+7) Implement counting sort.
+8) Implement radix sort.
+9) Implement bucket sort.
+10) Compare different sorting algorithms.
+11) Implement linear search.
+12) Implement binary search.
+13) Implement ternary search.
+14) Implement exponential search.
+15) Implement jump search.
+16) Implement interpolation search.
+17) Difference between internal and external sorting.
+18) Implement a stable sorting algorithm.
+19) Implement an in-place sorting algorithm.
+20) Implement an adaptive sorting algorithm.
+21) Implement sort using divide & conquer.
+22) Implement selection sort using recursion.
+23) Implement bubble sort using recursion.
+24) Implement quick sort using recursion.
+25) Find kth smallest/largest element in an array.
+26) Find median of an unsorted array.
+27) Find mode of array elements.
+28) Sort a nearly sorted (k-sorted) array.
+29) Sort an array of 0s, 1s, and 2s.
+30) Count inversions in an array.
+31) Binary search in rotated sorted array.
+32) Search in matrix sorted row-wise and column-wise.
+33) Find first and last occurrence of an element in a sorted array.
+34) Search for a peak element in an array.
+35) Implement order-agnostic binary search.
+
+############################################
+# D — Divide & Conquer (86–115)
+############################################
+1) Merge sort (divide & conquer).
+2) Quick sort (divide & conquer).
+3) Binary search (divide & conquer).
+4) Maximum subarray sum using divide & conquer.
+5) Closest pair of points problem.
+6) Matrix multiplication via divide & conquer.
+7) Karatsuba fast multiplication.
+8) Convex hull using divide & conquer.
+9) Tower of Hanoi (recursive).
+10) Strassen’s matrix multiplication.
+11) Recursive power (fast exponentiation) using divide & conquer.
+12) Recursive Fibonacci using divide & conquer.
+13) Longest common subsequence via divide & conquer.
+14) Quickselect (kth order statistic).
+15) Max & min in array using divide & conquer.
+16) Counting inversions via merge sort.
+17) Search in 2D matrix using divide & conquer.
+18) Majority element using divide & conquer.
+19) Skyline problem using divide & conquer.
+20) Closest pair sum in an unsorted array.
+21) Polynomial multiplication using divide & conquer.
+22) Search in rotated sorted array using divide & conquer.
+23) Largest rectangle in histogram using divide & conquer.
+24) Recursive binary search on strings.
+25) Fast exponentiation (pow) using recursion.
+26) Peak element search using divide & conquer.
+27) Subarray with given sum using divide & conquer ideas.
+28) Maximum product subarray (divide & conquer variant).
+29) kth order statistics using quickselect.
+30) Recursive merge-intervals problem.
+
+############################################
+# E — Greedy Algorithms (116–140)
+############################################
+1) Explain the greedy paradigm and its correctness (greedy choice + optimal substructure).
+2) Activity selection problem.
+3) Fractional knapsack.
+4) Huffman coding (build tree + decode).
+5) MST via Prim’s algorithm (greedy).
+6) MST via Kruskal’s algorithm (greedy + DSU).
+7) Job sequencing with deadlines.
+8) Coin change (greedy variant) & counterexamples.
+9) Optimal merge pattern.
+10) Set cover (greedy heuristic).
+11) Egyptian fraction decomposition.
+12) Gas station / circular tour.
+13) Minimize sum of product of two arrays.
+14) Maximum sum of consecutive elements (greedy windowing).
+15) Minimum number of platforms (trains).
+16) Assign cookies (children-greediness).
+17) Maximum activities/meetings in a room.
+18) Minimize cash flow among friends.
+19) Fractional knapsack variations (multiple bags/constraints).
+20) Maximum number of meetings in a room (tie-breaking).
+21) Huffman encoding & decoding implementation notes.
+22) Greedy coin exchange vs DP coin change.
+23) Job scheduling with profit maximization.
+24) Minimum cost to connect ropes.
+25) Maximum sum of non-adjacent numbers (greedy vs DP discussion).
+
+############################################
+# F — Dynamic Programming (141–180)
+############################################
+1) Explain dynamic programming: overlapping subproblems & optimal substructure.
+2) Memoization vs tabulation—trade-offs.
+3) Fibonacci with DP (top-down & bottom-up).
+4) Factorial with DP (illustrative).
+5) Longest common subsequence (LCS).
+6) Longest common substring.
+7) Longest increasing subsequence (LIS).
+8) Edit distance (Levenshtein).
+9) Coin change (min coins / #ways).
+10) 0/1 Knapsack.
+11) Unbounded knapsack.
+12) Matrix chain multiplication.
+13) Optimal BST.
+14) Partition (subset sum / equal partition).
+15) Minimum jumps to reach array end.
+16) Maximum sum increasing subsequence.
+17) Rod cutting.
+18) Egg dropping puzzle.
+19) Count ways to reach nth stair (1/2/3 steps).
+20) Minimum cost path in a matrix.
+21) Maximum product subarray (DP reasoning).
+22) Palindrome partitioning (min cuts).
+23) Count distinct subsequences.
+24) Number of ways to make change (combinatorics DP).
+25) Burst balloons (interval DP).
+26) Longest palindromic subsequence.
+27) Longest palindromic substring (DP).
+28) Traveling salesman problem (bitmask DP).
+29) Min operations to convert A→B (edit ops DP).
+30) Subset sum (boolean DP).
+31) Cutting rope (maximize product DP).
+32) Maximum rectangle in binary matrix.
+33) Dice throw (#ways to get sum).
+34) Maximum sum rectangle in 2D matrix.
+35) Count paths in grid with obstacles.
+36) Maximum length chain of pairs.
+37) Maximum sum path in triangle.
+38) Painting fence problem.
+39) Minimum cost to cut a stick (interval DP).
+40) Stock buy & sell variants (cooldown/fee/k-transactions overview).
+
+############################################
+# G — Backtracking & Branch & Bound (181–200)
+############################################
+1) N-Queens problem.
+2) Rat in a maze.
+3) Sudoku solver.
+4) Hamiltonian cycle.
+5) Knight’s tour.
+6) Word search (board backtracking).
+7) Generate all subsets (power set).
+8) Generate all permutations of a set/string.
+9) Graph coloring (m-coloring).
+10) TSP using branch & bound.
+11) Assignment problem (branch & bound).
+12) Maze generation via backtracking.
+13) Generate all combinations (nCk / k-combinations).
+14) Maximum-sum path in a grid via backtracking.
+15) All palindromic partitions of a string.
+16) Sum of subsets problem.
+17) Generate valid parentheses combinations.
+18) K-partition (partition set into k subsets) via backtracking.
+19) Maximum independent set (backtracking/BnB).
+20) Optimal assignment using backtracking (state pruning).
+
+============================================================
+# End of Set (DAA — 200+ Questions)
+============================================================
+
+=====================================================================
+DSA + DAA — Master Cheat Sheet (Code-Editor Copy/Paste Friendly)
+(DSA = Data Structures & Algorithms; DAA = Design & Analysis of Algos)
+=====================================================================
+
+============================================================
+0) How to Read This
+============================================================
+- DSA = WHAT you implement (data structures + algorithm toolkits).
+- DAA = WHY/HOW WELL it works (design paradigms, proofs, complexity).
+- Use Sections 1–5 for DAA fundamentals; 6–12 for DSA toolkits;
+  13–16 for advanced topics & patterns; 17–20 for practice roadmaps.
+
+============================================================
+1) Math & Logic Foundations (DAA)
+============================================================
+- Proofs: direct, contradiction, contrapositive, induction (strong), invariants
+- Discrete math: sets, relations, functions, graphs
+- Probability: expectation, variance, indicator RVs, linearity of expectation
+- Algebra & logs: growth rates, change-of-base, harmonic numbers
+- Models: RAM/word-RAM, external/I-O model, PRAM (parallel intuition)
+
+============================================================
+2) Asymptotics & Complexity (DAA)
+============================================================
+- Notation: O, Ω, Θ, o, ω; dominance rules; common families
+- Cases: worst/average/best; instance sensitivity
+- Recurrences: substitution, recursion tree, Master theorem, Akra–Bazzi (idea)
+- Cost models: comparison-based lower bounds (sorting); info-theoretic bounds
+- Space/time tradeoffs; cache/I-O complexity; locality
+
+============================================================
+3) Amortized, Probabilistic & Average-Case (DAA)
+============================================================
+- Amortized: aggregate, accounting, potential (e.g., dynamic array, union-find)
+- Randomization: randomized quicksort/selection, treaps, hashing
+- Probabilistic analysis: indicator variables, Chernoff (intuition)
+
+============================================================
+4) Correctness & Verification (DAA)
+============================================================
+- Loop invariants, variant (termination), pre/post-conditions
+- Safety vs liveness; equivalence of formulations; counterexamples
+- Testing: adversarial cases, fuzzing, metamorphic tests
+
+============================================================
+5) Algorithm Design Paradigms (DAA)
+============================================================
+- Brute force / meet-in-the-middle
+- Divide & conquer; binary/ternary search; recursion; cache-friendly D&C
+- Greedy: exchange arguments, matroids (intuition), interval scheduling, Huffman
+- Dynamic Programming: memo vs tabulation; state design; DAG DP; tree DP
+- Backtracking, Branch & Bound: pruning, bounds (TSP/assignment)
+- Sweep line; offline queries (Mo’s)
+- Approximation, Randomized, Online (competitive analysis)
+
+============================================================
+6) Arrays & Strings (DSA)
+============================================================
+- Arrays: two-pointer, sliding window, prefix sums, difference arrays
+- Matrices: prefix-2D, sparse vs dense, rotate/transpose
+- Strings: hashing (rolling), KMP (π), Z-algo, Boyer–Moore, Rabin–Karp
+- Palindromes: Manacher; palindromic tree (idea)
+- Dictionaries: Trie/Radix; Aho–Corasick; Suffix array/tree + LCP; Suffix automaton (idea)
+- Compression ideas: LZ*, BWT (intuition)
+
+============================================================
+7) Linked Structures, Stacks, Queues, Deques (DSA)
+============================================================
+- Singly/doubly/circular lists; skip list
+- Stack/monotonic stack (NGE/Largest-rect); Queue/monotonic queue (sliding max)
+- Deque patterns; Undo/redo; Expression eval (infix→postfix; postfix eval)
+
+============================================================
+8) Hashing & Sketches (DSA)
+============================================================
+- Hash tables: chaining vs open addressing (linear/quadratic/double)
+- Universal hashing; Cuckoo hashing
+- Bloom filter; Count-min sketch (frequency estimation)
+
+============================================================
+9) Heaps & Priority Queues (DSA)
+============================================================
+- Binary heap; d-ary; binomial/Fibonacci (concept), pairing heap
+- Applications: Dijkstra, top-k, running median, merge-k lists, scheduling
+- Heap operations & heapify; lazy deletion vs decrease-key tradeoffs
+
+============================================================
+10) Trees & Balanced Search Trees (DSA)
+============================================================
+- Binary tree traversals (recursive/iterative/Morris)
+- BST + order-statistics tree
+- Balanced BSTs: AVL, Red–Black, Treap (randomized), Splay (amortized)
+- B-Tree/B+Tree (external memory); Rope
+- Range trees: Segment tree (lazy propagation), Fenwick/BIT, Sparse Table (idempotent)
+- Spatial: KD-tree, Quad/Oct trees
+- LCA: Euler tour + RMQ; Binary Lifting
+
+============================================================
+11) Graphs (DSA)
+============================================================
+- Representations: adjacency list/matrix; edge list
+- Traversals: BFS/DFS; parents/levels; component counting
+- Shortest paths: BFS (unweighted), 0-1 BFS, Dijkstra (heap), Bellman–Ford, SPFA (caveats)
+- All-pairs: Floyd–Warshall; repeated squaring idea
+- MST: Kruskal (DSU), Prim (heap); cut/cycle properties
+- Connectivity: SCC (Kosaraju/Tarjan), bridges, articulation points, biconnected comps
+- Orders: Topological sort (Kahn/DFS); DAG DP (longest path)
+- Flows/Matchings: Edmonds–Karp, Dinic; Hopcroft–Karp (bipartite), Min-cut
+- Special: Euler tour; Hamiltonian (complexity/NP-complete), Bipartite checks
+
+============================================================
+12) Number Theory & Bit Tricks (DSA)
+============================================================
+- GCD/extended GCD; modular inverse; powmod; CRT (basics)
+- Sieve/segmented sieve; primes; Miller–Rabin (probabilistic)
+- Combinatorics: nCr (precompute factorials & inv), Pascal
+- Bits: popcount, trailing zeros, masks, subset-iteration, SOS DP
+
+============================================================
+13) Computational Geometry (DSA)
+============================================================
+- Orientation (ccw), area, convex hull (Graham/Andrew)
+- Closest pair (divide & conquer)
+- Segment intersection; sweep line + event queue
+- Range queries: rectangle stabbing; KD-tree; segment tree + sweep
+- Point-in-polygon (ray casting; winding number)
+
+============================================================
+14) Advanced DAA Topics
+============================================================
+- Complexity classes: P, NP, co-NP; reductions; NP-hard/NP-complete
+- Canonical NP-complete: SAT/3SAT, Clique, VC/IS, Partition, Subset Sum, TSP
+- Approximation algos: set cover (ln n), vertex cover (2-approx), metric TSP (Christofides idea), knapsack FPTAS
+- Online algorithms: caching (LRU vs OPT), ski rental; competitive ratios
+- Streaming & sublinear: reservoir sampling; sketches (HLL idea)
+- External memory: I/O model; blocked algorithms; B-trees; buffer trees
+- Cache-oblivious algorithms (van Emde Boas layouts, cache-oblivious search/sort)
+- Parallel (PRAM/work–span): map–reduce patterns (awareness)
+
+============================================================
+15) Implementation Patterns & Tricks
+============================================================
+- Sliding window, two-pointers; expand/contract
+- Prefix sums, difference array (1D/2D/ND)
+- Coordinate compression; discretization
+- Binary search on answer; feasibility checks
+- Sweep line + balanced BST/heap; event sorting
+- Euler tour + RMQ; Binary lifting; HLD; DSU-on-tree (small-to-large)
+- Mo’s algorithm; Hilbert order; offline queries
+- Meet-in-the-middle; bitset hacks (e.g., O(n^2/word) DP)
+- Lazy propagation patterns; “rollback” DSU; persistent DS ideas (awareness)
+
+============================================================
+16) Sorting, Searching, Selection (Quick Reference)
+============================================================
+- Stable sorts: merge, counting, radix (by design); unstable: quick/heap (typical)
+- Introsort (std::sort) = quicksort + heapsort fallback
+- Non-comparison: counting, radix (LSD/MSD), bucket
+- Selection: quickselect (avg linear), median-of-medians (worst-case linear)
+
+============================================================
+17) Canonical Problem Set (Minimal Mastery List)
+============================================================
+- DSU + Kruskal; Prim + heap
+- Dijkstra / 0-1 BFS / Bellman–Ford; Floyd–Warshall
+- SCC (Kosaraju/Tarjan); bridges/articulation; topo + DAG DP
+- Segment tree (point/range; lazy), Fenwick, Sparse Table
+- KMP, Z, Manacher; suffix array + LCP; Aho–Cora
+- LIS (n log n), LCS, edit distance, knapsack family, matrix-chain, partition
+- Convex hull; closest pair
+- Flows (EK/Dinic), Hopcroft–Karp
+- Randomized quicksort; hashing; reservoir sampling
+- Approx: 2-approx VC; ln n set cover (greedy); metric TSP idea
+
+============================================================
+18) Practice Roadmap (8 Stages)
+============================================================
+S1. Arrays/Strings + Math: two-ptr, window, hashing; prefix/diff arrays
+S2. Sorting/Searching/Selection: all flavors + binary search on answer
+S3. Stacks/Queues/Heaps + Monotonic structures; PQ patterns
+S4. Linked lists + Hash tables + DSU basics
+S5. Trees: BST → balanced (AVL/RB/Treap) → segment/Fenwick → LCA
+S6. Graphs: traversal, shortest paths, MST, SCC/bridges, topo/DAG, flows/matchings
+S7. Strings deep-dive: KMP/Z/Manacher → suffix array/LCP → Aho–Cora
+S8. DP & Paradigms: 1D/2D/bitmask/interval/tree; greedy proofs; backtracking/BB
+
+============================================================
+19) DAA Skills Checklist (Design & Analysis)
+============================================================
+- Can derive/solve recurrences (Master + substitution)
+- Can do amortized proofs (potential method)
+- Can craft loop invariants and prove correctness
+- Can reason about lower bounds and reductions
+- Can outline approx/randomized/online formulations
+- Can discuss cache/I-O & parallel considerations at high level
+
+============================================================
+20) Quick Formulae & Identities (Grab-Bag)
+============================================================
+- Geometric series: 1 + r + … + r^{k-1} = (r^k - 1)/(r - 1)
+- Harmonic H_n ≈ ln n + γ; Σ_{i=1..n} ⌊n/i⌋ = Θ(n log n)
+- Binomial: (a+b)^n = Σ C(n,k) a^{n-k} b^k; Σ C(n,k) = 2^n
+- Log rules: log_a b = ln b / ln a; log(ab)=log a + log b
+- Fast pow: a^b via binary exponentiation (O(log b))
+
+=====================================================================
+END — If you want this turned into a printable syllabus or a spaced-
+repetition checklist (CSV/Anki), just say the word and I’ll generate it.
+=====================================================================

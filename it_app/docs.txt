@@ -1,0 +1,14 @@
+✅ Python 
+✅ Node.js 
+✅ Express 
+✅ React 
+✅ MySQL 
+✅ MongoDB 
+✅ AWS 
+✅ System Design 
+✅ DevOps / CI-CD 
+✅ Security 
+✅ Data Structures + Algorithms 
+✅ Coding Fundamentals 
+✅ Project / Architecture Questions
+✅ Behvaiourl

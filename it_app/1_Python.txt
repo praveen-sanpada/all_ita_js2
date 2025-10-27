@@ -1,0 +1,1069 @@
+############################################
+# Python (Core + Ecosystem)
+############################################
+1) What are the key differences between Python 2 and Python 3?
+2) How does Python execute a file, and what does `if __name__ == "__main__":` do?
+3) What is dynamic typing in Python?
+4) What is duck typing in Python?
+5) How do `is` and `==` differ in Python?
+6) How do you check the Python version from code and from the CLI?
+7) What is PEP 8, and why does it matter?
+8) Are Python programs interpreted, compiled, or both?
+9) What are f-strings, and how do they compare to `str.format()` and `%` formatting?
+10) What is the difference between `str()` and `repr()` outputs?
+11) How does Python manage memory and reference counts?
+12) What is the role of the garbage collector, and when does it run?
+13) What is the Global Interpreter Lock (GIL), and why does it exist?
+14) When should you prefer threads, processes, or `asyncio`?
+15) How do you create and activate a virtual environment on macOS/Linux/Windows?
+16) What belongs in `pyproject.toml` versus `requirements.txt`?
+17) What is the purpose of `__init__.py` in a package?
+18) What are absolute vs relative imports, and what are best practices?
+19) How would you structure a production-grade Python project?
+20) What is the difference between a Python module and a package?
+21) How do you profile Python code to locate bottlenecks?
+22) When would you choose `timeit` vs `cProfile`?
+23) What are shallow copies vs deep copies, and how do you create each?
+24) Why are mutable default arguments dangerous, and how do you avoid them?
+25) What does LEGB (Local/Enclosed/Global/Builtins) scope mean?
+26) How do closures work in Python? (Give a small example.)
+27) How do `*args` and `**kwargs` work in function calls?
+28) What are positional-only and keyword-only parameters, and when are they useful?
+29) What are type hints, and how are they enforced at development time?
+30) How do you run `mypy` or `pyright`, and what issues can they catch?
+31) What is a lambda function, and when should you avoid it?
+32) How do `map`/`filter`/`reduce` compare to list/set/dict comprehensions?
+33) How do decorators work, and how do you write one?
+34) How do you write a decorator that takes parameters?
+35) What are descriptors, and when are they useful?
+36) How do `@property`, `@staticmethod`, and `@classmethod` differ?
+37) What is method resolution order (MRO), and how does it work?
+38) What are data classes, and what are their limitations?
+39) When should you implement `__str__` vs `__repr__`?
+40) How do you implement equality and hashing for a custom class?
+41) What is `__slots__`, and when should you use it?
+42) What is the difference between iterables and iterators?
+43) How do generators work, and why are they memory-efficient?
+44) What does `yield from` do, and when should you use it?
+45) How do you send values into a generator using `.send()`?
+46) How do generator expressions differ from list comprehensions?
+47) How do context managers work, and how do you implement `__enter__`/`__exit__`?
+48) How does `contextlib.contextmanager` simplify writing context managers?
+49) What are `defaultdict`, `Counter`, and `deque`, and when would you use them?
+50) What is a `frozenset`, and when is it useful?
+51) How do Python dictionaries preserve insertion order?
+52) How does hashing affect dictionary and set performance?
+53) What are the time complexities of common list/set/dict operations?
+54) How does slicing work on lists, tuples, and strings?
+55) How do you merge dictionaries in Python 3.9+?
+56) How do you safely compare floating-point numbers?
+57) How do you format numbers, dates, and currencies in Python?
+58) What is `pathlib`, and why prefer it over `os.path`?
+59) How do you read and write text files with proper encodings?
+60) How do you process CSV, JSON, YAML, and XML reliably?
+61) How do you stream or chunk very large files?
+62) What is memory-mapped file access (`mmap`), and when should you use it?
+63) How do you compute file hashes using `hashlib`?
+64) How do you run subprocesses and safely capture output?
+65) How do you set timeouts and handle errors with `subprocess`?
+66) How do you configure the `logging` module for structured logs?
+67) How do you attach contextual data (e.g., request IDs) to logs?
+68) How do exceptions propagate, and how do `else`/`finally` behave?
+69) What is exception chaining, and how does `raise from` work?
+70) When should you define custom exception classes?
+71) How do you implement retries with exponential backoff and jitter?
+72) How do you ensure cleanup of resources if an operation fails?
+73) What is the difference between warnings and exceptions?
+74) When should you use `sys.exit()` vs raising `SystemExit`?
+75) How do you localize and internationalize Python applications?
+76) How do you work with time zones using `zoneinfo`?
+77) How do you schedule recurring jobs in Python (e.g., APScheduler)?
+78) How do you validate data using `pydantic` or `attrs`?
+79) What are `TypedDict` and `Protocol` in `typing`, and when to use them?
+80) How do you define and use generics in Python?
+81) How do you avoid circular imports in larger codebases?
+82) How do you build and publish a package to PyPI?
+83) What are console scripts (entry points), and how do you define them?
+84) How do you pin dependencies and create reproducible lock files?
+85) What is semantic versioning, and how do you apply it?
+86) How do pip-tools, Poetry, and Pipenv compare?
+87) How do you make builds reproducible in CI?
+88) How do you write unit tests with pytest fixtures and parametrization?
+89) How do you structure integration and end-to-end tests?
+90) How do you measure and enforce test coverage?
+91) How do you mock network calls and file I/O in tests?
+92) How do you test async code with pytest?
+93) How do you speed up slow test suites?
+94) How do you design idempotent functions and APIs?
+95) When is functional programming style useful in Python?
+96) How do you avoid global state and hidden dependencies?
+97) How do you design clear error messages and error contracts?
+98) What are the risks of `pickle`, and when should you avoid it?
+99) When (if ever) is it safe to use `eval`/`exec`?
+100) How do you integrate CPU-bound work in an async app safely?
+101) What are async context managers and async iterators?
+102) How do you handle cancellations and timeouts with `asyncio`?
+103) How do `asyncio.gather` and `asyncio.wait` differ?
+104) What are thread and process pools, and when to use each?
+105) How do you prevent deadlocks and race conditions in Python?
+106) How do you design producer–consumer pipelines with `queue`?
+107) What is backpressure, and how do you implement it?
+108) How do you share state across processes safely?
+109) How do you efficiently serialize large NumPy/Pandas objects?
+110) When would you choose PyPy, Cython, or Numba?
+111) How do you vectorize Python code with NumPy?
+112) How can C extensions release the GIL?
+113) How do you memory-profile a Python application?
+114) How do you detect and fix reference cycles?
+115) How do you optimize hot loops and attribute lookups?
+116) What runtime costs do exceptions, context managers, and decorators add?
+117) How do you detect the current OS/platform and CPU features?
+118) How do you implement health and readiness endpoints?
+119) How do you implement a clean deprecation path in libraries?
+120) How do you compare secrets in constant time and generate crypto-secure randoms?
+
+############################################
+# Python Web Frameworks (General, Flask, Django, FastAPI)
+############################################
+# General Web Concepts
+1) What problems do web frameworks solve, and what is a web framework?
+2) How do MVC and MVT patterns differ?
+3) What is routing, and how is it implemented conceptually?
+4) What is WSGI, and what is ASGI? Why was ASGI introduced?
+5) What are synchronous vs asynchronous frameworks?
+6) How does the request–response cycle work at a high level?
+7) What is middleware, and what are common use cases?
+8) What are sessions and cookies, and how do they work?
+9) What are CSRF tokens, and why are they needed?
+10) What are idempotent HTTP methods, and why do they matter?
+11) What is REST, and how does it compare to RPC and GraphQL?
+12) What is content negotiation, and where is it applied?
+13) How do you manage environment-specific settings securely?
+14) Which production servers should you consider (Gunicorn, Uvicorn, Daphne) and when?
+
+# Flask
+15) How do you build and run a minimal Flask “Hello, world” app?
+16) What does the `@app.route()` decorator do?
+17) How do you handle GET vs POST routes in Flask?
+18) How do you read path parameters and query parameters?
+19) How do you return JSON responses and set status/headers?
+20) What is Jinja2, and how do you pass data to templates?
+21) How do you serve static assets in Flask?
+22) How do you generate URLs with `url_for` and perform redirects?
+23) How do you register custom error handlers (404/500)?
+24) How do you process and validate HTML forms (Flask-WTF)?
+25) How do you connect Flask to SQLite/MySQL/PostgreSQL?
+26) What is SQLAlchemy, and how do you integrate it with Flask?
+27) How do you manage migrations with Flask-Migrate?
+28) What are Blueprints and the app-factory pattern, and why use them?
+29) How do you enable CORS in Flask securely?
+30) How do you configure structured logging in Flask?
+31) How do you manage environment variables in Flask?
+32) How do you read/set cookies and manage sessions?
+33) How do you handle file uploads and validate types/sizes?
+34) How do you implement user authentication in Flask?
+35) How do you add role-based authorization to Flask routes?
+36) How do you secure routes with decorators?
+37) How do you implement JWT authentication in Flask?
+38) How do you version REST APIs in Flask?
+39) How do you add rate limiting (e.g., Flask-Limiter)?
+40) How do you implement caching with Flask-Caching or Redis?
+41) How do you send emails from Flask (SMTP/API)?
+42) How do you schedule background tasks with Celery + Redis?
+43) How do you write unit tests for Flask using pytest + test client?
+44) How do you mock DB/HTTP and profile endpoints?
+45) How do you deploy Flask with Docker, Gunicorn, and Nginx?
+46) How do you enable HTTPS and handle SSL termination?
+47) How do you stream large responses and implement WebSockets?
+48) How do you add i18n/l10n to a Flask app?
+
+# Django + DRF
+49) What distinguishes a Django project from a Django app?
+50) How do you create a new Django project and app?
+51) Where are URL patterns defined, and how are they composed?
+52) How do FBVs differ from CBVs, and when to use each?
+53) How do you render templates and use tags/filters?
+54) How do you serve static and media files?
+55) How do you process GET/POST and perform redirects?
+56) How do you configure middleware, `settings.py`, and `INSTALLED_APPS`?
+57) How do you create management commands and use the messages framework?
+58) How do you define models and fields, and run migrations?
+59) How do you create a superuser and secure the admin?
+60) How do you query data with the ORM (`filter/get/exclude`)?
+61) When should you use `select_related` vs `prefetch_related`?
+62) How do you model relationships (FK, O2O, M2M)?
+63) How do you add constraints/validators and custom managers?
+64) How do you use transactions and write safe raw SQL?
+65) How do you paginate queries and add DB indexes?
+66) How do you create `Form` vs `ModelForm`, and validate uploads?
+67) How do you implement signup/login/logout and password hashing?
+68) How do you implement email verification and password reset?
+69) How do you implement roles/permissions and sessions?
+70) How do you enable and verify CSRF protection?
+71) How do you customize the Django admin UI for models?
+
+# Django REST Framework (DRF)
+72) How do `Serializer` and `ModelSerializer` differ?
+73) How do you build CRUD APIs with DRF?
+74) How do you implement JWT/Token/Basic/Session authentication?
+75) How do you add pagination, filtering, and search?
+76) How do you throttle and version DRF APIs?
+77) How do you write custom permissions in DRF?
+78) How do you use viewsets and routers effectively?
+79) How do you generate docs (OpenAPI/Swagger) for DRF?
+80) How do you cache expensive API responses (Redis/Memcached)?
+81) How do you use signals responsibly, and when to avoid them?
+82) How do you run Celery tasks from Django?
+83) How do you add structured logging and write tests for DRF?
+84) How do you deploy and scale Django + DRF?
+
+# FastAPI
+85) What problems does FastAPI target compared to Flask/Django?
+86) How do you write a minimal FastAPI application?
+87) How do you define GET/POST endpoints and validate inputs with Pydantic?
+88) How do you model requests/responses and return JSON?
+89) How do you add dependency injection and background tasks?
+90) How do you write custom middleware and enable CORS?
+91) How do you expose OpenAPI/Swagger UI and customize it?
+92) How do you stream responses/files and implement WebSockets?
+93) How do you connect to DBs (SQLAlchemy/Tortoise) and manage sessions?
+94) How do you perform async DB operations and manage transactions?
+95) How do you run Alembic migrations in FastAPI projects?
+96) How do you handle pagination/backpressure in async endpoints?
+97) How do you register exception handlers and reusable error responses?
+98) How do you expose health/readiness endpoints?
+99) How do you implement JWT and OAuth2 password flow in FastAPI?
+100) How do you implement RBAC and secure endpoints with dependencies?
+101) How do you add throttling/rate limiting for FastAPI?
+102) How do you configure HTTPS/SSL and API versioning?
+103) How do you reason about CORS vs CSRF in FastAPI?
+
+# Cross-framework Responses, Testing, Deployment & Security
+104) How do you render templates, and serve static/media files across frameworks?
+105) How do you handle uploads/downloads securely and return custom status codes?
+106) How do you set/read cookies with correct flags (HttpOnly/SameSite/Secure)?
+107) How do you stream very large files efficiently?
+108) How do you implement SSE/WebSockets for real-time features?
+109) How do you compress responses (Gzip/Brotli) and add ETags?
+110) How do you test endpoints with pytest clients for each framework?
+111) How do you mock DBs and external APIs in tests?
+112) How do you test authentication/permissions and background jobs?
+113) How do you capture logs/metrics during tests and profile slow endpoints?
+114) How do you containerize with Docker/Compose and deploy to Heroku/AWS/Azure/GCP?
+115) How do you configure Nginx + Gunicorn/Uvicorn in production with HTTPS?
+116) How do you manage secrets (SSM/Secrets Manager/Vault) and CI/CD pipelines?
+117) How do you monitor apps (Prometheus/Grafana/CloudWatch)?
+118) How do you handle async workers, DB N+1s, pagination, rate limits, and pooling?
+119) How do you use CDNs for static assets and offload long jobs to workers?
+120) How do you scale horizontally while maintaining sessions/state?
+121) How do you prevent SQLi, XSS, and CSRF across frameworks?
+122) How do you store passwords securely and secure JWT/OAuth2 tokens?
+123) How do you validate/sanitize untrusted input and restrict file uploads?
+124) How do you log security events and protect API keys/secrets in CI/CD?
+125) When choose Django vs Flask vs FastAPI given requirements and team?
+
+############################################
+# Databases & Messaging (Python-centric)
+############################################
+1) How do you connect to MySQL/PostgreSQL safely and manage credentials?
+2) What is the difference between SQLAlchemy ORM and Core?
+3) How do you model entities with SQLAlchemy and manage sessions?
+4) How do you run migrations with Alembic?
+5) How do you choose isolation levels and manage transactions?
+6) How do you paginate efficiently (seek/Keyset vs offset/limit)?
+7) How do you write safe dynamic queries without SQL injection?
+8) How do you avoid N+1 queries in ORMs?
+9) How do you tune connection pools for web services?
+10) How do you map JSON/ARRAY/ENUM in SQLAlchemy?
+11) How do you profile slow queries and add appropriate indexes?
+12) How do you use read replicas and handle consistency trade-offs?
+13) How do you structure sharding/partitioning strategies for scale?
+14) How do you design MongoDB schemas (embed vs reference)?
+15) How do you use the Aggregation Framework effectively?
+16) How do you pick sharding keys and understand balancer behavior?
+17) How do TTL, partial, and compound indexes help in MongoDB?
+18) When to use MongoDB multi-document transactions?
+19) What are write concern and read concern, and how do they affect safety?
+20) When to use `$lookup` joins, and when to avoid them?
+21) What are bucket/outlier/subset patterns in MongoDB schema design?
+22) How do you back up and restore MongoDB safely?
+23) How do you validate schema with `jsonschema` or built-in validators?
+24) How do you integrate Redis for caching and task queues?
+25) How do you design idempotent cache writes and invalidation?
+26) How do you prevent cache stampedes and thundering herds?
+27) How do you implement distributed locks safely in Redis?
+28) How do you implement token-bucket rate limiting with Redis?
+29) How do you sign and verify JWTs in Python?
+30) How do you design refresh token rotation securely?
+31) How do you implement RBAC/ABAC authorization?
+32) Which security headers should APIs set by default?
+33) How do you secure file uploads (type/size/MIME/virus scanning)?
+34) How do you store secrets with KMS/Vault/SSM from Python?
+35) How do you avoid SSRF/SQLi/XSS in Python apps?
+36) How do you validate and sanitize untrusted input?
+37) How do you build audit logs and detect tampering?
+
+############################################
+# Machine Learning (Classical)
+############################################
+1) What are the differences between AI, ML, and DL?
+2) What are supervised, unsupervised, and reinforcement learning?
+3) How do classification and regression differ?
+4) What are overfitting and underfitting, and how do you detect them?
+5) What is the bias–variance tradeoff in practice?
+6) How do you split data into training/validation/test sets correctly?
+7) What is cross-validation, and why use stratified CV?
+8) How do batch and online learning differ?
+9) What is the difference between parametric and non-parametric models?
+10) What is feature engineering vs feature selection vs feature extraction?
+11) What is dimensionality reduction, and when use PCA vs LDA?
+12) What does L1 vs L2 regularization do to models?
+13) What is early stopping, and when is it appropriate?
+14) Why define a baseline model, and how do you pick one?
+15) What are data leakage and target leakage, and how do you prevent them?
+16) What are mean, median, variance, and standard deviation?
+17) How do covariance and correlation differ?
+18) What are common distributions (Normal/Binomial/Poisson), and where do they appear?
+19) What is Bayes' theorem, and where is it useful in ML?
+20) What is a p-value, and how do you interpret it responsibly?
+21) What is a confidence interval, and how do you compute it?
+22) What is the central limit theorem, and why does it matter?
+23) When do you use z-tests vs t-tests vs chi-square tests?
+24) What is ANOVA, and when is it appropriate?
+25) How do hypothesis testing errors (Type I/II) relate to power and sample size?
+26) How do you handle missing data (drop, impute, model-based)?
+27) When use mean vs median vs model-based imputation?
+28) How do you encode categoricals (one-hot, label, target) without leakage?
+29) Why scale features, and when use MinMax vs StandardScaler?
+30) How do you detect and treat outliers (IQR, z-score, robust methods)?
+31) How do you address imbalanced datasets (weights, resampling, SMOTE/ADASYN)?
+32) What are feature importance methods, and what do they tell you?
+33) How do you detect multicollinearity, and what can you do about it?
+34) When do t-SNE/UMAP help, and what are their limitations?
+35) How do you build robust sklearn `Pipeline`s and avoid preprocessing leakage?
+36) What assumptions underlie linear regression?
+37) How do you evaluate regression models (MSE, RMSE, MAE, R²)?
+38) When do you choose Ridge vs Lasso vs Elastic Net?
+39) How does logistic regression work, and what are odds/log-odds?
+40) How do you set decision thresholds and calibrate probabilities?
+41) What is k-Nearest Neighbors, and how do you choose k and a distance metric?
+42) How do decision trees split nodes (Gini vs entropy)?
+43) What is a random forest, and how does it reduce variance?
+44) What is gradient boosting, and how do XGBoost/LightGBM/CatBoost differ?
+45) What are SVM hard vs soft margins, and how do kernels help?
+46) How do Gaussian/Multinomial/Bernoulli Naive Bayes differ?
+47) How do you evaluate multiclass problems (macro/micro/weighted F1)?
+48) What are one-vs-rest and one-vs-one strategies?
+49) When do you apply cost-sensitive learning and class weighting?
+50) What constraints can you apply to trees (e.g., monotonic constraints), and why?
+51) How do you choose the number of clusters for k-Means?
+52) What are hierarchical clustering linkages (single/complete/average/Ward)?
+53) What is DBSCAN/HDBSCAN, and how do `eps`/`min_samples` affect results?
+54) What is anomaly detection (Isolation Forest, LOF), and when use it?
+55) What is a confusion matrix, and how do you read it?
+56) When is PR-AUC preferable to ROC-AUC?
+57) What do macro/micro/weighted averages mean for metrics?
+58) What is nested cross-validation, and when should you use it?
+59) How do you run hyperparameter tuning (grid/random/Bayesian) responsibly?
+60) How do you use learning curves for diagnosing bias vs variance?
+61) How do you compare models fairly (same splits, seeds, metrics)?
+62) What is bootstrapping for metric uncertainty?
+63) How do you calibrate models (Platt scaling/Isotonic regression)?
+64) How do you avoid cross-validation leakage in pipelines?
+
+############################################
+# Deep Learning (DL)
+############################################
+1) What is Deep Learning, and how does it differ from AI and ML?
+2) What makes neural networks universal function approximators?
+3) Shallow vs deep neural networks—trade-offs and use cases?
+4) What is a perceptron, and what are its limitations?
+5) Why are activation functions necessary in neural networks?
+6) Compare Sigmoid, ReLU, Leaky ReLU, GELU, Tanh, and Softmax.
+7) What is forward propagation in a neural network?
+8) How does backpropagation compute gradients?
+9) What is a loss function, and how do you choose one?
+10) Compare MSE, MAE, Cross-Entropy, Hinge, and Focal losses.
+11) What is an optimizer? SGD vs Momentum vs RMSProp vs Adam vs AdamW.
+12) Why is learning rate critical, and how do you schedule it?
+13) What is weight initialization (Xavier/He), and why does it matter?
+14) Explain vanishing/exploding gradients and mitigation strategies.
+15) How do width, depth, and capacity interact?
+16) Overfitting vs underfitting in DL—diagnosis and fixes.
+17) How do batch size and gradient noise impact training?
+18) What is gradient descent (batch/mini-batch/stochastic)?
+19) What is early stopping, and how to set patience?
+20) What is weight decay, and how is it implemented in AdamW?
+
+21) What is a feedforward neural network (FNN/MLP)?
+22) What is a recurrent neural network (RNN), and when to use it?
+23) LSTM vs GRU—mechanics and when to prefer each?
+24) What is backpropagation through time (BPTT)?
+25) What is teacher forcing and scheduled sampling?
+26) What is a convolutional neural network (CNN), and why is it effective?
+27) Convolution vs fully connected layers—differences.
+28) Kernel size, stride, padding, dilation—effects on output and compute.
+29) Depthwise separable and grouped convolutions—why and when?
+30) What are pooling layers (max/avg/global), and why use them?
+31) What is a residual block (ResNet), and why do skip connections help?
+32) DenseNet vs ResNet—key differences.
+33) Inception (factorized convs) and EfficientNet (compound scaling).
+34) MobileNet/ConvNeXt—efficiency ideas and modernizations.
+35) What is U-Net, and where is it used?
+36) What is a Vision Transformer (ViT), and how does it differ from CNNs?
+37) What is attention, self-attention, and multi-head attention?
+38) Transformer blocks: MHSA, MLP, norms, residuals.
+39) Positional encodings (sinusoidal), RoPE, and ALiBi—why needed?
+40) Encoder-only vs decoder-only vs encoder-decoder architectures.
+
+41) Regularization techniques: L1/L2, dropout, data augmentation.
+42) BatchNorm vs LayerNorm vs GroupNorm—differences and when to use.
+43) Gradient clipping—why and when?
+44) Label smoothing—purpose and caveats.
+45) Stochastic depth (layer drop) and Shake-Drop—what do they do?
+46) Sharpness-Aware Minimization (SAM)—intuition and trade-offs.
+47) Gradient accumulation—why and how to use it?
+48) Mixed-precision (AMP) training—benefits and pitfalls.
+49) Discriminative LRs and freezing/unfreezing for fine-tuning.
+50) Catastrophic forgetting—symptoms and mitigations.
+
+51) Convolution operation and receptive field—how to reason about it?
+52) Choosing the number of filters/feature maps—guidelines?
+53) Visualizing features/attributions (activation maps, Grad-CAM).
+54) Transfer learning with CNNs—feature extraction vs fine-tuning.
+55) Handling class imbalance in CV—sampling, weighting, focal loss.
+56) Object detection basics: anchors, proposals, and NMS.
+57) Anchor-based vs anchor-free detectors—trade-offs.
+58) Compare Faster R-CNN, SSD, YOLO, and RetinaNet.
+59) Segmentation losses (Dice/IoU) vs Cross-Entropy—when to use which?
+60) Metrics in CV: IoU/AP/mAP, how to interpret them.
+
+61) Sequence-to-sequence modeling with attention—core ideas.
+62) Decoding strategies: greedy, beam, top-k, nucleus (top-p).
+63) Perplexity—definition and limitations.
+64) What is label/teacher forcing in seq2seq?
+65) How do you apply transformers to images (ViT/DeiT/Swin)?
+66) Long-sequence transformers (Performer/Linformer/Longformer)—how?
+67) Mixture-of-Experts (MoE)—benefits and routing challenges.
+68) Prompt/adapter/LoRA fine-tuning—parameter-efficient methods.
+69) What is knowledge distillation (teacher–student), and why use it?
+70) Metric learning: triplet/contrastive losses—use cases.
+
+71) GAN basics—generator vs discriminator and minimax objective.
+72) Mode collapse—symptoms and mitigations.
+73) WGAN/WGAN-GP—why Earth Mover’s distance and gradient penalty?
+74) Hinge-loss GANs, LSGAN—differences.
+75) Conditional GANs (cGAN) and class-conditional generation (BigGAN).
+76) CycleGAN/pix2pix—image-to-image translation.
+77) StyleGAN/StyleGAN2/3—style mapping, AdaIN, PPL metric.
+78) Evaluating GANs: FID, IS, KID—interpretation and caveats.
+79) VAEs—ELBO, KL term vs reconstruction term, β-VAE.
+80) Posterior collapse—causes and remedies.
+81) Normalizing flows (RealNVP/Glow)—change-of-variables idea.
+82) Diffusion models (DDPM/DDIM)—forward noising vs reverse denoising.
+83) Classifier-free guidance—effect on fidelity vs diversity.
+84) Latent diffusion vs pixel-space diffusion—trade-offs.
+85) ControlNet—structure-guided diffusion (pose/edges/depth).
+86) Perceptual loss (LPIPS) and style/content losses—uses.
+
+87) DL metrics: accuracy, precision/recall/F1, PR-AUC vs ROC-AUC.
+88) Calibration in DL—why and how (Platt/Isotonic/Temp scaling)?
+89) Learning curves—diagnosing bias vs variance.
+90) Cross-validation in DL—when and how to adapt.
+91) Reproducibility: seeds, determinism, sources of nondeterminism.
+92) Profiling GPU utilization and throughput—common bottlenecks.
+93) Data pipelines (tf.data/PyTorch DataLoader)—performance tips.
+94) Distributed training: DP vs DDP vs FSDP vs ZeRO vs Horovod.
+95) Export/serve: TorchScript, ONNX, TF SavedModel; Triton/TorchServe/TF Serving.
+96) Quantization (PTQ/QAT), pruning (structured/unstructured)—impacts.
+97) Real-time vs batch inference—latency/throughput trade-offs.
+98) Monitoring DL in production—drift, logging, A/B, safety.
+99) Common failure modes (NaNs, exploding grads) and debugging recipes.
+100) Ethical and safety considerations when deploying DL systems.
+
+############################################
+# Generative AI
+############################################
+1) What is Generative AI, and how does it differ from predictive AI?
+2) Discriminative vs generative models—core distinction?
+3) Real-world applications across text, image, audio, video, and 3D.
+4) What is latent space, and why is it useful?
+5) Probabilistic generative models—what does “likelihood” mean?
+6) Conditional generation—what and why?
+7) Autoencoder vs Variational Autoencoder—key differences.
+8) Encoder-decoder architectures—general pattern and uses.
+9) Deterministic vs stochastic generation—trade-offs.
+10) Likelihood-based vs implicit density models—overview.
+11) Maximum Likelihood Estimation in generative modeling—intuition.
+12) Energy-based models—high-level idea.
+13) The manifold hypothesis—implications for generation.
+14) What is autoregressive modeling for generation?
+15) What is diffusion modeling at a high level?
+
+16) GANs—components, objective, and training dynamics.
+17) Mode collapse—why it happens and fixes (TTUR, SN, DiffAug).
+18) Conditional GANs (cGAN) and class-conditional BigGAN.
+19) Wasserstein GAN (WGAN) and gradient penalty (WGAN-GP).
+20) Progressive GAN (PGGAN) and StyleGAN (AdaIN/style mapping).
+21) StyleGAN2/3—improvements and PPL metric.
+22) CycleGAN/pix2pix—paired vs unpaired translation.
+23) SAGAN—self-attention for long-range structure.
+24) Data augmentations for GAN stability (DiffAugment)—why they help.
+25) Evaluating GANs: FID, IS, KID—strengths/limits.
+
+26) Diffusion models—forward noising and reverse denoising.
+27) DDPM vs DDIM—speed vs quality trade-offs.
+28) Classifier guidance vs classifier-free guidance (CFG).
+29) Latent Diffusion Models (LDM) vs pixel diffusion—compute/quality trade-off.
+30) Samplers/schedules (Euler/Heun/PLMS)—effects on output.
+31) Perceptual and style losses—why they matter to realism.
+32) Transfer and personalization (DreamBooth/LoRA) in diffusion.
+33) ControlNet—conditioning on edges/pose/depth/segmentation.
+34) Safety filters, aesthetic scoring, and prompt alignment.
+
+35) Large Language Models (LLMs)—what they are and how they generate.
+36) Transformer fundamentals for generation.
+37) Encoder-only vs decoder-only vs encoder-decoder for gen tasks.
+38) Self-attention and multi-head attention—mechanics.
+39) Positional encodings, RoPE, ALiBi—long-context handling.
+40) GPT (causal LM) vs BERT (masked LM) vs T5 (text-to-text).
+41) Token-by-token decoding—how sampling works.
+42) Decoding: greedy, beam, top-k, top-p (nucleus), temperature.
+43) Presence/frequency penalties and repetition penalty—why use them.
+44) In-context learning: zero-shot, one-shot, few-shot.
+45) Chain-of-thought (conceptually) and self-consistency decoding.
+46) Instruction tuning (SFT) and RLHF—what problems they solve.
+47) System prompts, policies, and guardrails—how they shape outputs.
+48) Function calling/tool use—why it matters for reliability.
+
+49) Text-to-image generation—high-level pipeline.
+50) DALL·E family—encoder, diffusion, and decoding overview.
+51) Stable Diffusion—latent diffusion + text encoders (CLIP/T5).
+52) Cross-attention—prompt-to-image alignment.
+53) Prompt engineering for images—weights, emphasis, styles.
+54) Negative prompting—why and when to use it.
+55) Image-to-image, inpainting, outpainting—concepts and use cases.
+56) Super-resolution (SR) with diffusion/SRGAN—approaches.
+57) Personalization: DreamBooth, Textual Inversion, LoRA.
+58) Multi-concept composition and prompt mixing—pitfalls.
+
+59) Audio generation: TTS pipelines (text→mel→vocoders).
+60) Parametric vs concatenative vs neural TTS.
+61) WaveNet/neural vocoders—role and quality aspects.
+62) Tacotron/Glow-TTS/FastSpeech—pros/cons.
+63) Voice cloning/speaker adaptation—methods and risks.
+64) Diffusion for audio—prospects and challenges.
+65) Prosody modeling/control—how and why.
+66) Evaluating audio—MOS and proxy metrics.
+
+67) Video generation—temporal coherence challenges.
+68) Frame-based vs latent video diffusion—trade-offs.
+69) Video GANs and temporal discriminators—overview.
+70) Text-to-video pipelines—conditioning and motion guidance.
+71) 3D generative modeling—meshes vs implicit fields.
+72) NeRF and view synthesis; text-to-3D via score distillation.
+
+73) Evaluation across modalities—holistic strategies.
+74) CLIPScore for text-image alignment—limitations.
+75) Human evaluation—rubrics and sampling biases.
+76) Diversity vs fidelity—precision/recall trade-offs.
+
+77) Loss zoo in generative models—adversarial, reconstruction, KL, perceptual.
+78) Gradient penalty, spectral normalization—stability levers.
+79) Curriculum/progressive training—when it helps.
+80) LR schedules/warmup for large generative models.
+81) Avoiding mode collapse—techniques that work in practice.
+82) Transfer learning and domain adaptation in generative setups.
+
+83) Prompt engineering—templates, roles, and constraints.
+84) Hard vs soft prompts; adapters, prefix-tuning, LoRA/PEFT.
+85) QLoRA and 4-bit/8-bit finetuning—why and how.
+86) Fine-tuning diffusion (text encoder/UNet/LoRA)—knobs and effects.
+87) Multimodal prompting (text+image+audio)—design patterns.
+88) Embedding-guided generation (CLIP guidance/constraints).
+
+89) Serving large models—throughput vs latency trade-offs.
+90) Streaming outputs for long generations.
+91) GPU vs TPU considerations; KV-cache and batching.
+92) Quantization (INT8/FP8), pruning, distillation—serving benefits.
+93) Cost control strategies in production generative services.
+94) Autoscaling and concurrency management.
+95) Content moderation pipelines for generative outputs.
+96) Synthetic data generation—benefits, risks, and governance.
+97) API rate limiting/abuse prevention and quota design.
+98) IP/copyright/watermarking/provenance—deployment concerns.
+99) Safety: hallucinations, bias, privacy, jailbreaks—mitigations.
+100) Red-teaming and human-in-the-loop feedback loops.
+
+############################################
+# RAG & CAG (Retrieval-Augmented & Conversational AI Generation)
+############################################
+1) What is RAG, and how does it differ from pure LLM generation?
+2) What is CAG, and where does it shine (support/assistants)?
+3) How does RAG reduce hallucinations and fill knowledge gaps?
+4) What is an LLM context window, and why does it matter for RAG?
+5) Conversational context in CAG—short-term vs long-term memory.
+6) Retrieval-based vs generative chatbots—trade-offs.
+7) What are guardrails in conversational systems?
+
+8) Core RAG components—ingestion, index, retriever, reranker, generator.
+9) Role of retriever vs generator—contract and interfaces.
+10) Why vector databases—benefits vs traditional inverted indexes?
+11) Embedding generation—query vs document embeddings.
+12) Dense vs sparse representations—when to use which?
+13) FAISS vs Milvus vs Pinecone—key differences.
+14) Similarity search—cosine vs dot product; top-k selection.
+15) Hybrid retrieval (BM25 + vectors)—why it often wins.
+16) Knowledge indexing—chunking, metadata, and versioning.
+17) Chunking strategies (size, overlap, structure-aware).
+18) Tokenization strategies and their impact on recall.
+19) Retriever–generator interaction patterns (stuff, map-reduce, refine).
+20) Reranking (cross-encoder, LLM-rerank)—when to add it.
+21) Query expansion and reformulation—improving recall.
+22) Late vs early fusion—pros/cons.
+23) Caching retrieval results safely—keys and invalidation.
+24) Streaming retrieval for long answers—how to orchestrate.
+25) Freshness/recency ranking and temporal decay.
+
+26) Conversational AI components—NLU (intent), NER/slot filling, DM, NLG.
+27) Dialogue management—state machines vs policy learning vs LLM-DM.
+28) Personalization signals and profile stores—how to use safely.
+29) Multi-turn coherence and memory fidelity—techniques and pitfalls.
+30) Fallback handling and escalation paths to humans.
+31) Dynamic context injection—prompt templates and tools.
+32) Conversation state tracking across channels.
+33) Function calling/tool use within CAG—patterns and safety.
+34) Turn-taking and interruption handling—UX details.
+35) Blending FAQ retrieval with generative answers.
+
+36) Embeddings—word vs sentence vs document; multilingual embeddings.
+37) Cosine vs inner product—normalization considerations.
+38) PCA/UMAP for visualization and diagnostics.
+39) FAISS indexes (Flat/IVF/HNSW) and ANN basics.
+40) Sharding/replication in vector DBs—scale and resilience.
+41) Hybrid search with metadata filters/facets—design patterns.
+42) Evaluating embedding quality—intrinsic vs extrinsic tests.
+43) Handling new docs—incremental indexing, tombstones, re-embed.
+44) Embedding drift/retraining cadence—signals and triggers.
+45) Efficient batching for embedding generation and updates.
+46) Quantization/compression for index size and speed.
+47) Per-field embeddings and schema-aware retrieval.
+48) Detecting outliers and anomalies in vector space.
+49) Multilingual and cross-lingual retrieval—approaches.
+
+50) Connecting retriever outputs to LLM—window and budget management.
+51) Relevance filtering and deduplication before the LLM.
+52) Summarizing retrieved chunks—pros/cons and techniques.
+53) Retrieval-augmentation vs fine-tuning—when to choose which.
+54) Multi-document aggregation/synthesis—attribution and citations.
+55) Temperature/top-p in RAG—controlling style vs fidelity.
+56) Embedding-based reranking vs LLM-based reranking—trade-offs.
+57) Chunk-level vs document-level retrieval—when each works best.
+58) Incorporating tool outputs into prompts—grounded generation.
+59) Retrieve-then-reason vs reason-then-retrieve—task patterns.
+60) Multi-hop retrieval chains and self-ask/self-reflection.
+61) Evaluation-time retrieval (ETR)—what it is and why it helps.
+
+62) Preprocessing docs—cleaning, de-HTML, boilerplate removal.
+63) Sentence splitting and layout-aware chunking (PDFs, tables).
+64) Vectorizing very large corpora—throughput and cost controls.
+65) Multilingual documents—encoding and normalization.
+66) OCR + layout extraction—accuracy and post-processing.
+67) Token limits and truncation strategies—impact on answers.
+68) Embedding structured data (tables/JSON)—schema strategies.
+69) Metadata usage for filtering, ranking, and analytics.
+70) Knowledge base versioning and lineage—rollbacks and diffs.
+71) Duplicate/near-duplicate detection and deduping pipelines.
+72) Domain adaptation for embeddings—when to fine-tune.
+73) Contradictory sources and consensus strategies.
+74) PII masking/anonymization before indexing—approaches.
+75) Indexing long PDFs with images and tables—practical tips.
+
+76) RAG evaluation—offline test sets and golden Q/A pairs.
+77) Retrieval metrics—precision@k, recall@k, MRR.
+78) Response quality—BERTScore/semantic sim and human eval.
+79) BLEU/ROUGE—when (not) appropriate for RAG/CAG.
+80) Token efficiency and latency measurement—budgeting.
+81) Error analysis—retriever misses vs generator hallucinations.
+82) Multi-turn coherence and memory evaluation.
+83) Measuring groundedness and citation coverage.
+84) A/B testing prompt templates and rerankers.
+85) Business KPIs for CAG—CSAT, containment/deflection, time-to-answer.
+
+86) Serving a RAG API (FastAPI/Flask)—interfaces and schemas.
+87) Asynchronous retrieval + streaming generation—pattern.
+88) GPUs for embeddings vs CPU—cost/perf trade-offs.
+89) Batching production queries—throughput vs latency.
+90) Caching strategies—query cache, chunk cache, answer cache.
+91) Scaling vector stores—partitions, replicas, consistency.
+92) Scaling LLM serving horizontally; KV cache and batching.
+93) Streaming outputs while aggregating multiple docs—UX patterns.
+94) Serverless CAG—cold starts and workarounds.
+95) Model/index versioning and safe rollbacks.
+96) Cost budgeting for retrieval and generation at scale.
+97) Disaster recovery—backups, snapshots, reindex plans.
+
+98) Safety—hallucinations, bias, privacy in RAG/CAG.
+99) Moderation pipelines and safe prompt design/red-teaming.
+100) Retriever bias and sampling bias—mitigation.
+101) Filtering outdated knowledge—freshness policies.
+102) Rate limiting and abuse prevention for chat endpoints.
+103) Multilingual safety and cultural considerations.
+104) Managing PII in logs, memory, and analytics.
+105) Legal/compliance concerns for enterprise RAG.
+
+106) Multi-vector retrieval and field-aware routing.
+107) Cross-lingual and multi-modal (image+text) RAG.
+108) Combining embeddings with symbolic/KG retrieval.
+109) Multi-hop reasoning and self-consistency decoding.
+110) External tools/APIs in RAG (calc/search/insights).
+111) Continuous learning and index refresh—cadence and tests.
+112) Evaluating with live user interactions and feedback loops.
+
+############################################
+# Data Science
+############################################
+1) What is Data Science, and how does it differ from Analytics and ML?
+2) What is CRISP-DM, and how does the DS lifecycle map to it?
+3) Structured vs semi-structured vs unstructured data—examples.
+4) What is ETL/ELT, and when to use each?
+5) Features, labels, targets—terminology and roles.
+6) Bias–variance trade-off—practical implications.
+7) Overfitting vs underfitting—symptoms and fixes.
+8) Data leakage vs target leakage—examples and prevention.
+9) Data governance—ownership, lineage, access controls.
+10) EDA—goals, steps, and deliverables.
+11) Feature store—benefits and risks.
+12) Data lineage and provenance—why it matters.
+13) Experiment tracking and reproducibility—what to log.
+14) Establishing baselines—why and how.
+15) Proper train/validation/test splitting (iid and time-series).
+16) Class imbalance—why it happens and strategies.
+17) Concept drift vs data drift—detection and response.
+
+18) Descriptive statistics—purpose and pitfalls.
+19) Mean/median/mode, variance/std—robustness considerations.
+20) Skewness/kurtosis—interpretation in practice.
+21) Normal/Binomial/Poisson—where they occur.
+22) Central Limit Theorem—why it’s useful.
+23) Hypothesis testing—nulls, alternatives, errors.
+24) p-values—interpretation and misuse.
+25) Confidence intervals—vs prediction intervals.
+26) Type I/II errors and power analysis.
+27) z-test, t-test, chi-square—when to use which.
+28) ANOVA—assumptions and applications.
+29) Parametric vs non-parametric tests—trade-offs.
+30) Pearson vs Spearman correlation—when each is appropriate.
+31) Covariance vs correlation—differences.
+32) Bootstrapping and permutation tests—why use them.
+33) Multiple testing corrections (Bonferroni/BH).
+34) Law of Large Numbers—intuition and caveats.
+35) Expectation/variance of a random variable—basics.
+36) PDF vs PMF—differences and examples.
+37) Prior/likelihood/posterior—Bayesian basics.
+38) Stationarity in time series; ACF/PACF—uses.
+
+39) Core Python DS structures (list/tuple/dict/set)—when to use.
+40) NumPy array vs Python list—performance and memory.
+41) Broadcasting rules—how they enable vectorization.
+42) Pandas Series vs DataFrame—semantics and gotchas.
+43) Handling missing values in Pandas (rules of thumb).
+44) Efficient row filtering and column selection.
+45) GroupBy/aggregation—split–apply–combine.
+46) `loc` vs `iloc`—indexing behavior.
+47) `apply`/`map`/`assign`—when and performance considerations.
+48) Merging/joining datasets—keys and pitfalls.
+49) Reading/writing CSV, Excel, JSON—reliability tips.
+50) Vectorized ops—why they’re fast; avoid Python loops.
+51) Matplotlib vs Seaborn vs Plotly—choose for task/team.
+52) Wide vs long format; melting/pivoting.
+53) Dask/Polars vs Pandas—when to switch.
+54) Memory optimization in Pandas—downcasting and categoricals.
+55) Time series in Pandas—resample/rolling/windows.
+56) Regex for text preprocessing—common patterns.
+57) Pickle/joblib—benefits and security risks.
+58) Virtualenvs, lock files, and reproducibility.
+59) Testing DS code with pytest; fixtures for data.
+60) Type hints/static checks in DS projects.
+
+61) Missing value imputation—mean/median/model-based/MICE.
+62) Categorical encodings—one-hot/ordinal/target/hashing.
+63) Feature scaling—MinMax vs Standard vs robust transforms.
+64) Feature selection—filter/wrapper/embedded.
+65) PCA and when to apply it; interpretability of components.
+66) Multicollinearity—diagnosis (VIF) and mitigation.
+67) Outlier detection/treatment—IQR/z-score/robust methods.
+68) Text features—BoW/TF-IDF; cleaning steps.
+69) Date/time encoding—cyclical/periodic hints.
+70) Handling imbalance—resampling, weighting, thresholds.
+71) Target encoding—benefits and leakage prevention.
+72) Binning/discretization—when helpful and when harmful.
+73) Feature interactions/polynomials—why and how.
+74) ColumnTransformer and scalable preprocessing.
+75) Feature importance vs permutation importance—differences.
+76) SHAP—global vs local explanations.
+77) Power/log/Box-Cox/Yeo-Johnson transforms—when to use.
+78) Handling duplicates and near-duplicates.
+79) Basic image/audio preprocessing (HOG/MFCC overview).
+80) Detecting feature drift and setting alerts.
+
+81) Regression vs classification—selection guidance.
+82) Linear regression—assumptions and diagnostics.
+83) Regression metrics—MSE/RMSE/MAE/R².
+84) Logistic regression—log-odds and thresholds.
+85) Classification metrics—accuracy, precision, recall, F1, PR-AUC.
+86) Decision trees—splits (Gini vs entropy).
+87) Random forest—variance reduction and OOB estimates.
+88) Gradient boosting—XGBoost/LightGBM/CatBoost differences.
+89) KNN—k choice and distance metrics.
+90) SVM—margins, kernels, and scaling sensitivity.
+91) K-means—choosing k; silhouette/elbow.
+92) Hierarchical clustering—linkages and dendrograms.
+93) DBSCAN/HDBSCAN—eps/min_samples effects.
+94) Cross-validation strategies; stratification and leakage avoidance.
+95) Hyperparameter tuning—grid/random/Bayesian.
+96) Confusion matrix interpretation and threshold selection.
+97) Stacking/blending/bagging—differences and cautions.
+98) Time-series splits and walk-forward validation.
+99) Calibration—Platt/Isotonic; when it matters.
+100) Cost-sensitive learning and class weighting.
+
+101) NLP basics—tokenization, stemming, lemmatization.
+102) TF-IDF vs Bag-of-Words—when to choose which.
+103) Static vs contextual embeddings—Word2Vec/GloVe vs BERT.
+104) Text classification pipelines—baselines to transformers.
+105) NER and sequence labeling (BIO); evaluation.
+106) Question answering and extractive vs abstractive summarization.
+107) Document similarity and cosine distance.
+108) Subword tokenization (BPE/WordPiece) and OOV handling.
+109) Bias/toxicity detection—metrics and interventions.
+110) RAG for factuality—when to apply in DS apps.
+
+111) Big Data vs “big enough”—cost/benefit analysis.
+112) Hadoop (HDFS/YARN/MapReduce)—when relevant today.
+113) Spark (RDD/DataFrame/Dataset) and PySpark basics.
+114) Distributed storage and partitioning—implications for joins.
+115) Airflow for orchestration; DAG design.
+116) Kafka for streaming—consumer groups and offsets.
+
+117) SQL vs NoSQL—analytics use cases.
+118) JOINs, GROUP BY/HAVING; window functions (ROW_NUMBER/LAG).
+119) Subqueries vs CTEs; normalization vs denormalization.
+120) Indexing and query planning; very large tables strategies.
+
+121) Chart selection—mapping questions to visuals.
+122) Boxplot/histogram/scatter—when each is appropriate.
+123) Correlation heatmaps/pairplots—interpretation pitfalls.
+124) Interactive dashboards (Tableau/Power BI/Streamlit).
+125) Visualizing large data—sampling and tiles.
+126) Storytelling with data—KPI design and annotation.
+
+127) Training vs serving—gaps and handoffs.
+128) Serving models via REST (Flask/FastAPI)—contracts and versioning.
+129) Serialization options (pickle/joblib) and security.
+130) Dockerizing ML apps—image slimming and layers.
+131) CI/CD for ML—tests, gates, rollbacks.
+132) Drift monitoring—data and concept drift.
+133) Versioning datasets/models (DVC/MLflow).
+134) Scaling APIs—autoscaling, async, batching.
+135) Logging/error handling; shadow/canary/blue-green deploys.
+136) Feature stores in production ML—online/offline consistency.
+137) Offline vs online metric alignment and feedback loops.
+138) Responsible AI—fairness, privacy (DP/federation), governance.
+139) Auditing model fairness and bias—frameworks and metrics.
+140) Building end-to-end DS projects—quality, reliability, and cost.
+
+############################################
+# MLOps
+############################################
+1) What is MLOps, and why is it critical for production ML?
+2) DevOps vs MLOps—what’s shared and what’s different?
+3) Phases of the MLOps lifecycle—discover→develop→deploy→monitor.
+4) Reproducibility in ML pipelines—what to capture and how.
+5) Data drift vs concept/model drift—detection and response.
+6) Continuous Integration for ML—what to validate beyond code.
+7) Continuous Delivery for models—gates, promotion, and rollbacks.
+8) Feature stores—motivation, online/offline, point-in-time correctness.
+9) Online vs batch inference—SLOs and architecture differences.
+10) Model registries—artifacts, lineage, and approvals.
+11) ML pipelines—why DAGs, and what to standardize.
+12) Version control for code, data, features, and models.
+13) Production monitoring—data quality, perf, cost, and safety.
+14) A/B, shadow, and canary testing for models—when to use each.
+15) Retraining vs incremental/online learning—criteria and risks.
+16) MLflow—tracking, projects, models, registry—typical workflows.
+17) Kubeflow—pipelines, KServe—where it fits.
+18) Experiment tracking vs model tracking—scope and fields.
+19) Metadata management—schemas, lineage, governance.
+20) Feature dependency and lineage tracking—why it matters.
+21) CI/CD for ML vs software—test pyramid changes.
+22) Rollback strategies for models and features.
+23) Blue/green deployments for ML APIs—design details.
+24) Reproducible experiments—seeds, images, lock files.
+25) SLOs/SLA for ML endpoints—defining and enforcing.
+
+26) Data validation—contracts and schema evolution.
+27) Missing values/outliers—automated detection at scale.
+28) Production encoding/scaling—consistency with training.
+29) Data versioning—DVC/Delta Lake; snapshotting patterns.
+30) Reproducible data splits—hash-based and time-aware.
+31) Data drift detection—statistical tests and alerts.
+32) Managing very large datasets—partitioning and lakehouse patterns.
+33) Spark for distributed transforms—gotchas and checks.
+34) Feature engineering pipelines—idempotency and caching.
+35) Streaming data for online learning—ordering and watermarking.
+36) Great Expectations/Deequ—validation as code.
+37) Feature lineage visualization—tooling and communication.
+38) Schema evolution—backward/forward compatibility contracts.
+39) Missing features at inference—defaults, imputation, backfills.
+40) Data quality tests in prod—freshness, completeness, validity.
+41) Storage of intermediate datasets—formats and TTL policies.
+42) Feature metadata catalogs—ownership and discoverability.
+43) Sensitive data handling—PII/PHI and regional constraints.
+44) Integrating ETL with ML—interfaces and SLAs.
+45) Raw vs transformed versions—tracking and rollbacks.
+46) Idempotency and exactly-once semantics in preprocessing.
+47) Feature caching strategies—local/edge/in-process.
+48) Feast/Tecton integration—materialization plans.
+49) Orchestration (Airflow/Prefect/Argo)—retries and backfills.
+50) Batch + streaming (lambda/kappa) pipelines—coherency.
+
+51) Code structure for reproducible experiments—monorepo vs polyrepo.
+52) Hyperparameter tracking—schemas and dashboards.
+53) Comparing model versions—statistical and business lenses.
+54) Experiment tracking (MLflow/W&B)—minimum useful fields.
+55) Automated HPO—Optuna/Ray Tune; search spaces and budgets.
+56) Cross-validation inside pipelines—leak-proof design.
+57) Feature importance and interpretability in prod—what to ship.
+58) Class imbalance handling—weights, sampling, thresholds.
+59) Early stopping—criteria and overfitting checks.
+60) Multi-output/multi-label problems—metric logging.
+61) Metric logging—epoch vs step; online vs offline.
+62) Reproducible random seeds—sources of nondeterminism.
+63) Pre-deployment tests—goldens, contract tests, slice tests.
+64) Holdout/validation governance—true “final” tests.
+65) Versioning artifacts—models, scalers, schemas, code.
+66) Artifact storage—cloud object store patterns.
+67) Capturing dependencies—pip/conda/poetry lock strategies.
+68) Notebook-to-pipeline—linting and review workflows.
+69) Serialization—Pickle/Joblib/TorchScript/ONNX—selection criteria.
+70) CPU vs GPU training differences—determinism and throughput.
+71) Multi-framework experiments—abstractions and pitfalls.
+72) Transfer and ensemble pipelines—promotion rules.
+73) Interpretability at scale—SHAP in batch/online.
+74) Fairness metrics—selection, thresholds, and alarms.
+75) Bias detection in validation—slice discovery.
+76) Model comparison dashboards—governance and sign-off.
+77) Automated testing for ML code—unit/integration/e2e.
+78) Artifact reproducibility—checksums, manifests, SBOMs.
+79) Systematic ablation studies—templates and automation.
+80) Logging training errors with context—triage workflows.
+81) Rollback if production fails—what signals trigger it?
+82) Model lineage—code, data, parameters—end-to-end.
+83) External library pinning and supply-chain risk controls.
+84) Numerical stability tests—tolerances and fuzzing.
+85) Tests for preprocessing and training code—coverage goals.
+
+86) Serving strategies—batch/online/streaming—selection matrix.
+87) Deploying models via REST (Flask/FastAPI/Django)—contracts.
+88) gRPC deployment—perf and schema evolution.
+89) Serverless (Lambda/Functions)—cold starts and payload limits.
+90) Kubernetes serving (KServe/KFServing)—autoscaling and canaries.
+91) Cloud platforms (SageMaker/Vertex AI)—trade-offs and lock-in.
+92) Rolling updates/canary/blue-green—playbooks.
+93) Multi-version deployment—routing and compatibility.
+94) AuthN/Z for model APIs—JWT/OAuth2/OPA integration.
+95) Inference logging—PII redaction and sampling.
+96) Input validation—schema and boundary checks.
+97) Output post-processing—thresholds and business rules.
+98) Horizontal scaling and GPU inference pipelines.
+99) TorchServe/TF Serving/Triton—when to choose which.
+100) Latency monitoring—p50/p95/p99 and tail mitigation.
+101) Autoscaling knobs—HPA/KEDA and custom metrics.
+102) Rollback on perf degradation—signals and automation.
+103) Rate limiting/throttling—per key/user/tenant.
+104) Caching frequent results—Redis/Memcached patterns.
+105) API versioning—URL/header/semantic strategies.
+106) NLP/CV deployment specifics—tokenizers/pre-/post-proc parity.
+107) Batch + streaming integration—reconciling outputs.
+108) Efficient (de)serialization and model warmup.
+109) Docker best practices—slim, multi-stage, non-root, re-use layers.
+110) CI/CD for deployment—gates, smoke tests, auto-rollbacks.
+111) Helm charts and GitOps—declarative infra for ML.
+112) Usage analytics and feedback logging for retraining.
+113) Retry policies and idempotency for inference calls.
+114) Edge ML deployment—updates, observability, constraints.
+115) Secure TLS endpoints—mTLS and cert rotation.
+116) Resource monitoring (CPU/GPU/mem)—SLO implications.
+117) Feature store joins at inference time—point-in-time safety.
+118) Distributed tracing for inference (OpenTelemetry).
+119) Multi-tenant serving—quotas and isolation.
+120) Queues (Kafka/RabbitMQ/SQS) for async inference.
+121) Response validation and safety checks before returning.
+
+122) CI/CD for ML—what’s unique vs app CI/CD.
+123) Automating training pipelines—schedule, triggers, and drift.
+124) Unit tests for preprocessing—goldens and schemas.
+125) Integration tests for ML pipelines—data + code paths.
+126) Model regression tests—backward perf guarantees.
+127) Orchestration (Airflow/Prefect) for end-to-end pipelines.
+128) Env promotion (dev→staging→prod)—data and model parity.
+129) Dataset validation in CI—freshness and stats deltas.
+130) Canary testing in CI/CD—routing and metrics.
+131) Auto-rollback in CI/CD—conditions and actions.
+132) Smoke testing deployments—synthetic probes and SLAs.
+133) E2E pipeline tests—seeded data and reproducible runs.
+134) Code quality—lint/type/security checks for ML repos.
+135) Dependency/SBOM checks—supply-chain security.
+136) Auto resource allocation for jobs—GPU/CPU pools.
+137) Cloud CI/CD integration—secrets and roles.
+138) Auto experiment logging—metadata completeness.
+139) Security scans (SAST/DAST) for ML code and endpoints.
+140) Performance testing for deployed models—load/soak.
+141) Automated HPO in CI/CD—budget guards.
+142) Retraining triggers—drift/usage/business thresholds.
+143) Scheduling model retraining pipelines—cadence and SLAs.
+144) MLflow/Kubeflow pipelines—templating and reuse.
+145) Rollback triggers based on monitoring—closed loop.
+146) Version checks for datasets/models—compat matrix.
+147) Branch-based model promotion—policies and PR gates.
+148) Integrated logging/alerting—PagerDuty/Slack/Email.
+149) Trend dashboards—quality/cost/latency over time.
+150) Pre-deploy checks—security, bias, and explainability gates.
+151) Tests for inference code (unit/integration)—fixtures and fakes.
+152) Auto end-to-end retraining—safe guards and approvals.
+153) Reproducibility checks in CI/CD—hashes and manifests.
+154) Failure notifications with run context—debug speedups.
+155) Automated A/B tests in CI/CD—design and stop rules.
+
+156) Monitoring predictions—sampling, drift, slice metrics.
+157) Drift/concept drift tracking—data, labels, outcomes.
+158) Alerting for degradation—priority and routing.
+159) Latency/throughput monitoring—SLOs and budgets.
+160) Resource usage—cost and right-sizing.
+161) Input/output logging for audit and replay—privacy controls.
+162) Data quality in prod—distribution and constraint checks.
+163) Performance dashboards—SRE + data views.
+164) Prometheus/Grafana for ML—exporters and panels.
+165) Cloud monitoring (CloudWatch/Stackdriver)—who does what.
+166) User feedback capture and labeling loops.
+167) Automated drift detection and retraining triggers.
+168) Monitoring feature distributions—per slice and per tenant.
+169) Anomaly detection on outputs—thresholds and flows.
+170) Automatic retraining jobs—safety and approvals.
+171) Fairness/bias metrics in prod—alerting and remediation.
+172) Explainability validation—drift in SHAP profiles.
+173) Model version adoption—traffic split and ramp-up.
+174) Rollback based on monitoring—playbook automation.
+175) Wiring monitoring into CI/CD—gates and checks.
+176) Alert prioritization—reduce pager fatigue.
+177) Reproducibility KPIs—what to track.
+178) Monitoring multi-model pipelines—correlated alerts.
+179) Root cause analysis—data, model, infra perspectives.
+180) SLA/SLO tracking—error budgets and capacity plans.
+181) Automated anomaly notifications—channels and runbooks.
+182) Monitoring batch jobs—backlog and staleness metrics.
+183) Cold starts in serverless ML—detection and mitigations.
+184) Tracking downstream business metrics impacted by ML.
+185) Integrating monitoring with feature stores—lineage and guards.
+

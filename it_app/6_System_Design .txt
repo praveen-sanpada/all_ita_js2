@@ -1,0 +1,1039 @@
+=====================================================================
+System Design — 300+ Interview Questions & Practical Tasks
+(Code-Editor Copy/Paste Friendly Master List)
+=====================================================================
+
+============================================================
+0) How to Use
+============================================================
+- Skim Fundamentals → drill core building blocks → attempt Design Tasks.
+- For each design: clarify NFRs, estimate capacity, choose data model,
+  partitioning, caching, consistency, failure modes, observability, cost.
+
+============================================================
+1) Fundamentals & NFRs (Foundations)
+============================================================
+1) What is system design? Inputs, outputs, deliverables.
+2) Functional vs Non-functional requirements (NFRs) — examples.
+3) Availability vs Reliability vs Durability vs Resilience.
+4) Latency vs Throughput vs Tail latency (p95/p99).
+5) Scalability (vertical/horizontal) — indicators and limits.
+6) Consistency, CAP, PACELC — trade-off intuition.
+7) Read/write patterns (R/W ratios) and workload skew (Zipf).
+8) Hot keys and hotspot mitigation.
+9) SLIs/SLOs/SLAs — definitions and examples.
+10) Back-of-the-envelope capacity estimation (QPS, storage).
+11) Service boundaries and bounded contexts.
+12) Failure domains, blast radius, blast-shielding.
+13) Idempotency and exactly-once illusions.
+14) Availability math (nines) and MTBF/MTTR.
+15) Multi-region vs multi-AZ topologies.
+16) Stateful vs stateless services.
+17) Request flow diagramming and sequence diagrams.
+18) Strangler-fig pattern for migrations.
+19) Blue/green vs canary vs rolling deploys (at design time).
+20) Cost as an NFR; FinOps basics.
+
+============================================================
+2) Networking & Protocols
+============================================================
+1) OSI vs TCP/IP layers.
+2) TCP vs UDP; implications for RPC and streaming.
+3) TLS termination, mutual TLS, cert rotation.
+4) HTTP/1.1 vs HTTP/2 vs HTTP/3 (QUIC).
+5) REST vs gRPC vs GraphQL vs WebSockets vs SSE vs Long-polling.
+6) Keep-alive, connection pooling, Nagle, head-of-line blocking.
+7) NAT, SNAT, DNAT; private vs public subnets; egress controls.
+8) Load balancers: L4 vs L7; sticky sessions; health checks.
+9) Reverse proxies, API Gateways (rate-limit, auth, routing).
+10) DNS basics, TTL, health-based routing (geo, latency, weighted).
+11) Anycast vs Unicast; CDN routing basics.
+12) Backpressure and flow control across hops.
+
+============================================================
+3) Storage & Databases
+============================================================
+1) OLTP vs OLAP; normalized vs denormalized.
+2) RDBMS vs NoSQL families: key-value, document, columnar, time-series, graph.
+3) Data modeling: one-to-many, many-to-many, adjacency lists, materialized paths.
+4) Index types: B-tree, LSM, hash, composite, covering.
+5) Transactions: ACID, isolation levels, anomalies, 2PC, XA (trade-offs).
+6) Replication: sync/async; leader-follower; multi-leader; leaderless (quorums).
+7) Sharding/partitioning: hash, range, geo; rebalancing and resharding.
+8) Schemaless ≠ schemaless — schema on write vs on read.
+9) CDC (Change Data Capture) and outbox pattern.
+10) Read replicas, fan-out reads, follower reads.
+11) Materialized views and cache tables.
+12) Time-series storage patterns; retention and downsampling.
+13) Graph databases: traversal patterns, common use cases.
+14) Data warehouses, lakehouse basics (batch analytics).
+
+============================================================
+4) Caching
+============================================================
+1) Cache strategies: cache-aside, read-through, write-through, write-back.
+2) TTL, TTI, refresh-ahead, negative caching.
+3) Eviction: LRU/LFU/MFU/ARC; segmented LRU; admission control.
+4) Consistency: cache stampede, thundering herd, dogpile prevention.
+5) Versioned keys; soft/hard TTL; single-flight.
+6) Local (in-proc) vs distributed (Redis/Memcached) caching.
+7) Hot key sharding, request coalescing.
+8) CDN caching: cache hierarchy, invalidation, signed URLs/cookies.
+
+============================================================
+5) Messaging & Streaming
+============================================================
+1) Queues vs Streams — semantics and use cases.
+2) At-most-once, at-least-once, exactly-once (perception vs reality).
+3) Ordering guarantees (global vs partition), keys and partitions.
+4) Offset management, consumer groups, rebalancing.
+5) Dead-letter queues, poison messages, retries with backoff/jitter.
+6) FIFO queues vs standard queues.
+7) Event sourcing vs event-driven vs CQRS.
+8) Idempotent consumers and deduplication keys.
+9) Outbox + transactional messaging.
+10) Stream processing: windowing (tumbling/hopping/sliding), watermarking.
+11) Backpressure; bounded queues; shed load vs buffer.
+12) Saga pattern (choreography vs orchestration).
+
+============================================================
+6) Compute & Orchestration
+============================================================
+1) Stateless worker autoscaling (HPA) vs job/queue scaling.
+2) Containers vs VMs; image build hygiene; multi-stage builds.
+3) Kubernetes basics: Deployments, StatefulSets, DaemonSets, Services, Ingress.
+4) Service discovery (DNS vs mesh), sidecars, service mesh (mTLS, retries, CB).
+5) Serverless (FaaS) trade-offs: cold starts, concurrency controls.
+6) Batch vs real-time compute; cron and schedulers.
+7) Heterogeneous workloads (GPU/TPU) — placement and quotas.
+8) Multi-tenancy isolation models (soft/hard; namespace/account/cluster).
+
+============================================================
+7) Scalability & Load Balancing
+============================================================
+1) Vertical vs horizontal limits; Amdahl and Gustafson insights.
+2) Client-side vs server-side LB; EWMA/least-request/consistent hash.
+3) Global load balancing (GSLB), geo-routing, failover policies.
+4) Rate limiting algorithms: token bucket, leaky bucket, fixed/sliding window.
+5) Queue-based load leveling; bulkheads; shed vs degrade.
+6) Write amplification and fan-out/fan-in patterns.
+7) Read amplification, denormalization, precomputation.
+
+============================================================
+8) Consistency, Consensus & Clocks
+============================================================
+1) Consistency models: strong, eventual, causal, bounded staleness, read-your-writes.
+2) Quorum reads/writes; R + W > N reasoning.
+3) Leader election, fencing tokens, split-brain handling.
+4) Consensus: Raft vs Paxos (intuition), log replication, commit index.
+5) Logical clocks: Lamport, vector clocks; conflict resolution.
+6) CRDTs: counters, sets, registers; merge semantics.
+7) Distributed locks: correctness pitfalls, lease/TTL, Redlock debates.
+
+============================================================
+9) Reliability, Faults & DR
+============================================================
+1) Failure modes: gray failures, partial failures, network partitions.
+2) Retries: budgets, exponential backoff + jitter; timeout hedging.
+3) Circuit breakers, timeouts, bulkheads, rate limiters.
+4) Data durability: replication factor, cross-AZ/region, backups, PITR.
+5) DR strategies: backup/restore, pilot-light, warm standby, active/active.
+6) Read repair, hinted handoff, anti-entropy (Merkle trees).
+7) Chaos testing; game days; failure injection.
+8) Graceful degradation; feature flags and kill-switches.
+
+============================================================
+10) Security, Privacy & Compliance
+============================================================
+1) AuthN/AuthZ: OAuth2/OIDC, JWTs, opaque tokens, session stores.
+2) Service-to-service auth: mTLS, SPIFFE/SPIRE, workload identity.
+3) Secrets management: KMS/HSM, envelope encryption, rotation.
+4) Data at rest/in transit encryption; key hierarchies.
+5) Multi-tenant isolation; data residency; GDPR/CCPA basics.
+6) WAF, bot protection, DDoS mitigation (edge vs origin).
+7) Abuse prevention: resource quotas, egress rules, sandboxing.
+8) Audit logging, tamper-evident logs.
+
+============================================================
+11) Observability & SRE
+============================================================
+1) Logging: structured logs, correlation/trace IDs.
+2) Metrics: RED/USE/Golden Signals; histograms; percentiles.
+3) Tracing: spans, baggage, sampling strategies.
+4) Alerting: SLO-based multi-window/multi-burn-rate alerts.
+5) Capacity planning; error budgets; toil reduction.
+6) On-call runbooks; incident response; postmortems.
+7) Black-box vs white-box monitoring; synthetic checks.
+8) Profiling and performance debugging in prod.
+
+============================================================
+12) Search, Analytics & ML Systems (High-Level)
+============================================================
+1) Inverted index, TF-IDF, BM25; forward index; doc stores.
+2) Index sharding/replicas; segment merges; refresh vs commit.
+3) Query features: filters vs queries; caching; aggregations.
+4) Analytics: batch (Spark/MapReduce) vs streaming (Flink/Kafka Streams).
+5) Data lake/warehouse ingestion; schema evolution; governance.
+6) Feature stores; model serving; canary and shadow deployments.
+7) A/B testing, experiment assignment, guardrails metrics.
+
+============================================================
+13) API Design & Integration Patterns
+============================================================
+1) Resource modeling; versioning (URI, header), deprecation.
+2) Pagination: offset vs cursor; consistency implications.
+3) Id generation: UUID vs ULID vs Snowflake; monotonicity.
+4) Webhooks design: retries, signatures, idempotency keys.
+5) Outbox + CDC for reliable integration.
+6) Anti-corruption layer between services.
+7) GraphQL gateways; BFF (backend-for-frontend) pattern.
+
+============================================================
+14) Architecture Styles
+============================================================
+1) Monolith (modular) vs microservices vs macroservices.
+2) Event-driven (pub/sub), CQRS + event sourcing.
+3) SOA vs microservices; service mesh considerations.
+4) Serverless architectures; orchestration vs choreography.
+5) Hexagonal/Clean architecture; ports & adapters.
+6) Edge computing, offline-first, sync/merge.
+
+============================================================
+15) Geo & Edge
+============================================================
+1) Multi-region active/active vs active/passive.
+2) Data locality and geo-partitioning; complying with residency.
+3) Conflict resolution across regions; per-region leaders.
+4) Edge compute (CDN functions), request normalization.
+5) Clock skew handling across regions.
+
+============================================================
+16) Capacity Estimation & Performance Math
+============================================================
+1) QPS/throughput, concurrency, Little’s Law (L = λW).
+2) Storage growth projections (hot/warm/cold tiers).
+3) Bandwidth vs latency product; payload sizing; compression.
+4) Fan-out costs; cache hit-ratio targets; effective latency.
+5) Partition sizing; RF (replication factor) cost vs availability.
+6) Cost modeling per request; egress costs; storage IOPS.
+
+============================================================
+17) Building Blocks & Patterns (Grab-Bag)
+============================================================
+1) Consistent hashing rings and virtual nodes.
+2) Geohash/quadkeys; R-tree; H3 for geo partitioning.
+3) Bloom filter, Cuckoo filter, HyperLogLog, Count-Min Sketch.
+4) Leaderboard/time-series (sorted sets; LSM trees).
+5) Job queues and schedulers (delayed tasks, cron topics).
+6) Priority queues, dead-letter/parking lots.
+7) Rate limiter (token bucket) with distributed state.
+8) Sticky sessions alternatives (token + cache lookup).
+9) API idempotency keys and replay protection.
+10) Large file upload (multipart, resumable, signed URLs).
+11) Media pipeline: transcode, thumbnails, CDN variants.
+12) Notification fan-out (email/SMS/push) with preferences.
+13) Search suggest/autocomplete (prefix indexes, tries).
+
+============================================================
+18) End-to-End Design Exercises (Core)
+============================================================
+(For each: state NFRs, estimate capacity, model data, choose storage,
+consistency, partitioning, caching, messaging, failure modes,
+observability, rollout plan, cost.)
+1) URL shortener (custom aliases, analytics, abuse control).
+2) Pastebin / Gist service (TTL, privacy, hot key mitigation).
+3) Rate limiter (global + per-tenant; sliding window).
+4) News feed / timeline (pull vs push, fan-out/fan-in).
+5) Chat system (1:1, group, typing, presence, offline).
+6) Notification service (multichannel, retries, templates).
+7) File storage (uploads, virus scan, metadata, CDN).
+8) Image/Video sharing (transcode pipeline, adaptive bitrate).
+9) Realtime collaboration doc (OT/CRDTs, presence, history).
+10) Ride-sharing (matching, ETA, surge, maps).
+11) Food delivery (cart, batching, courier assignment).
+12) E-commerce (catalog, search, cart, checkout, inventory).
+13) Payment gateway (idempotency, ledger, webhooks).
+14) Ad serving (targeting, pacing, frequency capping).
+15) Search engine (crawl, index, rank; query latency targets).
+16) Map tiles & geospatial queries (tiling, caching, routing).
+17) IoT telemetry ingestion (millions devices, time-series).
+18) Metrics platform (cardinality, rollups, alerts).
+19) Logging pipeline (ingest, parse, index, retention tiers).
+20) Email service (deliverability, feedback loops, DKIM/SPF/DMARC).
+21) Feature flag service (low-latency eval, targeting).
+22) A/B testing platform (assignment, exposure logging).
+23) Short video feed (precompute vs on-demand ranking).
+24) Streaming service like YouTube/Netflix (catalog, CDN, ABR).
+25) Ticket booking (inventory locking, oversell prevention).
+26) Calendar system (recurrence rules, shared calendars).
+27) Paste detection/anti-spam (rate, heuristics, ML hooks).
+28) Leaderboard (time-bounded, anti-cheat).
+29) Gaming backend (matchmaking, lobbies, state sync).
+30) CDN design (edge nodes, invalidation, TLS).
+31) Multi-tenant SaaS (isolation, noisy neighbor controls).
+32) Secret manager (KMS, HSM envelopes, audit).
+33) Workflow engine (sagas, retries, compensation).
+34) Document search with facets/agg (indexing pipeline).
+35) CSV import service (schema inference, preview, batch).
+36) Data lake ingestion (batch + streaming; governance).
+37) Real-time bidding (low-latency, budget pacing).
+38) Social graph (mutuals, recommendations, privacy).
+39) Map routing (contraction hierarchies/ALT idea).
+40) Distributed lock service (leases, fencing).
+
+============================================================
+19) Practical Labs & “Implement X” Tasks
+============================================================
+1) Implement consistent hashing with virtual nodes.
+2) Implement token-bucket rate limiter (single-node → distributed).
+3) Design id generator (Snowflake-like with clock skew handling).
+4) Build a cache-aside library with single-flight + jitter.
+5) Implement outbox + CDC (dual-write elimination).
+6) Implement saga orchestration with retry/backoff and compensation.
+7) Build a resilient HTTP client (timeouts, retries, CB, jitter).
+8) Implement rolling window metrics (histogram + percentiles).
+9) Build feature flag evaluator (rules + bucketing + cache).
+10) Implement distributed cron (leader election, leases).
+11) Implement write-ahead log (append, fsync, replay).
+12) Implement a simple LSM KV (memtable, SSTable, compaction).
+13) Implement log-structured time-series storage with retention.
+14) Build a DLQ processor with poison pill quarantine.
+15) Implement cursor-based pagination API with consistency hints.
+16) Implement read-through cache with soft TTL and background refresh.
+17) Implement geospatial proximity queries with geohash rings.
+18) Implement multi-region failover runbook + health gates.
+19) Implement request tracing (trace/span IDs via headers).
+20) Implement a small inverted index with BM25-lite scoring.
+
+============================================================
+20) Estimation Drills (Back-of-Envelope)
+============================================================
+1) Given DAU/MAU and avg sessions, estimate peak QPS.
+2) Size cold storage for 1 year of logs (given EPS/avg bytes).
+3) CDN hit ratio impact on origin traffic and cost.
+4) Compute shards needed for hot key < X RPS per shard.
+5) Replica count to achieve 99.99% availability (independent).
+6) Kafka partitions for target consumer parallelism and retention.
+7) Cache memory for 95% hit ratio given object sizes and Zipf α.
+8) Network egress cost for video streaming workload.
+9) p99 latency budget breakdown per hop.
+10) Sizing for TSDB with cardinality growth.
+
+============================================================
+21) Checklists (Answer Frameworks)
+============================================================
+REQUEST CLARIFICATION
+- Use cases, users, SLA/SLO, traffic mix, geo, data retention, privacy.
+
+CAPACITY & WORKLOAD
+- QPS, peak factor, payload sizes, storage growth, RW ratio, hot keys.
+
+DATA MODEL & STORAGE
+- Entities/relationships, indexes, queries, transactions, partitioning, replication.
+
+ARCHITECTURE & FLOWS
+- APIs, gateways, LB, services, caches, DBs, queues/streams, batch/real-time.
+
+CONSISTENCY & RELIABILITY
+- Consistency model, idempotency, retries, CB, DLQ, DR strategy.
+
+PERF & COST
+- Latency budget, caching, precompute, CDN, cost model, optimization levers.
+
+SECURITY & COMPLIANCE
+- AuthN/Z, secrets, encryption, audit, tenancy, data residency.
+
+OBSERVABILITY & OPERATIONS
+- Logs/metrics/traces, dashboards, SLOs, alerting, on-call, runbooks.
+
+ROLL-OUT & EVOLUTION
+- Migrations, feature flags, canary/blue-green, kill-switches, roadmap.
+
+============================================================
+22) Glossary (Rapid Recall)
+============================================================
+- CAP, PACELC, SLO/SLI/SLA, RF, TTL, DLQ, CDC, WAL, LSM, CRDT, mTLS,
+  CQRS, ES (event sourcing), HLL, H3, GSLB, OT/CRDT, CB (circuit breaker).
+
+=====================================================================
+END — Want this as a printable PDF/OneNote/CSV checklist, or with
+filled sample designs (e.g., URL shortener, news feed)? Say the word.
+=====================================================================
+
+=====================================================================
+Project & Architecture — 250+ Interview Questions & Practical Prompts
+(Code-Editor Copy/Paste Friendly Master List)
+=====================================================================
+
+============================================================
+0) How to Use
+============================================================
+- Pick a recent project → answer with specifics (metrics, diagrams, ADRs).
+- For each question: state problem → constraints → options → trade-offs → result → lessons.
+
+============================================================
+1) Project Context & Outcomes
+============================================================
+1) What business problem did the project solve and why now?
+2) Who were the primary users and success metrics (KPIs/OKRs)?
+3) What were the explicit constraints (time, budget, team, tech, compliance)?
+4) What alternatives were considered (build vs buy, do-nothing)?
+5) What was in-scope vs out-of-scope and why?
+6) What did “done” mean? Definition of Done, acceptance criteria.
+7) What were your personal responsibilities and decision authority?
+8) What risks were identified at kickoff and how were they mitigated?
+9) What measurable outcomes did you achieve (latency, cost, uptime, NPS)?
+10) What would you change if you restarted the project today?
+
+============================================================
+2) Stakeholders, Requirements & NFRs
+============================================================
+1) How did you gather and validate requirements (docs, workshops, shadowing)?
+2) Functional vs Non-Functional Requirements (NFRs) — which dominated?
+3) What were target SLOs: availability, latency p95/p99, throughput?
+4) What data retention, residency, or privacy constraints applied?
+5) What usability/accessibility targets (A11y/WCAG) were set?
+6) What peak traffic assumptions and seasonal patterns were modeled?
+7) What are the error budgets and how do they affect release velocity?
+8) How were conflicting stakeholder needs reconciled?
+9) How were requirement changes handled (scope control, change board)?
+10) Which NFR trade-offs did you accept (CAP/PACELC, cost vs perf)?
+
+============================================================
+3) Domain Modeling & Data Design
+============================================================
+1) What are the core entities/aggregates and their invariants?
+2) One-to-many/many-to-many: how did you model them?
+3) Which fields required global uniqueness or monotonic IDs?
+4) How did you enforce referential integrity across services?
+5) What queries needed secondary indexes or search?
+6) Which data is hot/warm/cold and how is it tiered?
+7) How did you handle schema evolution and backward compatibility?
+8) How did you model time (created_at, event time, logical clocks)?
+9) How did you model soft deletes, versioning, audit trails?
+10) How did you design for multi-tenancy (pooled vs siloed vs hybrid)?
+11) How were PII/PHI fields isolated and encrypted?
+
+============================================================
+4) Architecture & Patterns
+============================================================
+1) Why monolith vs microservices vs modular monolith?
+2) Which integration style: REST, gRPC, GraphQL, events, or hybrid?
+3) Where did you apply CQRS or event sourcing? Why/why not?
+4) What boundary context seams were defined (DDD)?
+5) Which cross-cutting concerns were centralized (authz, logging, rate-limits)?
+6) Where were caches placed (client/edge/app/DB) and strategies used?
+7) What resiliency patterns (circuit breaker, bulkhead, retries) were adopted?
+8) Where did you use asynchronous workflows (queues/streams, sagas)?
+9) How did you plan for progressive migration (strangler fig) if replacing legacy?
+10) What were the key architectural risks and how did you de-risk them?
+
+============================================================
+5) Service Decomposition & Boundaries
+============================================================
+1) What was the service decomposition heuristic (team ownership, domain cohesion)?
+2) How did you prevent chatty services and N+1 calls?
+3) How were interfaces versioned and rolled out (backward/forward compatibility)?
+4) How did you enforce idempotency across boundaries?
+5) What was the data ownership model (source of truth)?
+6) How were synchronous vs asynchronous calls chosen?
+7) How did you test contracts (PACT/consumer-driven contracts)?
+8) How did you handle cross-service transactions (saga/orchestration)?
+
+============================================================
+6) Storage & Persistence
+============================================================
+1) Why RDBMS vs NoSQL (KV, document, columnar, graph, time-series)?
+2) Which isolation level and why (read phenomena tolerated)?
+3) Partitioning strategy (range/hash/geo); resharding plan?
+4) Replication mode (sync/async); read replicas and follower reads?
+5) Index design and anti-patterns avoided (write amplification, hot partitions)?
+6) How did you handle big queries (materialized views, precompute, OLAP)?
+7) Backup, PITR, and disaster recovery RPO/RTO goals?
+8) How were migrations executed with zero downtime?
+
+============================================================
+7) APIs & Integration
+============================================================
+1) API resource modeling; pagination (offset vs cursor) choices?
+2) How did you handle partial failures and timeouts at API boundaries?
+3) Authentication (OAuth2/OIDC, API keys) and authorization (RBAC/ABAC)?
+4) Idempotency keys, deduplication, and exactly-once illusions?
+5) Webhooks: retries, signatures, replay protection?
+6) GraphQL: N+1 mitigation, caching, schema evolution?
+7) Binary vs JSON payloads; compression and content negotiation?
+8) Rate limiting & quotas (per-tenant, per-IP, per-token)?
+
+============================================================
+8) Caching & Performance
+============================================================
+1) Cache-aside vs read-through vs write-through/back — where used?
+2) Hot key detection/mitigation and stampede prevention (single-flight)?
+3) TTL/TTI strategy; negative caching; soft vs hard expiry?
+4) CDN configuration (cache keys, signed URLs, invalidation)?
+5) Client-side performance budgets; prefetching; HTTP/2 push/HTTP/3?
+6) Performance testing (load, soak, stress, chaos) and findings?
+7) Latency budgets per hop; p95/p99 targets and regressions?
+8) Throughput tuning (connection pools, batching, vectorized I/O)?
+
+============================================================
+9) Messaging, Events & Streaming
+============================================================
+1) Why queue vs stream; semantics (at-most/least/exactly-once)?
+2) Partitioning key choices; ordering guarantees; rebalancing impacts?
+3) DLQ policies; poison pill handling; retry backoff + jitter?
+4) Outbox pattern or CDC to avoid dual-writes?
+5) Windowed aggregations, watermarking, late events handling?
+6) Consumer idempotency and dedupe strategies?
+7) Schema registry and evolution for events?
+8) Backpressure management end-to-end?
+
+============================================================
+10) Reliability, Availability & DR
+============================================================
+1) Availability target (nines) and architecture to achieve it?
+2) Single points of failure and mitigations?
+3) Multi-AZ vs multi-region — failover plan and data topology?
+4) Health checks (liveness/readiness/startup) and traffic gating?
+5) Graceful degradation/feature flags during incidents?
+6) Consistency during region failover; conflict resolution?
+7) Chaos experiments run and outcomes?
+8) Incident postmortem example and resulting action items?
+
+============================================================
+11) Security & Privacy
+============================================================
+1) Threat model: assets, actors, attack surfaces?
+2) Secrets management (KMS/HSM, rotation, envelope encryption)?
+3) Data-in-transit and at-rest encryption; key hierarchies?
+4) Token design (JWT vs opaque); session lifetimes and revocation?
+5) Multi-tenant isolation strategy; noisy neighbor controls?
+6) Input validation, output encoding, and WAF rules?
+7) Audit logging and tamper-evidence; who can see what?
+8) Compliance constraints (GDPR/CCPA/HIPAA/PCI) and controls?
+
+============================================================
+12) DevOps, CI/CD & Infrastructure
+============================================================
+1) IaC tools and patterns (Terraform/CloudFormation/Ansible)?
+2) CI/CD pipeline stages (lint, unit, build, scan, test, deploy)?
+3) Promotion model (dev→staging→prod), approvals, and gates?
+4) Blue/green vs canary vs rolling — when used and why?
+5) Secrets in CI (vault, OIDC); SBOM and supply-chain security?
+6) Container build hygiene (multi-stage, slim, non-root, distroless)?
+7) Environment parity; configuration via env/flags?
+8) Disaster drills and restore tests automated?
+
+============================================================
+13) Observability & Operations
+============================================================
+1) What logs/metrics/traces were collected (golden signals)?
+2) Tracing strategy (sampling, baggage, correlation IDs)?
+3) Alerting philosophy (SLO-based, burn-rate, MTTA/MTTR targets)?
+4) Dashboards and runbooks — examples used by on-call?
+5) Cost and performance observability (cardinality control)?
+6) How were noisy alerts tuned (multi-window, multi-burn)?
+7) Black-box vs white-box checks; synthetic tests?
+8) On-call rotation, escalation, and handover playbooks?
+
+============================================================
+14) Cloud & Cost (FinOps)
+============================================================
+1) Major cost drivers (compute, egress, storage, licenses)?
+2) Right-sizing & autoscaling; spot vs reserved vs on-demand?
+3) Data egress minimization and CDN offload strategy?
+4) Cost guardrails (budgets, alerts, anomaly detection)?
+5) Multi-account/landing zone strategy?
+6) Per-tenant cost allocation and showback/chargeback?
+7) Caching vs compute vs storage trade-offs (cost/perf)?
+8) Vendor lock-in considerations and exit plan?
+
+============================================================
+15) Frontend & Mobile Architecture (if applicable)
+============================================================
+1) SPA vs MPA vs Islands; SSR/SSG/CSR and hydration choices?
+2) State management (Redux, RTK Query, Zustand, SWR) rationale?
+3) API BFF layer; schema stitching; offline support?
+4) Performance budgets (TTI, LCP, CLS) and optimizations?
+5) Design system and accessibility conformance?
+6) Feature flags and remote config; A/B experiments?
+7) Error handling and telemetry (RUM, session replay)?
+8) Mobile sync, background tasks, push/pull strategies?
+
+============================================================
+16) Data/Analytics/ML Architecture
+============================================================
+1) OLTP→ETL/ELT→Warehouse/Lake: ingestion and CDC strategy?
+2) Batch vs streaming pipelines; exactly-once claims audited?
+3) Data quality checks, lineage, catalog, and governance?
+4) Feature store; model versioning; online/offline skew control?
+5) Model serving: real-time vs batch; canary/shadow eval?
+6) Feedback loops and concept drift monitoring?
+7) Privacy for analytics (Pseudonymization, DP, k-anonymity)?
+8) Cost control for analytics queries (quotas, resource pools)?
+
+============================================================
+17) Migration & Legacy Modernization
+============================================================
+1) Why migrate; measurable goals and risks?
+2) Cut-over strategy (big bang vs incremental strangler)?
+3) Data migration plan (dual-write, backfill, verification)?
+4) Compatibility shims and API gateways for legacy clients?
+5) Rollback plan if migration fails?
+6) Stakeholder communication and freeze windows?
+7) Operational readiness review checklists?
+8) Sunset plan and post-cutover hardening?
+
+============================================================
+18) Testing & Quality Strategy
+============================================================
+1) Test pyramid: unit, contract, integration, e2e — coverage targets?
+2) Deterministic tests: test data mgmt, ephemeral envs, mocks vs fakes?
+3) Contract testing between services (consumer-driven)?
+4) Performance tests (load/soak/stress), chaos tests, game days?
+5) Security tests (SAST/DAST/IAST), dependency scanning, SBOM?
+6) Feature toggles and dark launches for risk reduction?
+7) Data migration verification tests?
+8) Non-functional testing for a11y, i18n, mobile, devices?
+
+============================================================
+19) Release & Change Management
+============================================================
+1) Versioning strategy (semver; DB/API contracts)?
+2) Deployment windows and freeze policies?
+3) Rollout plans (phased, percentage, regions) and kill switches?
+4) Canary analysis and automated rollback triggers?
+5) Post-release monitoring and bake time?
+6) Feature flag lifecycle (create, expire, cleanup)?
+7) Release notes and communication to stakeholders?
+8) Compliance sign-offs and audit trails?
+
+============================================================
+20) Incident Response & Resilience
+============================================================
+1) Recent major incident — timeline, impact, root cause?
+2) Mitigation steps and long-term remediations?
+3) Blameless postmortem culture — example action items closed?
+4) Runbooks, automation, and guardrails added post-incident?
+5) Customer communication templates and SLAs?
+6) Capacity safety margins and overload behaviors (shed vs degrade)?
+7) Dependency risk register and failure injection points?
+8) Recovery drills cadence and metrics?
+
+============================================================
+21) Team, Process & Governance
+============================================================
+1) Team topology (stream-aligned, platform, enabling) and ownership?
+2) Decision-making framework (ADRs, RFCs) — sample link?
+3) Cadence (Scrum/Kanban/hybrid) and planning accuracy?
+4) Cross-team API governance and design reviews?
+5) Definition of Ready/Done; quality gates?
+6) New-hire onboarding, knowledge base, and buddy system?
+7) Vendor selection criteria and bake-offs?
+8) Architecture guilds/chapters and tech radar?
+
+============================================================
+22) Trade-offs & Decision Records (ADRs)
+============================================================
+1) Show an ADR with context, options, decision, consequences.
+2) A decision you reversed — why and how handled?
+3) A “good enough” decision under time pressure — outcome?
+4) Tech debt consciously taken — plan to pay down?
+5) Long-term bets vs quick wins — portfolio balance?
+6) Evidence used (benchmarks, prototypes, experiments)?
+7) Risk you accepted and guardrails added?
+8) How you socialized decisions (docs, talks, diagrams)?
+
+============================================================
+23) Estimation & Capacity Planning
+============================================================
+1) Peak QPS and concurrency — how estimated (Little’s Law)?
+2) Storage growth — hot/warm/cold tiers, retention policies?
+3) Partition/replica counts; rebalancing strategy?
+4) Cache size for target hit ratio; stampede risks?
+5) Kafka partitions for consumer parallelism and retention?
+6) Egress cost modeling; CDN offload ROI?
+7) p99 latency budget across hops — allocation?
+8) Auto-scaling thresholds and cooldowns?
+
+============================================================
+24) Practical Whiteboard / Kata Prompts
+============================================================
+1) Design a rate limiter (global + per-tenant) with Redis/Kafka.
+2) Design a URL shortener with custom aliases and analytics.
+3) Design a notification service (email/SMS/push) with retries & templates.
+4) Design a real-time chat (1:1 & groups) with presence and typing indicators.
+5) Design an image pipeline (upload, virus scan, resize, CDN).
+6) Design an order checkout (inventory locking, idempotency, payment webhooks).
+7) Design feature flags service (targeting, bucketing, low-latency eval).
+8) Design a metrics pipeline (ingest → TSDB → dashboards, high cardinality).
+9) Design multi-region active/active for a read-heavy product.
+10) Design a search service (indexing pipeline + query features + ranking).
+
+============================================================
+25) Postmortems & Lessons Learned
+============================================================
+1) Show a postmortem: trigger, detection, impact, RCA (5-Whys), actions.
+2) What leading indicators would have prevented it?
+3) Which dashboards/alerts were missing or noisy?
+4) Which dependencies amplified the blast radius?
+5) What runbook gaps existed; what automation was added?
+6) How did you communicate with customers and execs?
+7) What did you simplify or delete afterwards?
+8) What cultural/process change resulted?
+
+============================================================
+26) Anti-Patterns & Smell Detection
+============================================================
+1) Integration database shared by many services.
+2) Chatty RPC chains and distributed N+1 queries.
+3) Dual-writes without outbox/CDC.
+4) Event streams without schemas or versioning.
+5) Hot partitions due to skewed keys.
+6) Global transactions for everything (2PC everywhere).
+7) Coupling on internal IDs or formats across teams.
+8) One giant “utility” service with no clear domain.
+9) Over-indexing causing write amplification.
+10) Overuse of microservices without team/service alignment.
+11) Feature flags that never expire; dead code paths.
+12) Infra drift due to manual changes; no IaC.
+13) Secret sprawl in repos and CI logs.
+14) Alert fatigue; no SLOs; paging on non-actionable noise.
+15) Single environment for all testing → flaky releases.
+
+=====================================================================
+Want a printable PDF/CSV, or a condensed 1-page “Architecture Interview Cheat Sheet”?
+I can generate it in the same format with sections you pick.
+=====================================================================
+
+=====================================================================
+Security — 275+ Interview Questions & Practical Exercises
+(Code-Editor Copy/Paste Friendly Master List)
+=====================================================================
+
+============================================================
+0) How to Use (Answer Structure)
+============================================================
+- Context → Threat model → Controls → Evidence (metrics/logs) → Gaps → Next steps.
+- Reference frameworks when relevant (NIST CSF/800-53, ISO 27001, CIS, OWASP, MITRE ATT&CK).
+
+============================================================
+1) Foundations, Governance & Risk
+============================================================
+1) Cybersecurity vs Information Security vs Privacy — differences and overlap.
+2) CIA triad and how “Safety/Resilience” extend it (SRE, SLOs).
+3) Security control types: preventive, detective, corrective, compensating.
+4) NIST CSF functions and how you’d map controls to them.
+5) ISO/IEC 27001: scope, SoA, risk treatment plan, internal audit cadence.
+6) Risk = Likelihood × Impact — qualitative vs quantitative (FAIR).
+7) Threat vs vulnerability vs risk vs exposure — examples.
+8) Risk acceptance vs avoidance vs mitigation vs transfer (insurance).
+9) Defense in depth vs zero trust — complementary or competing?
+10) Security policies, standards, procedures, guidelines — hierarchy and authorship.
+11) KRIs/KPIs for a security program; define leading vs lagging indicators.
+12) Vendor risk management (SIG/Lite, SOC 2, CAIQ, DPAs, sub-processors).
+13) Change management and CAB: security’s role.
+14) Secure exception management: time-boxed approvals + compensating controls.
+15) Asset inventory and CMDB accuracy approaches (agent, network, cloud APIs).
+16) Data classification schema (Public/Int/Confidential/Restricted) and handling.
+17) BCP/DR vs IR: differences, overlaps, test cadence.
+18) Insider threat program basics (need-to-know, UEBA).
+19) Security awareness program — how to measure behavior change.
+20) Laws that affect security posture (SOX, GLBA, HIPAA, PCI DSS, GDPR/CCPA).
+
+============================================================
+2) Networking & Perimeter Security
+============================================================
+1) TCP vs UDP; common attacks & mitigations (SYN flood, amplification).
+2) TLS handshake (1.2 vs 1.3), PFS, cipher suites, HSTS, OCSP stapling.
+3) DNS security: DNSSEC, DNS over HTTPS/TLS; common attacks (cache poisoning).
+4) Firewalls: stateless vs stateful vs next-gen; rule review hygiene.
+5) Segmentation/micro-segmentation (VLANs, SDN, security groups).
+6) NAT vs PAT; when they help security and when they don’t.
+7) DMZ patterns for public-facing services; jump/bastion hosts.
+8) Proxies: forward, reverse, WAF, API gateways and typical policies.
+9) IPS/IDS (network/host) — detection methods and tuning.
+10) DDoS categories (volumetric, protocol, application) and layered defenses.
+11) Remote access: IPsec vs SSL VPN, device posture checks, ZTNA.
+12) Network telemetry (NetFlow/IPFIX, span, PCAP) and retention strategy.
+13) Egress controls and data exfil prevention at network boundary.
+14) Email security stack (SPF/DKIM/DMARC, gateways, BEC defenses).
+15) Wi-Fi security (WPA2/3-Enterprise, 802.1X, rogue AP detection).
+
+============================================================
+3) Identity, Authentication & Authorization
+============================================================
+1) IAM pillars: Identification, Authentication, Authorization, Auditing.
+2) SSO vs federation: SAML 2.0, OpenID Connect; IdP vs SP roles.
+3) OAuth2 flows (Auth Code w/ PKCE, Client Credentials, Device Code).
+4) MFA factors; phishing-resistant MFA (FIDO2/WebAuthn).
+5) RBAC vs ABAC vs ReBAC; policy engines (OPA) and attribute stores.
+6) Password policies: hashing (bcrypt/argon2), pepper, rotation philosophy.
+7) Service accounts vs workload identities; key rotation.
+8) Privileged Access Mgmt (PAM), JIT elevation, session recording.
+9) SCIM for lifecycle; joiner/mover/leaver automation.
+10) Least privilege reviews; access recertification and SoD.
+
+============================================================
+4) Application Security & SDLC
+============================================================
+1) Shift-left vs shift-everywhere; secure SDLC checkpoints.
+2) Threat modeling (STRIDE/LINDDUN) and misuse/abuse cases.
+3) SAST, SCA, IAST, DAST — strengths, gaps, false-positive handling.
+4) Dependency risk: SBOM (CycloneDX, SPDX), provenance (SLSA), signature (Sigstore).
+5) Secrets management: .env anti-pattern, vaults, KMS, envelope encryption.
+6) Secure code review checklist (authz checks, input validation, logging).
+7) RCE/Command injection, SSRF, deserialization — defenses.
+8) File upload handling: type sniffing, AV scan, media sandboxing, signed URLs.
+9) Rate limiting, resource quotas, DoS guards (algorithmic complexity).
+10) Business logic abuse detection and mitigations.
+11) Secure logging (PII minimization, tamper evidence, correlation IDs).
+12) Feature flags and security impact (bypass surfaces).
+13) Client-side security: CSP, Trusted Types, Subresource Integrity.
+14) Safe error handling & UX for security failures.
+
+============================================================
+5) Web & API Security (OWASP)
+============================================================
+1) OWASP Top 10 (web) and API Security Top 10 — explain with examples.
+2) Injection prevention: parameterized queries, ORMs, escaping, allowlists.
+3) XSS types; CSP levels; sanitization vs templating best practices.
+4) CSRF defenses: same-site cookies, double submit, token rotation.
+5) Session management: secure/httponly/samesite/rotation/idle and absolute timeouts.
+6) JWT vs opaque tokens; signature, kid header pitfalls; token revocation.
+7) API auth: OAuth2 scopes, PATs, MTLS, HMAC signatures.
+8) Broken Object Level Authorization (BOLA) and IDOR prevention patterns.
+9) Pagination & enumeration guards (randomized IDs, cursor tokens).
+10) Webhooks: signing (HMAC), replay protection, idempotency keys.
+11) GraphQL security: depth/complexity limits, allowlist, persisted queries.
+12) Rate-limit tiers per client/tenant; backoff + jitter behavior.
+
+============================================================
+6) Mobile, Desktop & Client Security
+============================================================
+1) iOS vs Android security models (codesigning, sandbox, keychain/keystore).
+2) Rooting/jailbreak detection & risk-based controls.
+3) Secure local storage (no secrets in prefs/AsyncStorage).
+4) Certificate pinning pros/cons and update strategies.
+5) Reverse engineering basics (Frida, objection, IDA/Ghidra) and defenses.
+6) Electron/PWA hardening (context isolation, CSP, IPC validation).
+7) Mobile app attestation (DeviceCheck/Play Integrity).
+
+============================================================
+7) Cloud Security (AWS/Azure/GCP)
+============================================================
+1) Shared responsibility clarity per service model.
+2) Multi-account/landing zone design; SCPs/guardrails.
+3) IAM hardening (roles vs users, boundary policies, condition keys).
+4) Network: VPC/VNet, SG/NSG, NACLs, PrivateLink/Endpoints.
+5) Data: KMS/CMK design, envelope encryption, key rotation & access.
+6) Storage hardening (S3/Azure Blob/GCS): block public access, object lock.
+7) Compute: IMDSv2, instance profiles, patching/SSM, runtime controls.
+8) Serverless: least privilege, event policy abuse, payload validation.
+9) Logging: CloudTrail/Activity Logs/Audit Logs; retention & integrity.
+10) Posture mgmt (Security Hub/Defender/SSC), baseline (CIS) and drift.
+11) Cross-region DR and secret replication considerations.
+12) Cost vs security trade-offs (egress, inspection, private paths).
+
+============================================================
+8) Containers & Kubernetes Security
+============================================================
+1) Image supply chain: base images, multi-stage builds, SBOMs, signing.
+2) Runtime: non-root, read-only FS, seccomp, AppArmor, capabilities drop.
+3) Registry controls: scanning, admission policies, content trust.
+4) Kubernetes RBAC, namespaces, network policies, PodSecurity admission.
+5) Secrets in K8s: KMS integration, external secrets operators.
+6) Ingress security, mTLS in service mesh, JWT validation at gateway.
+7) Multi-tenancy strategies and noisy neighbor isolation.
+8) Node hardening and kubelet protection.
+9) CIS benchmarks and conformance tests.
+
+============================================================
+9) Data Protection & Cryptography
+============================================================
+1) Symmetric vs asymmetric crypto; use cases.
+2) AES modes (GCM/CTR/CBC) — IV/nonce requirements.
+3) RSA/ECC basics; Ed25519 vs ECDSA trade-offs.
+4) Hashing vs MAC vs signatures; HMAC vs CMAC.
+5) Key management lifecycle: generation, rotation, escrow, destruction.
+6) Envelope encryption and DEK/KEK separation.
+7) At-rest encryption patterns (DB TDE vs app-level field encryption).
+8) Tokenization vs encryption; format-preserving encryption.
+9) TLS pitfalls (cert validation, hostname, ALPN).
+10) Password storage: salts, peppers, memory-hard KDFs.
+11) Post-quantum crypto awareness (NIST selections) and crypto-agility.
+
+============================================================
+10) Threat Modeling & Attack Surface
+============================================================
+1) STRIDE on a sample architecture; rate top threats.
+2) Trust boundaries; dataflow diagrams; attack trees.
+3) Supply-chain threats (build, deps, CI/CD, 3rd-party scripts).
+4) Insider abuse scenarios; segmentation & logging to detect.
+5) Abuse cases for business logic (coupon abuse, scraping).
+6) External dependencies & SPOF; fallback/degradation plans.
+7) Kill chain/ATT&CK mapping to detections.
+
+============================================================
+11) Detection Engineering & SIEM
+============================================================
+1) Telemetry strategy: logs/metrics/traces; what is high-signal?
+2) SIEM vs data lake; parsing/normalization (ECS/OSSEM).
+3) Detections: hypothesis-driven vs ML-assisted; ATT&CK coverage.
+4) Alert fatigue controls: thresholding, suppression, risk-based alerting.
+5) EDR vs XDR — host telemetry and response actions.
+6) Deception: honeytokens, canary creds, canary files.
+7) Case mgmt & SOAR playbooks; evidence handling & chain of custody.
+8) Baselining and anomaly detection pitfalls.
+
+============================================================
+12) Incident Response & Forensics
+============================================================
+1) IR plan stages: prepare, detect, analyze, contain, eradicate, recover, post-incident.
+2) Roles (IC, comms, legal, PR, exec) and runbooks.
+3) Indicators of compromise vs attack; triage priority cues.
+4) Memory, host, and network forensics basics; volatile data first.
+5) Log retention, integrity (WORM), and time synchronization.
+6) Ransomware playbook; decision matrix for pay/no-pay.
+7) BEC playbook; rapid banking contacts and SPF/DKIM/DMARC checks.
+8) Cloud IR challenges (ephemeral, multi-region, provider logs).
+9) Postmortems: blameless RCAs, corrective actions, tracking.
+
+============================================================
+13) Vulnerability & Patch Management
+============================================================
+1) Asset discovery and coverage metrics.
+2) Vulnerability scanning cadence; authenticated vs unauthenticated scans.
+3) CVSS v3.1 limits; exploitability context; KEV catalogs.
+4) Patch SLAs by severity; risk-based exceptions.
+5) Virtual patching (WAF/IDS) vs real patching.
+6) Container and base image refresh cadence.
+7) Pen test vs vuln scan; scoping and deconfliction with ops.
+8) Disclosure handling (CVD), bug bounty, SLAs to fix.
+
+============================================================
+14) Zero Trust & Enterprise Architecture
+============================================================
+1) Zero Trust tenets: verify explicitly, least privilege, assume breach.
+2) Identity-centric controls: device/user posture, continuous authZ.
+3) Micro-segmentation patterns (SDP/ZTNA) replacing VPN.
+4) Data-centric controls (DLP, labeling, EKM).
+5) Continuous diagnostics and monitoring (CDM) pipelines.
+6) Shadow IT discovery and sanctioned alternatives.
+7) SaaS security posture (SSPM), OAuth app governance.
+
+============================================================
+15) Privacy & Compliance (Security Adjacent)
+============================================================
+1) Data minimization and purpose limitation.
+2) DPIA/PIA workflow; records of processing activities.
+3) Data subject rights; identity verification and deadlines.
+4) Cross-border transfers (SCCs, localization).
+5) Breach notification thresholds and timelines.
+6) PCI DSS scoping, segmentation, and SAQ types.
+7) HIPAA: ePHI safeguards; BAAs; audit controls.
+
+============================================================
+16) DevSecOps & Supply Chain Security
+============================================================
+1) Pipelines: pre-commit hooks, branch protections, required reviews.
+2) Build hardening: ephemeral runners, least privilege, OIDC to cloud.
+3) Artifacts: SBOM, attestations, signing (Sigstore/Cosign).
+4) Dependency policies (allowlist, version pinning); renovate bots.
+5) Image scanning gates; policy as code (OPA/Conftest).
+6) Golden base images and builder isolation (hermetic builds).
+7) Release verification and provenance checks.
+8) Runtime drift detection vs build manifest.
+
+============================================================
+17) Red, Blue & Purple Teaming
+============================================================
+1) Red team objectives vs pentest; rules of engagement.
+2) Blue team detection strategy; CTI → detections → hunts.
+3) Purple team: exercise planning, hypothesis, success criteria.
+4) Adversary emulation (ATT&CK TTPs); mapping to controls.
+5) Post-exercise hardening & detection tuning loop.
+
+============================================================
+18) OT/IoT/Physical Security
+============================================================
+1) ICS/SCADA basics; Purdue model segmentation.
+2) Protocols (Modbus, DNP3) and security challenges.
+3) IoT onboarding/identity, firmware signing/secure boot.
+4) Physical access controls, CCTV, badge logs integration.
+5) Environmental sensors (tamper, fire, flood) and SOC correlation.
+
+============================================================
+19) Emerging Topics & Advanced
+============================================================
+1) LLM/GenAI security: prompt injection, data leakage, model theft.
+2) Shadow AI and dataset governance; output filtering and RAG risks.
+3) Hardware-backed enclaves (TEE/SGX/SEV) use cases.
+4) Homomorphic encryption/MPC at a glance; practicality today.
+5) Post-quantum transition planning; crypto-agility playbook.
+6) Browser isolation/sandboxing and remote browsing.
+7) Data clean rooms and privacy-preserving joins.
+
+============================================================
+20) Hands-On Practical Labs / Exercises
+============================================================
+1) Build a minimal threat model for a 3-tier web app (DFD + STRIDE).
+2) Harden Nginx/Apache: TLS 1.3, HSTS, OCSP stapling, modern ciphers.
+3) Configure CSP + Trusted Types to kill XSS in a demo app.
+4) Implement OAuth2/OIDC login with PKCE; rotate refresh tokens.
+5) Create a signed, short-lived URL download flow (HMAC or KMS).
+6) Write WAF rules to block common OWASP Top 10 payloads; test with ZAP.
+7) Build API rate limiter (sliding window) with Redis + JWT scopes.
+8) Implement fine-grained RBAC/ABAC with OPA (Rego) sidecar.
+9) Secret rotation pipeline using a vault + dynamic DB creds.
+10) Create SBOM for a service; sign artifacts; verify in CI.
+11) Set up SIEM ingestion for auth logs; build 5 detections mapped to ATT&CK.
+12) Author a SOAR playbook for suspicious MFA resets; simulate end-to-end.
+13) Run tabletop IR for ransomware; produce comms and decision log.
+14) Configure container runtime hardening (non-root, seccomp, read-only FS).
+15) Lock down S3/Blob/GCS bucket: block public, TLS enforcement, key policy.
+16) Build K8s admission policy preventing :latest and privileged pods.
+17) Create honeytoken canaries; alert on exfil path.
+18) Implement DLP for egress: domain allowlists + TLS intercept exceptions.
+19) Set up backlog for vuln mgmt; define SLAs; build patch dashboard.
+20) Blue-green/canary with security gates (SCA pass, IAC policy pass).
+21) Build data classification & labeling demo with client-side tags.
+22) Write an ADR: “JWT vs Opaque tokens” with risks and mitigations.
+23) Infrastructure least-privilege IAM review; fix overbroad policies.
+24) Configure DMARC to p=reject; phase rollout and monitor alignment.
+25) Create a privacy request workflow (DSAR) with audit trail.
+26) Tune a DDoS/WAF profile; test with locust/hey; record outcomes.
+27) Automate malware scanning + file type validation on uploads.
+28) Build an egress proxy with domain allowlist and per-team policies.
+29) Implement log integrity (hash chain or WORM) and verify tamper events.
+30) Create an on-call runbook for P1 auth outage; include kill-switches.
+
+============================================================
+21) Scenario Prompts (Answer With Diagrams/Steps)
+============================================================
+1) Prod API keys leaked on GitHub — 60-minute response plan and long-term fixes.
+2) Sudden 5× traffic, rising 429s — distinguish attack vs growth; actions.
+3) BEC attempt via vendor invoice change — detection and containment.
+4) OAuth app compromise of a VIP’s mailbox — revoke, scope audit, hardening.
+5) Ransomware on a file server — isolate, triage, recover; negotiate or not?
+6) Misconfigured storage exposing PII — notifications, regulators, hotfix.
+7) Multi-region failover — crypto and consistency pitfalls to address.
+
+============================================================
+22) Quickfire / Tricky Knowledge Checks
+============================================================
+1) Why CSP + Trusted Types beats output sanitizers for modern SPAs.
+2) JWT “none” alg and kid header abuse — how to prevent.
+3) Why HMAC-SHA256 is fine but never for password storage.
+4) Why SameSite=Lax is not a CSRF silver bullet for all flows.
+5) Why mTLS doesn’t replace app-level authZ.
+6) Why allowlists beat blocklists in egress and input validation.
+7) Why TLS termination inside cluster may still be necessary (east-west).
+8) Why rotating secrets without killing live traffic needs dual-read logic.
+9) Why you must log decisions, not just events (auditability).
+10) Why “exactly once” is a myth; idempotency as the real control.
+
+=====================================================================
+Need this as a printable PDF/CSV, or customized by role (AppSec/Cloud/IAM/SOC)?
+Say the word and I’ll generate a tailored pack in the same copy-paste format.
+=====================================================================
